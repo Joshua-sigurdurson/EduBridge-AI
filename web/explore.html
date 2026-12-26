@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBridge · Content Explorer</title>
+<link rel="stylesheet" href="/web/vendor/katex/katex.min.css">
+<script defer src="/web/vendor/katex/katex.min.js"></script>
+<script defer src="/web/vendor/katex/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --paper:#F7F8FA;--card:#FFFFFF;--ink:#21262E;--muted:#737B85;--faint:#AEB4BD;
+    --hair:#E6E9EE;--blue:#1565C0;--blue-soft:#E8F0FB;--green:#1E8E3E;--green-soft:#E6F4EA;
+    --amber:#B45309;--amber-soft:#FBF1E2;
+    --sans:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.55}
+  .top{background:#fff;border-bottom:1px solid var(--hair);padding:13px 22px;font-size:13.5px;color:var(--muted)}
+  .top b{color:var(--ink)}
+  .shelf{display:flex;flex-wrap:wrap;gap:8px;padding:14px 22px;background:#fff;border-bottom:1px solid var(--hair)}
+  .uchip{border:1.5px solid var(--hair);border-radius:20px;padding:6px 13px;font-size:12.5px;cursor:pointer;background:#fff;display:flex;align-items:center;gap:7px}
+  .uchip:hover{border-color:#C7D3E6}
+  .uchip.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue);font-weight:600}
+  .uchip .d{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+  .uchip.has .d{background:var(--green)}
+  .uchip .imp{font-size:11px;color:var(--blue);font-weight:700}
+  .wrap{max-width:1060px;margin:0 auto;padding:24px 22px 70px;display:grid;grid-template-columns:1fr 360px;gap:24px}
+  @media(max-width:880px){.wrap{grid-template-columns:1fr}}
+  .ex{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:24px 26px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .streak{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-size:12.5px;color:var(--muted)}
+  .dots{display:flex;gap:6px}.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--hair)}
+  .dot.on{background:var(--green);border-color:var(--green)}
+  .nav{margin-left:auto;display:flex;gap:6px}
+  .nav button{border:1px solid var(--hair);background:#fff;border-radius:8px;padding:3px 9px;cursor:pointer;font-size:12px}
+  .qno{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .q{font-size:19px;font-weight:600;margin:8px 0 18px;line-height:1.45}
+  .imgnote{font-size:12px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:6px 10px;margin-bottom:14px;display:inline-block}
+  .pimg{max-width:100%;height:auto;vertical-align:middle;border-radius:6px}
+  .q .pimg{display:block;margin:12px 0;max-width:340px}
+  .ch .pimg{max-height:64px}
+  .figtext{font-size:11.5px;color:#7FD89F;background:#10261A;border-radius:8px;padding:7px 10px;margin-top:10px;line-height:1.5}
+  .partblock{margin:12px 0}
+  .choices .ch{display:flex;align-items:center;gap:12px;border:1.5px solid var(--hair);border-radius:12px;padding:12px 15px;margin-bottom:9px;cursor:pointer;font-size:16px}
+  .choices .ch:hover{border-color:#C7D3E6;background:#FAFBFD}
+  .choices .ch.sel{border-color:var(--blue);background:var(--blue-soft)}
+  .choices .ch .rb{width:19px;height:19px;border-radius:50%;border:2px solid var(--faint);flex:none}
+  .choices .ch.sel .rb{border-color:var(--blue);background:var(--blue);box-shadow:inset 0 0 0 3px #fff}
+  .choices .ch.right{border-color:var(--green);background:var(--green-soft)}.choices .ch.right .rb{background:var(--green);border-color:var(--green)}
+  .choices .ch.wrong{border-color:var(--amber);background:var(--amber-soft)}
+  .numwrap{display:flex;align-items:center;gap:10px;font-size:19px;margin-bottom:4px}
+  .numwrap input{width:150px;font-size:18px;font-family:var(--mono);padding:10px 12px;border:1.5px solid var(--hair);border-radius:10px;outline:none}
+  .numwrap input:focus{border-color:var(--blue)}
+  .numwrap input.right{border-color:var(--green);background:var(--green-soft)}.numwrap input.wrong{border-color:var(--amber);background:var(--amber-soft)}
+  .hintbox{margin-top:14px}
+  .hint{background:#FFFDF5;border:1px solid #EFE6C8;border-radius:10px;padding:10px 13px;margin-top:8px;font-size:14px;color:#5b5333}
+  .hint .hl{font-weight:700;color:#9a7d1b;font-size:11px;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:3px}
+  .fb{margin-top:16px;font-weight:600;font-size:15px;min-height:22px}.fb.ok{color:var(--green)}.fb.no{color:var(--amber)}
+  .actions{display:flex;align-items:center;gap:12px;margin-top:18px;border-top:1px solid var(--hair);padding-top:16px;flex-wrap:wrap}
+  .btn{border:none;border-radius:11px;font-weight:600;font-size:14px;cursor:pointer;padding:10px 20px}
+  .btn.check{background:var(--green);color:#fff}.btn.next{background:var(--blue);color:#fff}
+  .btn.hint{background:transparent;color:var(--muted);font-size:13.5px}.btn.hint:hover{color:var(--blue)}
+  .empty{color:var(--muted);background:var(--card);border:1px dashed var(--hair);border-radius:14px;padding:34px;text-align:center}
+  .dev{align-self:start;position:sticky;top:20px}
+  .card2{background:#0F1620;color:#D7DEE8;border-radius:14px;padding:16px 18px;font-size:12.5px;line-height:1.6}
+  .card2 h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:0 0 8px}
+  .tag{display:inline-block;background:#1C2A3A;color:#7FB2F0;border-radius:7px;padding:2px 8px;font-family:var(--mono);font-size:11.5px;margin:2px 4px 2px 0}
+  .tag.eng{background:#10261A;color:#7FD89F}
+  .mis{background:#2A2113;color:#E6C079;border-left:3px solid #B8842A;border-radius:0 8px 8px 0;padding:8px 11px;margin-top:10px;font-size:12px}
+  .json{background:#0B1018;color:#9FB3C8;border-radius:10px;padding:12px;font-family:var(--mono);font-size:10.5px;line-height:1.5;white-space:pre-wrap;margin-top:12px;max-height:280px;overflow:auto}
+  .json .k{color:#7FB2F0}.json .s{color:#9FD89F}.json .c{color:#E6C079}
+  .note{font-size:12px;color:var(--muted);margin-top:14px}
+</style>
+</head>
+<body>
+<div class="top"><b>EduBridge · Content Explorer</b> — imported Kolibri content, rendered per widget type. Left = student view · Right = the annotation layer your AI reads (widget · skill · misconception binding · bundle).</div>
+<div class="shelf" id="shelf"></div>
+<div class="wrap">
+  <div class="ex" id="ex"><div class="empty">Pick a unit above. Imported units load instantly; others show an <b>Import</b> button (runtime parse).</div></div>
+  <div class="dev"><div class="card2">
+    <h3>Behind the scenes (what the AI reads)</h3>
+    <div>Widget: <span class="tag" id="wkind">—</span> <span class="tag eng" id="weng">—</span></div>
+    <div style="margin-top:6px">Skill / unit: <span class="tag" id="wskill">—</span></div>
+    <div class="mis" id="wmis">—</div>
+    <div class="json" id="wjson"></div>
+    <div class="note">Misconception is a <b>binding</b> (which MalruleLib topic verifies this unit's wrong answers), resolved at runtime — not a stored lookup table.</div>
+  </div></div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const KOPTS={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
+function math(el){if(window.renderMathInElement){try{renderMathInElement(el,KOPTS);}catch(e){}}}
+const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const CHANNEL='khan_us_grade_6_math_im_aligned';
+// v=2: figures now have their graphie labels baked in; bump to bypass any
+// browser-cached label-less SVG from before the fix.
+const imgUrl=(ex,h)=>`/api/perseus_image?channel=${CHANNEL}&ex=${ex}&img=${h}&v=2`;
+const mdInline=s=>(s||'').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function resolveImgs(html,ex){return (html||'').replace(/<img data-img="([0-9a-f]+)"[^>]*>/g,(m,h)=>`<img class="pimg" src="${imgUrl(ex,h)}" alt="figure">`);}
+function answerText(p){
+  if(p.widget_type==='radio'||p.widget_type==='dropdown')
+    return (p.answer||[]).map(i=>{const c=(p.choices||[])[i]||{};return c.text||(c.img?('option '+(i+1)+' (image)'):('option '+(i+1)));}).join(', ');
+  return Array.isArray(p.answer)?p.answer.join(', '):(p.answer??'—');
+}
+
+// Unit -> MalruleLib topic binding (the package step formalizes this).
+const UNIT_TOPICS={
+ 'Area and surface area':['geometry','measurement'],
+ 'Introducing ratios':['ratios_proportions'],
+ 'Unit rates and percentages':['ratios_proportions','percentages'],
+ 'Dividing fractions':['fractions'],
+ 'Arithmetic in base ten':['decimals','multiplication_division'],
+ 'Expressions and equations':['linear_equations','order_of_operations','exponents'],
+ 'Rational numbers':['negative_numbers','absolute_value'],
+ 'Data sets and distribution':['statistics'],
+};
+
+let UNITS=[], curUnit=null, PROBS=[], pos=0, streak=0, selected=null, answered=false, hintsShown=0;
+const NEED=4;
+
+async function boot(){
+  const c=await fetch('/api/curriculum').then(r=>r.json());
+  UNITS=c.units||[];
+  $('shelf').innerHTML=UNITS.map(u=>`<div class="uchip ${u.imported?'has':''}" data-id="${u.kolibri_id}">
+    <span class="d"></span>U${u.order} ${esc(u.title)} ${u.imported?'<span class="imp">●imported</span>':''}</div>`).join('');
+  document.querySelectorAll('.uchip').forEach(el=>el.onclick=()=>pickUnit(el.dataset.id));
+  const h=decodeURIComponent((location.hash||'').replace('#',''));
+  if(h && unitById(h)) pickUnit(h);
+}
+function unitById(id){return UNITS.find(u=>u.kolibri_id===id);}
+async function pickUnit(id){
+  document.querySelectorAll('.uchip').forEach(e=>e.classList.toggle('on',e.dataset.id===id));
+  curUnit=unitById(id);
+  if(!curUnit.imported){
+    $('ex').innerHTML=`<div class="empty"><b>${esc(curUnit.title)}</b> isn't imported yet.<br><br>
+      <button class="btn next" id="impBtn">Import this unit (parse now)</button>
+      <div id="impMsg" style="margin-top:12px;color:var(--muted)"></div></div>`;
+    $('impBtn').onclick=()=>doImport(id);
+    return;
+  }
+  const r=await fetch('/api/unit_problems?node_id='+id).then(r=>r.json());
+  PROBS=r.problems||[]; pos=0; streak=0;
+  if(!PROBS.length){$('ex').innerHTML='<div class="empty">No problems in this unit file.</div>';return;}
+  renderItem();
+}
+async function doImport(id){
+  $('impMsg').textContent='Parsing on device…';
+  const r=await fetch('/api/import_unit',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({channel:'khan_us_grade_6_math_im_aligned',node_id:id})}).then(r=>r.json());
+  if(r.error){$('impMsg').textContent='Error: '+r.error;return;}
+  unitById(id).imported=true;
+  $('impMsg').textContent=`Imported ${r.problems} problems (stepcheck ${r.stepcheck}, ai ${r.ai}).`;
+  await boot(); pickUnit(id);
+}
+function cur(){return PROBS[pos];}
+
+function renderItem(){
+  answered=false;selected=null;hintsShown=0;
+  const p=cur(), t=p.widget_type||'';
+  let h=`<div class="streak">Mastery: ${NEED} in a row <div class="dots" id="dots"></div>
+    <div class="nav"><button id="prev">‹</button><span style="font-size:12px;color:var(--faint)">${pos+1}/${PROBS.length}</span><button id="nxt">›</button></div></div>`;
+  h+=`<div class="qno">${esc(p.title||'Question')}</div><div class="q" id="qtext"></div>`;
+  const ex=p.exercise_checksum;
+  const choiceImgs=(p.choices||[]).some(c=>c&&c.img);
+  if(p.has_visual && !(p.images&&p.images.length) && !choiceImgs)
+    h+='<div class="imgnote">🖼 This problem references a visual not captured as a figure — the worked steps below still apply.</div>';
+
+  // Multi-part: the problem has more than one sub-question (e.g. a radio
+  // "write the equation" + a numeric "find x"). Render each part inline at
+  // its anchor; grading stays single-step, so we offer Reveal for these.
+  const multi=(p.parts||[]).length>1;
+  const isChoice=!multi && (t==='radio'||t==='dropdown') && (p.choices||[]).length;
+  const isNum=!multi && (t==='numeric-input'||t==='input-number'||t==='expression');
+  if(isChoice){
+    h+='<div class="choices" id="choices">'+p.choices.map((c,i)=>{
+      const inner = c.img ? `<img class="pimg" src="${imgUrl(ex,c.img)}" alt="option ${i+1}">`
+                          : (mdInline(esc(c.text))||'<i style="color:#999">(blank)</i>');
+      return `<div class="ch" data-i="${i}"><span class="rb"></span><span class="ctext">${inner}</span></div>`;
+    }).join('')+'</div>';
+  }else if(isNum){
+    h+=`<div class="numwrap"><span>Answer:</span><input id="num" inputmode="decimal" placeholder="?" autocomplete="off"></div>`;
+  }else if(!multi){
+    h+='<div class="imgnote">Interactive type ('+esc(t)+') — try it via the worked steps; auto-grading not wired for this widget.</div>';
+  }
+  h+='<div class="hintbox" id="hintbox"></div><div class="fb" id="fb"></div>';
+  h+='<div class="actions"><button class="btn hint" id="hintBtn">💡 Use a hint</button>'
+    +((isChoice||isNum)?'<button class="btn check" id="checkBtn">Check answer</button>':'<button class="btn next" id="revealBtn">Reveal answer</button>')
+    +'<button class="btn hint" id="skipBtn">Skip →</button></div>';
+  $('ex').innerHTML=h;
+  $('qtext').innerHTML=resolveImgs(mdInline(p.stem_render||esc(p.stem_plain||'')), ex);
+  renderDots(); math($('qtext'));
+  if(multi) renderParts(p, ex);
+  if(isChoice) document.querySelectorAll('#choices .ch').forEach(el=>{math(el);el.onclick=()=>{
+    if(answered)return; document.querySelectorAll('#choices .ch').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel'); selected=+el.dataset.i;};});
+  if(isNum){const n=$('num'); n.addEventListener('keydown',e=>{if(e.key==='Enter')check();}); setTimeout(()=>n.focus(),20);}
+  $('hintBtn').onclick=showHint;
+  if($('checkBtn'))$('checkBtn').onclick=check;
+  if($('revealBtn'))$('revealBtn').onclick=reveal;
+  $('skipBtn').onclick=()=>go(1); $('prev').onclick=()=>go(-1); $('nxt').onclick=()=>go(1);
+  renderDev();
+}
+function renderDots(){$('dots').innerHTML=Array.from({length:NEED},(_,i)=>`<span class="dot ${i<streak?'on':''}"></span>`).join('');}
+function go(d){pos=(pos+d+PROBS.length)%PROBS.length;renderItem();}
+function showHint(){const p=cur();const H=p.hints||[];if(hintsShown>=H.length){$('hintBtn').style.display='none';return;}
+  const d=document.createElement('div');d.className='hint';d.innerHTML='<span class="hl">Step '+(hintsShown+1)+'</span>'+esc(H[hintsShown]);
+  $('hintbox').appendChild(d);math(d);hintsShown++; if(hintsShown>=H.length)$('hintBtn').style.display='none';}
+function renderParts(p, ex){
+  const byName={}; (p.parts||[]).forEach(pt=>byName[pt.name]=pt);
+  $('qtext').querySelectorAll('span[data-widget]').forEach(anchor=>{
+    const pt=byName[anchor.getAttribute('data-widget')]; if(!pt)return;
+    const wrap=document.createElement('div'); wrap.className='partblock';
+    if(pt.choices&&pt.choices.length){
+      wrap.innerHTML='<div class="choices" data-part="'+esc(pt.name)+'">'+pt.choices.map((c,i)=>{
+        const inner=c.img?`<img class="pimg" src="${imgUrl(ex,c.img)}" alt="option ${i+1}">`
+                         :(mdInline(esc(c.text))||'<i style="color:#999">(blank)</i>');
+        return `<div class="ch" data-i="${i}"><span class="rb"></span><span class="ctext">${inner}</span></div>`;
+      }).join('')+'</div>';
+    }else{
+      wrap.innerHTML='<span class="numwrap"><span>Answer:</span> <code>____</code></span>';
+    }
+    anchor.replaceWith(wrap); math(wrap);
+  });
+}
+function reveal(){const p=cur();answered=true;
+  if((p.parts||[]).length>1){
+    const lines=(p.parts).map((pt,k)=>{
+      if(pt.choices&&pt.choices.length){
+        const blk=document.querySelector('.choices[data-part="'+pt.name+'"]');
+        if(blk)blk.querySelectorAll('.ch').forEach(el=>{if((pt.answer||[]).includes(+el.dataset.i))el.classList.add('right');});
+        return '('+(k+1)+') '+(pt.answer||[]).map(i=>(pt.choices[i]||{}).text||('option '+(i+1))).join(', ');
+      }
+      return '('+(k+1)+') '+(Array.isArray(pt.answer)?pt.answer.join(', '):(pt.answer==null?'—':pt.answer));
+    });
+    $('fb').innerHTML='Answers: <b>'+lines.join('&nbsp; · &nbsp;')+'</b>';$('fb').className='fb ok';math($('fb'));afterAnswer(true);return;
+  }
+  $('fb').innerHTML='Answer: <b>'+esc(answerText(p))+'</b>';$('fb').className='fb ok';math($('fb'));afterAnswer(true);}
+function check(){
+  if(answered)return;const p=cur();const t=p.widget_type;let correct=false;
+  if(t==='radio'||t==='dropdown'){
+    if(selected===null){$('fb').textContent='Pick an answer first.';$('fb').className='fb no';return;}
+    correct=(p.answer||[]).includes(selected);
+    document.querySelectorAll('#choices .ch').forEach(el=>{const i=+el.dataset.i;
+      if((p.answer||[]).includes(i))el.classList.add('right');
+      else if(i===selected&&!correct)el.classList.add('wrong');});
+  }else{
+    const v=($('num').value||'').trim(); if(v===''){$('fb').textContent='Type your answer first.';$('fb').className='fb no';return;}
+    const ans=Array.isArray(p.answer)?p.answer:[p.answer];
+    correct=ans.some(a=>{const fa=parseFloat(a),fv=parseFloat(v);return (!isNaN(fa)&&fa===fv)||String(a).trim()===v;});
+    $('num').classList.add(correct?'right':'wrong');
+  }
+  answered=true;const fb=$('fb');
+  if(correct){fb.textContent='Correct! ✓';fb.className='fb ok';streak++;}
+  else{fb.innerHTML='Not quite. Correct: <b>'+esc(answerText(p))+'</b>. Streak resets.';fb.className='fb no';streak=0;math(fb);}
+  renderDots();afterAnswer(correct);
+}
+function afterAnswer(){
+  if($('checkBtn'))$('checkBtn').style.display='none';
+  if($('revealBtn'))$('revealBtn').style.display='none';
+  $('hintBtn').style.display='none';
+  const sk=$('skipBtn'); sk.textContent='Next question →'; sk.className='btn next';
+}
+function renderDev(){
+  const p=cur();
+  $('wkind').textContent=p.widget_type||'—';
+  $('weng').textContent=p.engine||'—';
+  $('wskill').textContent=curUnit?('U'+curUnit.order+' '+curUnit.title):'—';
+  const topics=(curUnit&&UNIT_TOPICS[curUnit.title])||[];
+  $('wmis').innerHTML='<b>Misconception binding:</b> MalruleLib topics '
+    +(topics.length?topics.map(t=>'<code>'+t+'</code>').join(', '):'(none)')
+    +' — on a wrong answer the adapter replays these rules to name the error.';
+  const bundle={question:{content:(p.stem_plain||'').slice(0,140)+'…'},answer:answerText(p),
+    hints:(p.hints||[]).map(h=>h.slice(0,60)+'…')};
+  if(p.figure_text)bundle.figure_labels=p.figure_text;
+  if(p.check)bundle.check=p.check;
+  const fig=p.figure_text?`<div class="figtext">🔢 Figure labels the AI reads (pulled from the SVG): <b>${esc(p.figure_text)}</b></div>`:'';
+  $('wjson').innerHTML=fig+syntax(bundle);
+}
+function syntax(o){return esc(JSON.stringify(o,null,2))
+  .replace(/&quot;(\w+)&quot;:/g,'<span class="k">"$1"</span>:')
+  .replace(/: &quot;([^&]*)&quot;/g,': <span class="s">"$1"</span>');}
+boot();
+</script>
+</body>
+</html>

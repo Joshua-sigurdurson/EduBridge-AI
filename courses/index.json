@@ -1,0 +1,1524 @@
+{
+  "curriculum_id": "khan-g6-im",
+  "title": "Khan Academy (English - US curriculum)",
+  "grade": 6,
+  "standard_family": "6.* (CCSS) · Illustrative Mathematics sequence",
+  "source": "Khan Academy / Illustrative Mathematics",
+  "kolibri_channel": "khan_us_grade_6_math_im_aligned",
+  "units": [
+    {
+      "id": "u1",
+      "order": 1,
+      "title": "Area and surface area",
+      "kolibri_id": "18aea922d2e7568a994ab48f80e7e208",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u1-tiling-the-plane",
+          "title": "Tiling the plane",
+          "kolibri_id": "f3b42407dd395277a7d0d73a48b7942c",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "d56fbe8083df515cbeabe502332c22ad",
+              "title": "Understand area",
+              "checksum": "e99dcd25f7e0ce5a364874707db68100"
+            }
+          ]
+        },
+        {
+          "id": "u1-finding-area-by-decomposition-and-rearra",
+          "title": "Finding area by decomposition and rearranging",
+          "kolibri_id": "927960920a7e5a55b6a14bca7ad90794",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "edfea6474bd85480a6c183be3a51ed62",
+              "title": "Create rectangles with a given area",
+              "checksum": "26082c5f29db7657fbb133c4afcca425"
+            }
+          ]
+        },
+        {
+          "id": "u1-area-of-parallelograms",
+          "title": "Area of parallelograms",
+          "kolibri_id": "75f428ebd2455afd965e4bc50bc8c2d6",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "556277ad77f65a7fa9723da050f727e9",
+              "title": "Area of parallelograms",
+              "checksum": "451b287e49dbc728bded46d537db9622"
+            },
+            {
+              "kolibri_id": "64586380a89a5cfe8b101a7cf02d8ca5",
+              "title": "Find missing length when given area of a parallelogram",
+              "checksum": "7105b02b70c25c095ef1a711bc6e23fd"
+            }
+          ]
+        },
+        {
+          "id": "u1-formula-for-area-of-a-triangle",
+          "title": "Formula for area of a triangle",
+          "kolibri_id": "b06273b13e6a571c9d24f852728ab130",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "2d9cbfa460b95ae9871e04faa1d81297",
+              "title": "Area of right triangles",
+              "checksum": "30eae4a0cf5af1425fd8ce5984b0f199"
+            },
+            {
+              "kolibri_id": "8949b1bc97125ba5a030a21d35d99de8",
+              "title": "Find missing length when given area of a triangle",
+              "checksum": "09ed3beeec422441f12a1b7625bf1681"
+            }
+          ]
+        },
+        {
+          "id": "u1-bases-and-heights-of-triangles",
+          "title": "Bases and heights of triangles",
+          "kolibri_id": "fa69408bbcb95989bf09a883b6c54aa6",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "b7d65510b695544b9ea3d6274c8bf41c",
+              "title": "Find base and height on a triangle",
+              "checksum": "df697e8346603f653c56d96de2262762"
+            }
+          ]
+        },
+        {
+          "id": "u1-polygons",
+          "title": "Polygons",
+          "kolibri_id": "0cb3f0ef7e5f5d57a35b2caf79f02d63",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "65882def23805fe0aafee58908ec8423",
+              "title": "Decompose area with triangles",
+              "checksum": "46677915fc20fde5a34954e576a1b74a"
+            },
+            {
+              "kolibri_id": "aa14199107415ba19ebc9e2a54fcc038",
+              "title": "Area of composite shapes",
+              "checksum": "e04140298fd2e37a01533fe2d248bc64"
+            }
+          ]
+        },
+        {
+          "id": "u1-polyhedra",
+          "title": "Polyhedra",
+          "kolibri_id": "3c787177f6e250b38dbb7868c192c2de",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "3d00727ae9675670a1a03c18375580ca",
+              "title": "Identify parts of 3D shapes",
+              "checksum": "c0592fad4553647ec5294d6d063e5f03"
+            },
+            {
+              "kolibri_id": "f923800a77975da688bd63892d709435",
+              "title": "Nets of polyhedra",
+              "checksum": "c18d3246c6dc814420b0eb1f74594d80"
+            }
+          ]
+        },
+        {
+          "id": "u1-nets-and-surface-area",
+          "title": "Nets and surface area",
+          "kolibri_id": "c5131d56f3ef565c8106fc41b0d84c9b",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "72d7724a3e9050be8578102eeb56f91e",
+              "title": "Surface area using nets",
+              "checksum": "8b3d465e80b0ec6f6ee85e9629d30125"
+            }
+          ]
+        },
+        {
+          "id": "u1-distinguishing-between-surface-area-and-",
+          "title": "Distinguishing between surface area and volume (optional)",
+          "kolibri_id": "1640e675ddf25510ae50d574bbb2cc2d",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "ab7f5518b6065c108ede96eaba3df580",
+              "title": "Surface area word problems",
+              "checksum": "50730e253744cce1d785c909b7c9ebc5"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "order": 2,
+      "title": "Introducing ratios",
+      "kolibri_id": "39b1a6fb0d63564394d9623c02696126",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u2-defining-equivalent-ratios",
+          "title": "Defining equivalent ratios",
+          "kolibri_id": "fc00c7bc8c54596d968cd4a7079799a4",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c2498b915f465d92a884c0c53d2097c6",
+              "title": "Equivalent ratios",
+              "checksum": "2e628aa7fc605d5ae469f6b772111f14"
+            }
+          ]
+        },
+        {
+          "id": "u2-creating-double-number-line-diagrams",
+          "title": "Creating double number line diagrams",
+          "kolibri_id": "d3b3e9510ec85d2a9ddb84fdb3a04d0d",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "137d2426a5fd57b1b759fc5b3db51c04",
+              "title": "Ratios with double number lines",
+              "checksum": "cc46f88aa2923523f440a6bdab080d96"
+            },
+            {
+              "kolibri_id": "a4387542b225541187883974ad2c2642",
+              "title": "Create double number lines",
+              "checksum": "c0e6d501ca53a351dc71e6a58922df25"
+            }
+          ]
+        },
+        {
+          "id": "u2-navigating-a-table-of-equivalent-ratios",
+          "title": "Navigating a table of equivalent ratios",
+          "kolibri_id": "8e6e5670209059a790dd0757bace1d00",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "8ebdcba395005a30a438b82fe9ac9ffa",
+              "title": "Ratio tables",
+              "checksum": "44c795ffb426c3d6f2602bfb20c82f05"
+            }
+          ]
+        },
+        {
+          "id": "u2-tables-and-double-number-line-diagrams",
+          "title": "Tables and double number line diagrams",
+          "kolibri_id": "6dd1051cef3a5d5e910ed60b95e03d11",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "67fda56f25015aa9ad14e10473acf749",
+              "title": "Relate double number lines and ratio tables",
+              "checksum": "1b9d0967d123e6ddf7c6b1d15732c433"
+            }
+          ]
+        },
+        {
+          "id": "u2-solving-equivalent-ratio-problems",
+          "title": "Solving equivalent ratio problems",
+          "kolibri_id": "74468d9daafe5e97ad4caf69baaf71ec",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "3a680e99d7fe5a6b816fa7c0790dca32",
+              "title": "Equivalent ratio word problems",
+              "checksum": "92f2dd4f0e94ff2e15baf83a463e9a80"
+            }
+          ]
+        },
+        {
+          "id": "u2-part-part-whole-ratios",
+          "title": "Part-part-whole ratios",
+          "kolibri_id": "53e6d5c1e4135d4e88a00dbdd71be56c",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c062c870685454e8a9fd5fa4375fc298",
+              "title": "Ratios with tape diagrams",
+              "checksum": "92710c8a310f1cc64e5c707f87fa0688"
+            },
+            {
+              "kolibri_id": "4628375333745fe08600a806b602f9f4",
+              "title": "Part-part-whole ratios",
+              "checksum": "1b4ba3285d713286a18aae53b1d7a0f3"
+            }
+          ]
+        },
+        {
+          "id": "u2-solving-more-ratio-problems",
+          "title": "Solving more ratio problems",
+          "kolibri_id": "1aab1a6f0c5d5afc98396683732c7525",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "1de1b301a5c757daad91167734ff365f",
+              "title": "Ratios with tape diagrams",
+              "checksum": "92710c8a310f1cc64e5c707f87fa0688"
+            },
+            {
+              "kolibri_id": "1737286766755661a1650d3c40cdb8cb",
+              "title": "Equivalent ratios with equal groups",
+              "checksum": "b6860ca663a53e1f0e0b731b1efa89cd"
+            },
+            {
+              "kolibri_id": "1d66acf33a77523ca5e3673ad5b141b6",
+              "title": "Ratios and units of measurement",
+              "checksum": "2ea8e453eb9201c66aada4b525fff361"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "order": 3,
+      "title": "Unit rates and percentages",
+      "kolibri_id": "369d8a28eac852cfaf203f6dece9c4a0",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u3-comparing-speeds-and-prices",
+          "title": "Comparing speeds and prices",
+          "kolibri_id": "c83d1b1683e153e092d2583a62766090",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "0f0ec657f63a5b91a9cc725132de590e",
+              "title": "Unit rates",
+              "checksum": "dcc52be71cd497a6220619a3f084f8b4"
+            }
+          ]
+        },
+        {
+          "id": "u3-more-rate-comparisons",
+          "title": "More rate comparisons",
+          "kolibri_id": "aa277f8c0f6d59aeb0f375099d697d1b",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "fb494dd5d13a549488c278d186edbbb7",
+              "title": "Comparing rates",
+              "checksum": "09123c8496775508fd2318efdbb14f14"
+            }
+          ]
+        },
+        {
+          "id": "u3-solving-rate-problems",
+          "title": "Solving rate problems",
+          "kolibri_id": "53c7b5de6b105aafa923687aa44a723e",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "76c09a8facc6561ca1fa75766091b68e",
+              "title": "Rate problems",
+              "checksum": "bd5646bf7a608649d61ba6ce0fe88433"
+            }
+          ]
+        },
+        {
+          "id": "u3-what-are-percentages",
+          "title": "What are percentages?",
+          "kolibri_id": "d5ca62ae2cb25b7eacb70ec784c990d6",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "96ba8c10a2ef5d7db91723ad0186be71",
+              "title": "Intro to percents",
+              "checksum": "850a491887f95357077d566951eb8039"
+            },
+            {
+              "kolibri_id": "cff8c798f89a512697349a5dc76586e5",
+              "title": "Percents from fraction models",
+              "checksum": "ccb91f652c0df5fb21ce89bb38056c04"
+            }
+          ]
+        },
+        {
+          "id": "u3-representing-percentages-in-different-wa",
+          "title": "Representing percentages in different ways",
+          "kolibri_id": "aa844d678179553bb6292533bf9485df",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "2449909478835aba9a3a3aa075508b71",
+              "title": "Find percents visually",
+              "checksum": "8742a8d0e2e7c4b70d0d38f8e973715e"
+            }
+          ]
+        },
+        {
+          "id": "u3-benchmark-percentages",
+          "title": "Benchmark percentages",
+          "kolibri_id": "57df001871645a05adc002e584c880a4",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "fbc604fd48685620a75206db8c430904",
+              "title": "Benchmark percents",
+              "checksum": "013b6b8309bc015fd183e61e1f44b552"
+            }
+          ]
+        },
+        {
+          "id": "u3-solving-percentage-problems",
+          "title": "Solving percentage problems",
+          "kolibri_id": "422709535bfb5b90abe62ed552b58094",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "f9414fd2337f568eb9cb01eb0a2c174b",
+              "title": "Percents from tape diagrams",
+              "checksum": "73869c4900fb3f41575f56ce2cc5edc2"
+            },
+            {
+              "kolibri_id": "6bf59a79eaad5b2495af63b788d6a4b1",
+              "title": "Percent word problems",
+              "checksum": "ff7539c3eaa5a85bdd54a71aaefba7a7"
+            }
+          ]
+        },
+        {
+          "id": "u3-finding-this-percent-of-that",
+          "title": "Finding this percent of that",
+          "kolibri_id": "2001199b5d6a5b5897818d9e853f40f1",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c56e475eb82e5432a36948635eb7515c",
+              "title": "Finding percents",
+              "checksum": "70eb0903eed348b3aa41c2ca7197e61d"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u4",
+      "order": 4,
+      "title": "Dividing fractions",
+      "kolibri_id": "7044db296d3b5cbca0d1558e2928e1be",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u4-size-of-divisor-and-size-of-quotient",
+          "title": "Size of divisor and size of quotient",
+          "kolibri_id": "1ebacf5ffc285cd0883865e1befcf0a4",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "e5a8c91172315ba199bc4f29b65b878a",
+              "title": "Estimate multi-digit division problems",
+              "checksum": "543e250238d38fe2ddaf64824228e059"
+            }
+          ]
+        },
+        {
+          "id": "u4-meaning-of-division",
+          "title": "Meaning of division",
+          "kolibri_id": "f21acdde1fb55f6f86c8c5c047e88556",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "85c07a1764e752f59195d07f431052d8",
+              "title": "Relate fraction division to fraction multiplication",
+              "checksum": "a1bf98e0b742d938033925b374f92161"
+            },
+            {
+              "kolibri_id": "5344be7813f352119298b43fa99f5530",
+              "title": "Divide fractions and whole numbers word problems",
+              "checksum": "6c09f7b6fb070cf3590c776a531eac77"
+            }
+          ]
+        },
+        {
+          "id": "u4-interpreting-division-situations--option",
+          "title": "Interpreting division situations (optional)",
+          "kolibri_id": "61e442c24ce1517aaad61c719aa66052",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "995f872158245adfac84da80dbb3d811",
+              "title": "Dividing unit fractions by whole numbers",
+              "checksum": "4d81806730011de17d1e297a1593169a"
+            },
+            {
+              "kolibri_id": "5d40f3d98dbd505aa06dde43f39095a7",
+              "title": "Multiplication and division word problems",
+              "checksum": "a48c5246850d8f038499012e72b0135c"
+            }
+          ]
+        },
+        {
+          "id": "u4-using-diagrams-to-find-the-number-of-gro",
+          "title": "Using diagrams to find the number of groups",
+          "kolibri_id": "f26fe9d5bd765bbfa471f19dd653178f",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "77356872493b5e4590203a62560a0c16",
+              "title": "Divide fractions and whole numbers word problems",
+              "checksum": "6c09f7b6fb070cf3590c776a531eac77"
+            }
+          ]
+        },
+        {
+          "id": "u4-what-fraction-of-a-group",
+          "title": "What fraction of a group?",
+          "kolibri_id": "28e58b8ab3d8532fa21043276216e199",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "0b7ffdc9d8075df4a7abbab7bd08f5fa",
+              "title": "Divide fractions by whole numbers",
+              "checksum": "b20529450d20831757f8c2fd7cff1918"
+            }
+          ]
+        },
+        {
+          "id": "u4-how-much-in-each-group---part-1",
+          "title": "How much in each group? (part 1)",
+          "kolibri_id": "23d4050b2f5b5cb69cdbcf0161525a4d",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "9b31b9ac825a52e5891a32d872973ded",
+              "title": "Dividing unit fractions by whole numbers visually",
+              "checksum": "0c580e6ec135d6659e8880304890e07c"
+            }
+          ]
+        },
+        {
+          "id": "u4-dividing-by-unit-and-non-unit-fractions",
+          "title": "Dividing by unit and non-unit fractions",
+          "kolibri_id": "1896b0770440514ab6dfb45c97c5974f",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "a6d06badbbb75e888dffd75d9bab284d",
+              "title": "Divide whole numbers by fractions",
+              "checksum": "8801e69875b46e1fb5c8d7ce4a5e3869"
+            }
+          ]
+        },
+        {
+          "id": "u4-using-an-algorithm-to-divide-fractions",
+          "title": "Using an algorithm to divide fractions",
+          "kolibri_id": "c816d5397c5854c4ae8c7177d2f7ddd1",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "93cb171d21f252b7b69243512d4e2067",
+              "title": "Dividing fractions",
+              "checksum": "d04ec4cd7a2907a352d78ab733663265"
+            },
+            {
+              "kolibri_id": "e447c1c7bc615bfc9ffe2b10a92fcc9b",
+              "title": "Divide mixed numbers",
+              "checksum": "591979f3e8606a375b69f8b6ecc83d47"
+            },
+            {
+              "kolibri_id": "1e5a60840c3653e89a90643388eaa133",
+              "title": "Understand division of fractions",
+              "checksum": "a1a48abac90acb740c5133198a4436a6"
+            },
+            {
+              "kolibri_id": "bfbfb9508f305b7b9598c57d71b0e878",
+              "title": "Understanding dividing fractions by fractions",
+              "checksum": "95581f5476d64a6c2abe742eecd579ba"
+            }
+          ]
+        },
+        {
+          "id": "u4-fractional-lengths",
+          "title": "Fractional lengths",
+          "kolibri_id": "2868710ff1f15cb3b69c015abb75bb75",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "292d2839c01e532bbb5444ac796373c3",
+              "title": "Dividing fractions word problems",
+              "checksum": "544331f37cdbbcd827053b12d2fa1cdb"
+            }
+          ]
+        },
+        {
+          "id": "u4-fractional-lengths-in-triangles-and-pris",
+          "title": "Fractional lengths in triangles and prisms",
+          "kolibri_id": "7ef2816554435b0cb308d4f4baccfc5a",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "3ffa2472788b5dd1952efdfea4d4f8ed",
+              "title": "Area challenge",
+              "checksum": "34280c711da2a825e7992f2afe667898"
+            },
+            {
+              "kolibri_id": "6a2f27efa73d5bddaaec51a5842ea5e6",
+              "title": "Volume with cubes with fraction lengths",
+              "checksum": "1f1ebdd23ff2336bfaeb98be4d934368"
+            },
+            {
+              "kolibri_id": "159666a1ee98545ea4f8ff076dd56e2c",
+              "title": "Volume with fractions",
+              "checksum": "2f44e0bb224b42ed9907bab82b58f7db"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u5",
+      "order": 5,
+      "title": "Arithmetic in base ten",
+      "kolibri_id": "08b118c1485e539f90d172b51d25924c",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u5-using-diagrams-to-represent-addition-and",
+          "title": "Using diagrams to represent addition and subtraction (optional)",
+          "kolibri_id": "21e648c2ddf957288a67de0ac5ebc4c8",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "a78a4f4b59eb59eda420928ccadd1018",
+              "title": "Add decimals visually",
+              "checksum": "b79f3de8e1774bddbc5198022ebee9e5"
+            },
+            {
+              "kolibri_id": "75462199fe935c399e1143fb7f9555c0",
+              "title": "Subtract decimals visually",
+              "checksum": "4d18ae733ee33ab8bdbf72b899d02572"
+            }
+          ]
+        },
+        {
+          "id": "u5-adding-and-subtracting-decimals-with-man",
+          "title": "Adding and subtracting decimals with many  non-zero digits",
+          "kolibri_id": "e3c9b3278bc957ebbf120bdf5f02ca9c",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "72236fe44a9b5d7c8fb42e4c5a1c525e",
+              "title": "Adding decimals: thousandths",
+              "checksum": "537b54c8203fa12625dcd55171023622"
+            },
+            {
+              "kolibri_id": "0fdba457bd705f818d90c31d36b6b31b",
+              "title": "Subtracting decimals: thousandths",
+              "checksum": "43b626033ff9ede699b2e47073c93ee9"
+            }
+          ]
+        },
+        {
+          "id": "u5-methods-for-multiplying-decimals",
+          "title": "Methods for multiplying decimals",
+          "kolibri_id": "a88c5df3e5905432bfe066d15c768578",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c558ee19c48e5e88986e03d2bd3ff7c2",
+              "title": "Multiply decimals and whole numbers visually",
+              "checksum": "03f548587dc746ab3d4322c2c6d5483e"
+            }
+          ]
+        },
+        {
+          "id": "u5-calculating-products-of-decimals",
+          "title": "Calculating products of decimals",
+          "kolibri_id": "7de594a8c17c5a4ab78c2d22ef1dcc48",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "1ded73c929955adaa954df054c5b9711",
+              "title": "Decimal multiplication place value",
+              "checksum": "9212daefc787dda11112ab3a49550910"
+            },
+            {
+              "kolibri_id": "8cde67b8ae49579eac960a5b8e2dc50d",
+              "title": "Multiplying decimals like 0.847x3.54 (standard algorithm)",
+              "checksum": "d6120145da50fda46239d1f40c91fd84"
+            }
+          ]
+        },
+        {
+          "id": "u5-using-long-division",
+          "title": "Using long division",
+          "kolibri_id": "b8e03f4ac7f85d1daadf31f7ed68fb13",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "e02c35d2ba2c5c8caad2a5ff0cf91a85",
+              "title": "Division by 2-digits",
+              "checksum": "ea1eb7a848b294b5d3ce31ab7651499b"
+            }
+          ]
+        },
+        {
+          "id": "u5-dividing-numbers-that-result-in-a-decima",
+          "title": "Dividing numbers that result in a decimal",
+          "kolibri_id": "be00307823f45da4a2b0c2ad43aed2d9",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c3d2f78bbe445d39ba6423218e51c76b",
+              "title": "Divide whole numbers to get a decimal",
+              "checksum": "ea003525af715638a04ccf05374261d1"
+            }
+          ]
+        },
+        {
+          "id": "u5-dividing-a-decimal-by-a-decimal",
+          "title": "Dividing a decimal by a decimal",
+          "kolibri_id": "3ca1a8ab06b35a5ca88e3199f92dadb8",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "a362ecad79df572a834aeb64d2d213e7",
+              "title": "Dividing decimals: hundredths",
+              "checksum": "0c9cd191309c00bbe5ce99454caec4b1"
+            },
+            {
+              "kolibri_id": "14378f157d355084b9bc4232d8d159f7",
+              "title": "Dividing decimals: thousandths",
+              "checksum": "7e25c16b0d2780444b71f1c91346138b"
+            }
+          ]
+        },
+        {
+          "id": "u5-solving-problems-involving-decimals",
+          "title": "Solving problems involving decimals",
+          "kolibri_id": "08ee7a699ce95a9a986aa9f3275d691b",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "f3ed9617827a54e289ba2f21d0dcec97",
+              "title": "Adding & subtracting decimals word problems",
+              "checksum": "d561ca05883f5be74dbb5e782b533c66"
+            },
+            {
+              "kolibri_id": "5e1858a67d855a30b91f1adbbf607547",
+              "title": "Solve two-step word problems involving adding and subtracting decimals",
+              "checksum": "883395e50fb82c9bcb24bcc614c334cd"
+            },
+            {
+              "kolibri_id": "3611175807d65e89bae76b4b484b613e",
+              "title": "Multiply decimals word problems",
+              "checksum": "672ffc01c62d00945f0b275b8ce4b88c"
+            },
+            {
+              "kolibri_id": "a64598a582305344887757221ff7daa7",
+              "title": "Multiply decimals two-step word problems",
+              "checksum": "55eeb4ae31e579881ea033f1d0fac348"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u6",
+      "order": 6,
+      "title": "Expressions and equations",
+      "kolibri_id": "5adf78f2ab115e7eb017bbd01ec966f7",
+      "status": "build_target",
+      "lessons": [
+        {
+          "id": "u6-tape-diagrams-and-equations",
+          "title": "Tape diagrams and equations",
+          "kolibri_id": "a1d2f9eaaf7954eb8c8e36312c503d0c",
+          "engine": "stepcheck",
+          "exercises": [
+            {
+              "kolibri_id": "3e3bc1386ca75c8a8614bb68ecb9a269",
+              "title": "Identify equations from visual models (tape diagrams)",
+              "checksum": "53305a1fda5c2e66c7c1cebcdff00565"
+            }
+          ]
+        },
+        {
+          "id": "u6-truth-and-equations",
+          "title": "Truth and equations",
+          "kolibri_id": "7334601c26e8565687c583b9697ac0b1",
+          "engine": "stepcheck",
+          "exercises": [
+            {
+              "kolibri_id": "ec051039930f5b60a77202f11374cd75",
+              "title": "Testing solutions to equations",
+              "checksum": "69ea87c55ee34fbd581f0ba68b5f24ac"
+            }
+          ]
+        },
+        {
+          "id": "u6-staying-in-balance",
+          "title": "Staying in balance",
+          "kolibri_id": "3ab1b4aa908a5fe6a16e01fa318f8fa5",
+          "engine": "stepcheck",
+          "exercises": [
+            {
+              "kolibri_id": "1013346e13b45a778c37bca991b23d00",
+              "title": "Identify equations from visual models (hanger diagrams)",
+              "checksum": "6ac09c20def64883ad322328f167e25d"
+            },
+            {
+              "kolibri_id": "a93de0a83b2d5c0cb79a99282241eb0e",
+              "title": "Solve equations from visual models",
+              "checksum": "28853b3b00797cd96479c16e0974aa12"
+            }
+          ]
+        },
+        {
+          "id": "u6-practice-solving-equations-and-represent",
+          "title": "Practice solving equations and representing situations with equations",
+          "kolibri_id": "f35cb8906f1b552ba9d15ee4708c2513",
+          "engine": "stepcheck",
+          "exercises": [
+            {
+              "kolibri_id": "f38ada6de3c15731adf4fb5a6971d3f4",
+              "title": "One-step addition & subtraction equations",
+              "checksum": "5ea62bd29551a34d421e8f2d24728ce8"
+            },
+            {
+              "kolibri_id": "76b2c8d951d35c2a90a1fed0c1361fa1",
+              "title": "One-step addition & subtraction equations: fractions & decimals",
+              "checksum": "f3963d4ac3950996705d9f582ee9918e"
+            },
+            {
+              "kolibri_id": "5084e8ec6ea458218a744ca86e83ca0c",
+              "title": "One-step multiplication & division equations",
+              "checksum": "ea17112e459d87c3f35d62af7781cb0f"
+            },
+            {
+              "kolibri_id": "1ea27dd9cd135f088ff3571af977edaf",
+              "title": "One-step multiplication & division equations: fractions & decimals",
+              "checksum": "28620d045e8cc6fe0ad5cfbd24d52485"
+            }
+          ]
+        },
+        {
+          "id": "u6-represent-situations-with-equations",
+          "title": "Represent situations with equations",
+          "kolibri_id": "8d5600dd2a1f5921a63bd9a8abf60e38",
+          "engine": "stepcheck",
+          "exercises": [
+            {
+              "kolibri_id": "2df8b720f46f502aaec72a9c30d9da03",
+              "title": "Translate one-step equations and solve",
+              "checksum": "42310296eb3bf6781dd75eff4b3b82a8"
+            },
+            {
+              "kolibri_id": "2238809ac4ed54e586c54e38673685a6",
+              "title": "Model with one-step equations",
+              "checksum": "54cb98334712ebe53d81bee7b3989a98"
+            },
+            {
+              "kolibri_id": "b8412c6073855045b19ee87a7a2a5410",
+              "title": "Model with one-step equations and solve",
+              "checksum": "5b01a164ba8d3497268a0a6ecb134a79"
+            }
+          ]
+        },
+        {
+          "id": "u6-write-expressions-with-variables",
+          "title": "Write expressions with variables",
+          "kolibri_id": "e0ccf39726965c1bb3c56ee7756e9c09",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "97ed3598b6ca51f793bd47bf34afcf9f",
+              "title": "Evaluating expressions with one variable",
+              "checksum": "393abd9346e4dec6a5dad400e6e15835"
+            },
+            {
+              "kolibri_id": "f35bcded6fb8538ca9a93565c5fda353",
+              "title": "Writing basic expressions word problems",
+              "checksum": "ae127cff6a5741b9815922f1fee5adaf"
+            }
+          ]
+        },
+        {
+          "id": "u6-the-distributive-property--part-1",
+          "title": "The distributive property, part 1",
+          "kolibri_id": "963012a357c45f7eb53f17a56502983f",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "35bf0e89f55952488a08828a9752e161",
+              "title": "Distributive property",
+              "checksum": "cc57a9e708aabd8621dda658dd9bab6f"
+            },
+            {
+              "kolibri_id": "22ca1aa942a45fdbaea6b313858a932d",
+              "title": "Multiply 3- and 4-digits by 1-digit with distributive property",
+              "checksum": "892ee5178a340a881826ead9d6c0c79a"
+            }
+          ]
+        },
+        {
+          "id": "u6-the-distributive-property--part-2",
+          "title": "The distributive property, part 2",
+          "kolibri_id": "02a4f7ce42105e6fa8bdb181f578077e",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "18d94075a56f51e398c20094d556c85a",
+              "title": "Distributive property with variables",
+              "checksum": "3dee788f5b5081a6204c6584df6fa522"
+            }
+          ]
+        },
+        {
+          "id": "u6-the-distributive-property--part-3--optio",
+          "title": "The distributive property, part 3 (optional)",
+          "kolibri_id": "8e68885a575f584d88073ed4fa1fc44d",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "8656af8c76785a3f9752becac8a09258",
+              "title": "Create equivalent expressions by factoring",
+              "checksum": "58274ad80b99b84e5fc7f53e2e7eb644"
+            },
+            {
+              "kolibri_id": "a6fd87b86973518092185c1162c0594c",
+              "title": "Factor with distributive property (variables)",
+              "checksum": "4cab5b87c204801c68988f85a8580e4c"
+            },
+            {
+              "kolibri_id": "3f2ebcc7b4be531f9da3489e5740f550",
+              "title": "Combining like terms",
+              "checksum": "97d7fe0f7572a8dd8aa8ead1c7d3a9bd"
+            },
+            {
+              "kolibri_id": "cf84212ca98759a98d4297dd2e2316ef",
+              "title": "Equivalent expressions",
+              "checksum": "7dfb7c69ca41bee7a99fd6f56140d95b"
+            }
+          ]
+        },
+        {
+          "id": "u6-meaning-of-exponents",
+          "title": "Meaning of exponents",
+          "kolibri_id": "2abedb562ed55d82b6001a7b58c37139",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "f3005890c1ee53ecb740931022e06d98",
+              "title": "Meaning of exponents",
+              "checksum": "31710de62db3244572025d53aa971c16"
+            },
+            {
+              "kolibri_id": "00ef5513f96657d583610ce1dcacd129",
+              "title": "Powers of whole numbers",
+              "checksum": "086e238ac67c6be7f054b6f1ed2555a8"
+            }
+          ]
+        },
+        {
+          "id": "u6-equivalent-exponential-expressions",
+          "title": "Equivalent exponential expressions",
+          "kolibri_id": "65f8d2c5cd5c5be8a0f31a8e45926c97",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "6f1e660ebe67523a98d69b4906ac5aa1",
+              "title": "Evaluating expressions with variables word problems",
+              "checksum": "4b82f69715e50559c3633e05a477c6b5"
+            },
+            {
+              "kolibri_id": "8b7541dc05e65828ae0c5c3be9f08afc",
+              "title": "Powers of fractions and decimals",
+              "checksum": "5dbcdcceb9a021129627ccdfa9bc7af3"
+            },
+            {
+              "kolibri_id": "9273b20411155d30aaf5ba28671fb848",
+              "title": "Variable expressions with exponents",
+              "checksum": "b333e8a1ea0abcaf3f1fe54d01df56f9"
+            }
+          ]
+        },
+        {
+          "id": "u6-two-related-quantities--part-1",
+          "title": "Two related quantities, part 1",
+          "kolibri_id": "ca248bbdee205dd6b5935e479bca5ed6",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "f7f2a753046e504a85698cab66746945",
+              "title": "Independent versus dependent variables",
+              "checksum": "f7dcca069e7d8b45231bcadd17787ce6"
+            },
+            {
+              "kolibri_id": "bcfd85f850e55b08aefedac1a9c7c8ab",
+              "title": "Ratios on coordinate plane",
+              "checksum": "d387055f378d3043426e7be32a18a03e"
+            },
+            {
+              "kolibri_id": "3de70fa73a875fe2ba7a2249d1e28186",
+              "title": "Tables from equations with 2 variables",
+              "checksum": "6b509f6509cba0438d8113e51f06b179"
+            },
+            {
+              "kolibri_id": "4b49ce53810d5c7f986a06328784e99a",
+              "title": "Match equations to coordinates on a graph",
+              "checksum": "8bded406b61eb8b31391907c17f96279"
+            }
+          ]
+        },
+        {
+          "id": "u6-tables--equations--and-graphs--oh-my",
+          "title": "Tables, equations, and graphs, oh my!",
+          "kolibri_id": "0bdd7100d09d5874a93200ac2888d433",
+          "engine": "stepcheck",
+          "exercises": [
+            {
+              "kolibri_id": "70acacf485035309b28965554f9ef506",
+              "title": "Relationships between quantities in equations",
+              "checksum": "5fb19065886b16804b21276b92157746"
+            },
+            {
+              "kolibri_id": "525f71c8f6e452e3a3211752bdcadb08",
+              "title": "Analyze relationships between variables",
+              "checksum": "1865efbaafb86b324fa9871c987c7016"
+            }
+          ]
+        },
+        {
+          "id": "u6-extra-practice--expressions",
+          "title": "Extra practice: Expressions",
+          "kolibri_id": "cac563cc67b45fd3bf63b1621d48708f",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "e19bd136b9225543b40e838c16e9df88",
+              "title": "Parts of algebraic expressions",
+              "checksum": "84561d61040d53965d2a8c999802284e"
+            },
+            {
+              "kolibri_id": "c6715b1d308d5f04bd5cc93a69837ed4",
+              "title": "Evaluating expressions with multiple variables",
+              "checksum": "1b0f1cc830e7d5a7091295234f9f1e74"
+            },
+            {
+              "kolibri_id": "8ac7fb1e4e6d5df6bac07c49d82c2bc6",
+              "title": "Evaluating expressions with multiple variables: fractions & decimals",
+              "checksum": "9e5e48e816b2b89fdbcc3212aadeac27"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u7",
+      "order": 7,
+      "title": "Rational numbers",
+      "kolibri_id": "5f591b969ad157ab8d6629d68a289e10",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u7-positive-and-negative-numbers",
+          "title": "Positive and negative numbers",
+          "kolibri_id": "04bbc97db4ec5f4180fa3947416f4da2",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c7a7f2ee081450aeb1b32d42806a0f52",
+              "title": "Negative decimals on the number line",
+              "checksum": "84b4c6a0cc5f2bd918b8bfce60b1f685"
+            },
+            {
+              "kolibri_id": "4de7c568db2e559393b47f7f31c404b1",
+              "title": "Interpreting negative numbers",
+              "checksum": "9aeaf5eea7407289672a646208fbbfde"
+            }
+          ]
+        },
+        {
+          "id": "u7-points-on-the-number-line",
+          "title": "Points on the number line",
+          "kolibri_id": "88acf32c638f5511831ada3b2ed59869",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "5eed97d8c7d35d0ab38b9f556501bdff",
+              "title": "Negative decimals on the number line",
+              "checksum": "84b4c6a0cc5f2bd918b8bfce60b1f685"
+            },
+            {
+              "kolibri_id": "8c2b9f9f3c7b5484a9ca18c063574657",
+              "title": "Negative fractions on the number line",
+              "checksum": "bd023a3ebb64039a22c00ab5b722e3f2"
+            },
+            {
+              "kolibri_id": "1369b4e2dcde5d4290b1b1275c2f7752",
+              "title": "Negative symbol as opposite",
+              "checksum": "dfefb04025c9f62570f1f5df79450ba0"
+            },
+            {
+              "kolibri_id": "5dd4aaa9346e5a39b1523776eb7663c0",
+              "title": "Number opposites",
+              "checksum": "f75e4a7a19140edb614dc5fa3d0b54d8"
+            },
+            {
+              "kolibri_id": "31917ca25fbd573fa5c180ce3b688286",
+              "title": "Number opposites challenge",
+              "checksum": "0f76cd28cc54e895fac1ef75fe78b0c4"
+            }
+          ]
+        },
+        {
+          "id": "u7-comparing-positive-and-negative-numbers",
+          "title": "Comparing positive and negative numbers",
+          "kolibri_id": "1eaf1eca15b15894a5d88dc1bae8d461",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "dc521d6b3f865a678d9f41c94357aab4",
+              "title": "Compare rational numbers using a number line",
+              "checksum": "f55ad0877b0d9abce7c211bcbcd9a7e3"
+            },
+            {
+              "kolibri_id": "9452a8f397095e82a8debbdcefc0b4cd",
+              "title": "Compare rational numbers",
+              "checksum": "f71fdb46749a258825557a93cb46837e"
+            },
+            {
+              "kolibri_id": "9eb824185d965fd5bb7d303d5beb03b3",
+              "title": "Writing numerical inequalities",
+              "checksum": "c8def3a9fbe26722fd55822b36431c50"
+            }
+          ]
+        },
+        {
+          "id": "u7-ordering-rational-numbers",
+          "title": "Ordering rational numbers",
+          "kolibri_id": "2fa78bbe5b9d573a9f0998e7ea8ac5f2",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "fbe1c4a282ad5f71ab741f7e055df633",
+              "title": "Ordering small negative numbers",
+              "checksum": "c22d5cca47c3ce92c4b153190a0ad722"
+            },
+            {
+              "kolibri_id": "749e6b96dba254739f06f0014d434a52",
+              "title": "Ordering rational numbers",
+              "checksum": "be96175fbc55a59e67a09abb4ceec9d0"
+            }
+          ]
+        },
+        {
+          "id": "u7-absolute-value-of-numbers",
+          "title": "Absolute value of numbers",
+          "kolibri_id": "ade47e8cecc1511183185dce5ea4deb6",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "e644abd664135656b389be518499fd8b",
+              "title": "Finding absolute values",
+              "checksum": "391fd78c417a22458a1e86293b8731a6"
+            },
+            {
+              "kolibri_id": "020fe2204f0d5c8993207549f7ebbc89",
+              "title": "Meaning of absolute value",
+              "checksum": "667ee5225f95e921ad6b623e8e6dfb67"
+            },
+            {
+              "kolibri_id": "e23ac32af74d5684ab476f84f3e7535b",
+              "title": "Compare and order absolute values",
+              "checksum": "f39467026ef29f892f48efbabd14678b"
+            }
+          ]
+        },
+        {
+          "id": "u7-comparing-numbers-and-distance-from-zero",
+          "title": "Comparing numbers and distance from zero",
+          "kolibri_id": "29005c9cc1345a769cb4ae2a63d9255e",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "523c91886abb5a5e9eb39f40bb8968dd",
+              "title": "Comparing absolute values challenge",
+              "checksum": "53b839358c2881b9f1cfb4fbc4b89852"
+            },
+            {
+              "kolibri_id": "3e9cadc395055f59b4a5ce059ba9bcac",
+              "title": "Interpreting absolute value",
+              "checksum": "a4f99c1e80bd74045a055774c26c02f8"
+            }
+          ]
+        },
+        {
+          "id": "u7-solutions-to-inequalities",
+          "title": "Solutions to inequalities",
+          "kolibri_id": "01ccd6631b0a563cbbc2e28ca2452dbf",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "e8db0558aff05b44a723aae7fe641f83",
+              "title": "Testing solutions to inequalities (basic)",
+              "checksum": "a7eeeefb92bbd38800ce15cdf0cb6d4f"
+            },
+            {
+              "kolibri_id": "26864e9e816a5cb6b19c8523b8f86776",
+              "title": "Graphing basic inequalities",
+              "checksum": "16d0453282a22e9b639416a55a76bc41"
+            },
+            {
+              "kolibri_id": "24495d1fec885f189ef3554309f55798",
+              "title": "Inequality from graph",
+              "checksum": "067f5780ceba5da91aa0f6c6a7b08fa8"
+            },
+            {
+              "kolibri_id": "d8d6eb97ade0511c80e3f8c70c357ca2",
+              "title": "Plotting inequalities",
+              "checksum": "28fb174ea3035e1d7eaa695e82295ad1"
+            },
+            {
+              "kolibri_id": "2c6b920ec8fc5bad85d0026328c33610",
+              "title": "Inequalities word problems",
+              "checksum": "17c6b8995af195a770832ede5a550b60"
+            }
+          ]
+        },
+        {
+          "id": "u7-points-on-the-coordinate-plane",
+          "title": "Points on the coordinate plane",
+          "kolibri_id": "c4e7656a9b5e5c1c864c274a47f4948e",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "ecba2d07c3c7553f9539e29220fe1981",
+              "title": "Points on the coordinate plane",
+              "checksum": "081275502168d6a731f5ea684eca5560"
+            },
+            {
+              "kolibri_id": "956cc7bfa0d1583aa8f3a7bc47fb15e9",
+              "title": "Quadrants on the coordinate plane",
+              "checksum": "7cfd0590e58a7658e21d5b119551dd5d"
+            }
+          ]
+        },
+        {
+          "id": "u7-distances-on-a-coordinate-plane",
+          "title": "Distances on a coordinate plane",
+          "kolibri_id": "3d1884be6b1253ebbac976a3f6bc40d5",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "cc9debe65e3a532ebd13462c8dc02f58",
+              "title": "Distance between points: vertical or horizontal",
+              "checksum": "41d0bb7b24dd2debb8e03dc282477e94"
+            },
+            {
+              "kolibri_id": "d492e0c669065f0a8b1b562f48c005ca",
+              "title": "Coordinate plane problems in all four quadrants",
+              "checksum": "61ccf7de73c59ce3c7fbf1ce2d8fdf2a"
+            }
+          ]
+        },
+        {
+          "id": "u7-shapes-on-a-coordinate-plane",
+          "title": "Shapes on a coordinate plane",
+          "kolibri_id": "88c5d5d2d0535d4698a85b3972353955",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "b0df22a87538558f909cc20f364e6d2c",
+              "title": "Drawing polygons with coordinates",
+              "checksum": "48ba9f5137fb27128cf9c54d7aef7ab0"
+            },
+            {
+              "kolibri_id": "eb1e993bd79f549e909a02ac4d1e0305",
+              "title": "Quadrilateral problems on the coordinate plane",
+              "checksum": "8942e4b547ead56c64c704ad5a4b390d"
+            }
+          ]
+        },
+        {
+          "id": "u7-common-factors",
+          "title": "Common factors",
+          "kolibri_id": "a651e0e0095954a0b02e3bf358f93b74",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "dee594ff2bab55cca21a0623b552d3ff",
+              "title": "Identify factors",
+              "checksum": "22c4cb5732905bc1a70df42136e6c85a"
+            },
+            {
+              "kolibri_id": "8b6ded10a07c595f94232263bb2e6ec7",
+              "title": "Greatest common factor",
+              "checksum": "06faa585686c0d62ff65b024c368e4f6"
+            }
+          ]
+        },
+        {
+          "id": "u7-common-multiples",
+          "title": "Common multiples",
+          "kolibri_id": "49f10265de8257a0805a6b7956ce5175",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "de0d7776527a517192c9497c8f8c94fc",
+              "title": "Identify multiples",
+              "checksum": "9f934ec5ddb6e17ed44ca1a6a9ba10cf"
+            },
+            {
+              "kolibri_id": "92228462368c567c865c2389b3693e03",
+              "title": "Least common multiple",
+              "checksum": "734281d8279cadfb84eb965b2ce012ea"
+            }
+          ]
+        },
+        {
+          "id": "u7-using-common-multiples-and-common-factor",
+          "title": "Using common multiples and common factors",
+          "kolibri_id": "8f9b05ae07d8551da6ccbf64980b2e77",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "5b8c0fdf45b05c038456378026ea5c9d",
+              "title": "GCF & LCM word problems",
+              "checksum": "f669f8b089971004003238158bce1762"
+            }
+          ]
+        },
+        {
+          "id": "u7-extra-practice--inequalities",
+          "title": "Extra practice: Inequalities",
+          "kolibri_id": "34752980904051f59d6f54f0d7265433",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "176d6e99f72f551ba1adbe26d3ed4f62",
+              "title": "Identify equations, expressions, and inequalities",
+              "checksum": "1d631f7da8259e1771f273cb751e56a0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u8",
+      "order": 8,
+      "title": "Data sets and distribution",
+      "kolibri_id": "30a9640838c65184b96a9669623ad41e",
+      "status": "skeleton",
+      "lessons": [
+        {
+          "id": "u8-statistical-questions",
+          "title": "Statistical questions",
+          "kolibri_id": "75833146d45a5b3fa422a63ac7a6c940",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "ac6c0c57e49759498d8998d312f48ad0",
+              "title": "Statistical questions",
+              "checksum": "1014ccb73bdb55c3454f744edc656259"
+            }
+          ]
+        },
+        {
+          "id": "u8-representing-data-graphically",
+          "title": "Representing data graphically",
+          "kolibri_id": "ffa87868db1f52baa1249df94cc1fed4",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "0853ad7239af5c0b9df0e255dfc777e5",
+              "title": "Creating frequency tables",
+              "checksum": "1acb728fd88b259c7d85d54666a089b4"
+            },
+            {
+              "kolibri_id": "d73ae47db1075a76b563fdf9227ff5b5",
+              "title": "Creating dot plots",
+              "checksum": "94f16bc6d60c458e5f3a53296c174bc3"
+            }
+          ]
+        },
+        {
+          "id": "u8-dot-plots",
+          "title": "Dot plots",
+          "kolibri_id": "ba70ef09ae515977ae36fbf5f08171f2",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "0a05d54331b55845b3da5806d5ddfec9",
+              "title": "Reading dot plots & frequency tables",
+              "checksum": "9e052fd1b2e8858c0b418587cc473981"
+            }
+          ]
+        },
+        {
+          "id": "u8-using-dot-plots-to-answer-statistical-qu",
+          "title": "Using dot plots to answer statistical questions",
+          "kolibri_id": "6e11bfdaab295e11a62223cb0c93cdaa",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "909bd062667f50508737bfc307f6031f",
+              "title": "Estimate center using dot plots",
+              "checksum": "f8a73067bf80acdc05565b6ca2bfbf2a"
+            }
+          ]
+        },
+        {
+          "id": "u8-interpreting-histograms",
+          "title": "Interpreting histograms",
+          "kolibri_id": "71cb06bc079959cda1dd345168eb8f0d",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "9ad575c9fc9e54319f98d7d024bf53f7",
+              "title": "Create histograms",
+              "checksum": "96ccf3b437598f3925d3633f6b1de2a3"
+            }
+          ]
+        },
+        {
+          "id": "u8-using-histograms-to-answer-statistical-q",
+          "title": "Using histograms to answer statistical questions",
+          "kolibri_id": "cc81e99ab7935f3b8d06b063e6ba96b1",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "03bcd8c8603154e4bb3005f6b1384f00",
+              "title": "Read histograms",
+              "checksum": "eaea6dab9c831cfa6227b6d698e81418"
+            }
+          ]
+        },
+        {
+          "id": "u8-finding-and-interpreting-the-mean-as-the",
+          "title": "Finding and interpreting the mean as the balance point",
+          "kolibri_id": "f9111c1b26b35fde918c0bbfcbdf842b",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "fbf65112f500593b97b52cdff2b7db2c",
+              "title": "Calculating the mean",
+              "checksum": "72fd1f63f4f42ea6b32104c9d6140012"
+            },
+            {
+              "kolibri_id": "025f6a296cc458c4a85ebe96d2aaae49",
+              "title": "Calculating the mean: data displays",
+              "checksum": "8cab3a40f43217ab64c4de21bd1b6532"
+            }
+          ]
+        },
+        {
+          "id": "u8-variability-and-mad",
+          "title": "Variability and MAD",
+          "kolibri_id": "94bfdb4d11485175a0eebc5a139a4bec",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "5a115e29daba53a9bfdb3ddc1d3ee0ce",
+              "title": "Mean absolute deviation (MAD)",
+              "checksum": "d3aba4c0206b05dcab48e50d73311422"
+            }
+          ]
+        },
+        {
+          "id": "u8-median",
+          "title": "Median",
+          "kolibri_id": "0cc098212c665c91b424cb6066ed2d50",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "f7e4f1b7888c5530ba51b90d07eab706",
+              "title": "Calculating the median",
+              "checksum": "e09da9d42d74e18deba6e7b9cc7a9cb8"
+            },
+            {
+              "kolibri_id": "a9a28ba0f1935c56abdd8165dab2dab1",
+              "title": "Calculating the median: data displays",
+              "checksum": "b6b1eb762c97f9112b2d52278bbcbb34"
+            }
+          ]
+        },
+        {
+          "id": "u8-quartiles-and-interquartile-range",
+          "title": "Quartiles and interquartile range",
+          "kolibri_id": "369ecfe90e6a5ac39939265a06a917af",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "0c74fd3590385d88ae8059a6948d3287",
+              "title": "Interquartile range (IQR)",
+              "checksum": "22061c7cae107721f69da6b5935f59c4"
+            }
+          ]
+        },
+        {
+          "id": "u8-box-plots",
+          "title": "Box plots",
+          "kolibri_id": "a682f474323b5263a558dac6779cdd6f",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "c4edf5e30f155dedbb743cda73bc45b6",
+              "title": "Reading box plots",
+              "checksum": "4f91cddf2d533c1288a3855737589369"
+            },
+            {
+              "kolibri_id": "c857df2be1dc5818a71d48ba67271905",
+              "title": "Creating box plots",
+              "checksum": "6e58422eb109282b946668a5db4526f3"
+            },
+            {
+              "kolibri_id": "26d8d593a43a5b50ba5d8c23f3ae4e5d",
+              "title": "Comparing data displays",
+              "checksum": "3eabc5dc5d2c012857224f215bc54d9f"
+            }
+          ]
+        },
+        {
+          "id": "u8-using-data-to-solve-problems--optional",
+          "title": "Using data to solve problems (optional)",
+          "kolibri_id": "546747e2aca95772b7b65bde9e960d04",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "273e8d21d9b85f5e829cb1b1dd069081",
+              "title": "Shape of distributions",
+              "checksum": "5e3e444f4a11ec1e8da8bd8fe2d335c3"
+            },
+            {
+              "kolibri_id": "994770825d5855278ba5efb4ffb969d2",
+              "title": "Clusters, gaps, & peaks in data distributions",
+              "checksum": "f18a0ad3c473ace8d86d0906acbb65d5"
+            }
+          ]
+        },
+        {
+          "id": "u8-extra-practice--mean",
+          "title": "Extra practice: Mean",
+          "kolibri_id": "e8c5249a0eff5aeaa7f36a240bac5952",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "560e4415119458fea9ef7e33974e68a5",
+              "title": "Missing value given the mean",
+              "checksum": "638097e8feb0787169bd80ce5f4f42f5"
+            }
+          ]
+        },
+        {
+          "id": "u8-extra-practice--box-plots",
+          "title": "Extra practice: Box plots",
+          "kolibri_id": "d754c4e49a3a501894a85cc99346c49f",
+          "engine": "ai",
+          "exercises": [
+            {
+              "kolibri_id": "8104254a6568543299690e334b63ff64",
+              "title": "Interpreting quartiles",
+              "checksum": "dc23d8276997c76773ec74248367ed66"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

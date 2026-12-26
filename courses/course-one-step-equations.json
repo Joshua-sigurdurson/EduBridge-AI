@@ -1,0 +1,573 @@
+{
+  "course_id": "one-step-equations",
+  "title": "One-Step Linear Equations",
+  "subtitle": "Grade 6 · Expressions & Equations",
+  "standard": "6.EE.B.7",
+  "source": "Open Up Resources / Illustrative Mathematics 6-8 Math (CC BY 4.0)",
+  "nodes": [
+    {
+      "id": "mult",
+      "title": "Multiplication Equations",
+      "subtitle": "Solve px = q by dividing",
+      "videos": [
+        {
+          "title": "What is a variable?",
+          "checksum": "5944950109edfd13029e9feb1f8b69d9",
+          "present": true,
+          "summary": "A letter like x is just a stand-in for a number we don't know yet. Solving the equation means finding the one value x has to be."
+        },
+        {
+          "title": "Same thing to both sides of equations",
+          "checksum": "0970a0a03b843019866570e258b141a5",
+          "present": true,
+          "summary": "An equation is a balance scale — both sides weigh the same. Whatever you do to one side you must do to the other, or it stops being true."
+        }
+      ],
+      "teach": {
+        "idea": "An equation like 8x = 56 is a balance scale: the left side weighs exactly the same as the right. The term 8x means \"8 copies of x.\"",
+        "rule": "To get x by itself, undo the multiplication — divide BOTH sides by the number in front of x. Doing the same thing to both sides keeps the scale balanced.",
+        "example": {
+          "equation": "3x = 12",
+          "steps": [
+            "3x = 12",
+            "x = 12 ÷ 3",
+            "x = 4"
+          ],
+          "note": "Divide both sides by 3. Whatever you do to one side, do to the other."
+        },
+        "examples": [
+          {
+            "label": "One-step: ax = b",
+            "equation": "3x = 12",
+            "steps": [
+              "3x = 12",
+              "x = 12 ÷ 3",
+              "x = 4"
+            ],
+            "note": "Divide both sides by 3. Whatever you do to one side, do to the other."
+          },
+          {
+            "label": "Two-step: ax + b = c",
+            "equation": "2x + 3 = 11",
+            "steps": [
+              "2x + 3 = 11",
+              "2x = 11 − 3",
+              "2x = 8",
+              "x = 8 ÷ 2",
+              "x = 4"
+            ],
+            "note": "When a number is BOTH multiplied and added to x, peel them off in two moves: first subtract the +3 from both sides, then divide both sides by 2. Same balance rule — just one extra step."
+          }
+        ]
+      },
+      "problem_ids": [
+        "g6-u6-l4-eq-03",
+        "g6-u6-l4-eq-01",
+        "g6-u6-l4-eq-05"
+      ],
+      "feynman": [
+        {
+          "label": "Use the inverse operation (undo the multiplication)",
+          "keywords": [
+            "inverse",
+            "undo",
+            "opposite",
+            "reverse",
+            "逆运算",
+            "抵消"
+          ]
+        },
+        {
+          "label": "Divide (not add or subtract)",
+          "keywords": [
+            "divide",
+            "dividing",
+            "division",
+            "÷",
+            "divided by",
+            "除"
+          ]
+        },
+        {
+          "label": "Do it to BOTH sides",
+          "keywords": [
+            "both sides",
+            "each side",
+            "other side",
+            "same to both",
+            "every side",
+            "两边",
+            "两侧"
+          ]
+        },
+        {
+          "label": "It keeps the equation balanced / equal",
+          "keywords": [
+            "balance",
+            "balanced",
+            "equal",
+            "level",
+            "scale",
+            "stays the same",
+            "平衡",
+            "相等"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "add",
+      "title": "Addition Equations",
+      "subtitle": "Solve x + p = q by subtracting",
+      "videos": [
+        {
+          "title": "Why aren't we using the multiplication sign?",
+          "checksum": "fdf8af02ffd0bd32f21975e3319c1b78",
+          "present": true,
+          "summary": "When a number sits right next to x, like 5x, it means multiply — we drop the × sign so it isn't confused with the letter x."
+        },
+        {
+          "title": "Same thing to both sides of equations",
+          "checksum": "0970a0a03b843019866570e258b141a5",
+          "present": true,
+          "summary": "Keep the scale level: subtract the same number from both sides to peel it away from x without breaking the equation."
+        }
+      ],
+      "teach": {
+        "idea": "In an equation like x + 5 = 12, the number 5 has been ADDED to x. The two sides still balance.",
+        "rule": "To get x by itself, undo the addition — subtract that number from BOTH sides. The scale stays level.",
+        "example": {
+          "equation": "x + 5 = 12",
+          "steps": [
+            "x + 5 = 12",
+            "x = 12 − 5",
+            "x = 7"
+          ],
+          "note": "Subtract 5 from both sides. The inverse of adding is subtracting."
+        }
+      },
+      "problem_ids": [
+        "g6-u6-l4-eq-02",
+        "g6-u6-l4-eq-09",
+        "g6-u6-l4-eq-11"
+      ],
+      "feynman": [
+        {
+          "label": "Use the inverse operation (undo the addition)",
+          "keywords": [
+            "inverse",
+            "undo",
+            "opposite",
+            "reverse",
+            "逆运算",
+            "抵消"
+          ]
+        },
+        {
+          "label": "Subtract (not multiply or divide)",
+          "keywords": [
+            "subtract",
+            "subtracting",
+            "subtraction",
+            "minus",
+            "take away",
+            "减"
+          ]
+        },
+        {
+          "label": "Do it to BOTH sides",
+          "keywords": [
+            "both sides",
+            "each side",
+            "other side",
+            "same to both",
+            "every side",
+            "两边",
+            "两侧"
+          ]
+        },
+        {
+          "label": "It keeps the equation balanced / equal",
+          "keywords": [
+            "balance",
+            "balanced",
+            "equal",
+            "level",
+            "scale",
+            "stays the same",
+            "平衡",
+            "相等"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "twostep",
+      "title": "Two-Step Equations",
+      "subtitle": "Solve ax + b = c in two moves",
+      "videos": [
+        {
+          "title": "Same thing to both sides of equations",
+          "checksum": "0970a0a03b843019866570e258b141a5",
+          "present": true,
+          "summary": "An equation is a balance scale — both sides weigh the same. Whatever you do to one side you must do to the other, or it stops being true."
+        },
+        {
+          "title": "Why aren't we using the multiplication sign?",
+          "checksum": "fdf8af02ffd0bd32f21975e3319c1b78",
+          "present": true,
+          "summary": "When a number sits right next to x, like 2x, it means multiply — we just drop the × sign so it isn't confused with the letter x."
+        }
+      ],
+      "teach": {
+        "idea": "An equation like 2x + 3 = 11 does TWO things to x: it multiplies by 2 AND adds 3. To free x, undo them — the adding/subtracting first, then the multiplying.",
+        "rule": "Undo the +3 first (subtract 3 from both sides), then undo the ×2 (divide both sides by 2). Two moves, same balance rule.",
+        "examples": [
+          {
+            "label": "Subtract, then divide",
+            "equation": "2x + 3 = 11",
+            "steps": [
+              "2x + 3 = 11",
+              "2x = 11 − 3",
+              "2x = 8",
+              "x = 8 ÷ 2",
+              "x = 4"
+            ],
+            "note": "First peel off the +3, then undo the ×2 by dividing."
+          },
+          {
+            "label": "Add, then divide",
+            "equation": "3x − 5 = 7",
+            "steps": [
+              "3x − 5 = 7",
+              "3x = 7 + 5",
+              "3x = 12",
+              "x = 12 ÷ 3",
+              "x = 4"
+            ],
+            "note": "Undo the −5 by adding 5, then divide both sides by 3."
+          }
+        ]
+      },
+      "feynman": [
+        {
+          "label": "Undo the adding/subtracting FIRST",
+          "keywords": [
+            "first",
+            "add",
+            "subtract",
+            "plus",
+            "minus",
+            "then",
+            "先",
+            "加",
+            "减"
+          ]
+        },
+        {
+          "label": "Then undo the multiply by dividing",
+          "keywords": [
+            "divide",
+            "dividing",
+            "division",
+            "÷",
+            "除"
+          ]
+        },
+        {
+          "label": "Do every move to BOTH sides",
+          "keywords": [
+            "both sides",
+            "each side",
+            "same to both",
+            "两边",
+            "两侧"
+          ]
+        },
+        {
+          "label": "The equation stays balanced",
+          "keywords": [
+            "balance",
+            "balanced",
+            "equal",
+            "level",
+            "平衡",
+            "相等"
+          ]
+        }
+      ],
+      "problem_ids": [
+        "g6-u6-l4-ts-01",
+        "g6-u6-l4-ts-02",
+        "g6-u6-l4-ts-03"
+      ]
+    },
+    {
+      "id": "bothsides",
+      "title": "Variables on Both Sides",
+      "subtitle": "Solve ax + b = cx + d",
+      "videos": [
+        {
+          "title": "What is a variable?",
+          "checksum": "5944950109edfd13029e9feb1f8b69d9",
+          "present": true,
+          "summary": "A letter like x is just a stand-in for a number we don't know yet. Solving the equation means finding the value x has to be."
+        },
+        {
+          "title": "Same thing to both sides of equations",
+          "checksum": "0970a0a03b843019866570e258b141a5",
+          "present": true,
+          "summary": "An equation is a balance scale — both sides weigh the same. Whatever you do to one side you must do to the other, or it stops being true."
+        }
+      ],
+      "teach": {
+        "idea": "Sometimes x shows up on BOTH sides, like 5x = 2x + 9. First gather all the x's onto one side — then it's an equation you already know how to solve.",
+        "rule": "Subtract the smaller x-term from both sides to collect the x's together, then solve as usual.",
+        "examples": [
+          {
+            "label": "Gather the x's",
+            "equation": "5x = 2x + 9",
+            "steps": [
+              "5x = 2x + 9",
+              "5x − 2x = 9",
+              "3x = 9",
+              "x = 9 ÷ 3",
+              "x = 3"
+            ],
+            "note": "Subtract 2x from both sides to bring the x's together."
+          },
+          {
+            "label": "x's one way, numbers the other",
+            "equation": "4x + 1 = 2x + 7",
+            "steps": [
+              "4x + 1 = 2x + 7",
+              "2x + 1 = 7",
+              "2x = 7 − 1",
+              "2x = 6",
+              "x = 3"
+            ],
+            "note": "Move the x's to one side and the numbers to the other."
+          }
+        ]
+      },
+      "feynman": [
+        {
+          "label": "Get all the x's onto ONE side",
+          "keywords": [
+            "one side",
+            "both sides",
+            "gather",
+            "collect",
+            "move",
+            "together",
+            "一边",
+            "两边",
+            "合并"
+          ]
+        },
+        {
+          "label": "Subtract the same x-term from both sides",
+          "keywords": [
+            "subtract",
+            "minus",
+            "take away",
+            "减"
+          ]
+        },
+        {
+          "label": "Then solve it like a normal equation",
+          "keywords": [
+            "solve",
+            "divide",
+            "then",
+            "inverse",
+            "解",
+            "除"
+          ]
+        },
+        {
+          "label": "Keep the equation balanced",
+          "keywords": [
+            "balance",
+            "balanced",
+            "equal",
+            "平衡",
+            "相等"
+          ]
+        }
+      ],
+      "problem_ids": [
+        "g6-u6-l4-bs-01",
+        "g6-u6-l4-bs-02",
+        "g6-u6-l4-bs-03"
+      ]
+    },
+    {
+      "id": "fractions",
+      "title": "Fractions in Equations",
+      "subtitle": "Solve x/a = b and (a/b)x = c",
+      "videos": [
+        {
+          "title": "Same thing to both sides of equations",
+          "checksum": "0970a0a03b843019866570e258b141a5",
+          "present": true,
+          "summary": "An equation is a balance scale — both sides weigh the same. Whatever you do to one side you must do to the other, or it stops being true."
+        },
+        {
+          "title": "What is a variable?",
+          "checksum": "5944950109edfd13029e9feb1f8b69d9",
+          "present": true,
+          "summary": "A letter like x is just a stand-in for a number we don't know yet. Solving the equation means finding the value x has to be."
+        }
+      ],
+      "teach": {
+        "idea": "When x is divided by a number (like x/3) or has a fraction in front (like (2/3)x), you free x the same way — with the inverse operation.",
+        "rule": "To undo dividing by 3, multiply both sides by 3. To undo a (2/3) in front of x, multiply both sides by its flip, 3/2.",
+        "examples": [
+          {
+            "label": "x divided by a number",
+            "equation": "x ÷ 3 = 6",
+            "steps": [
+              "x ÷ 3 = 6",
+              "x = 6 × 3",
+              "x = 18"
+            ],
+            "note": "Dividing by 3 is undone by multiplying both sides by 3."
+          },
+          {
+            "label": "fraction coefficient",
+            "equation": "(2/3)x = 8",
+            "steps": [
+              "(2/3)x = 8",
+              "x = 8 × 3/2",
+              "x = 12"
+            ],
+            "note": "Multiply both sides by the flip of 2/3, which is 3/2."
+          }
+        ]
+      },
+      "feynman": [
+        {
+          "label": "Use the inverse operation",
+          "keywords": [
+            "inverse",
+            "undo",
+            "opposite",
+            "逆运算",
+            "抵消"
+          ]
+        },
+        {
+          "label": "Undo dividing by multiplying",
+          "keywords": [
+            "multiply",
+            "multiplying",
+            "times",
+            "×",
+            "乘"
+          ]
+        },
+        {
+          "label": "Do it to BOTH sides",
+          "keywords": [
+            "both sides",
+            "each side",
+            "两边",
+            "两侧"
+          ]
+        },
+        {
+          "label": "Keep it balanced",
+          "keywords": [
+            "balance",
+            "balanced",
+            "equal",
+            "平衡",
+            "相等"
+          ]
+        }
+      ],
+      "problem_ids": [
+        "g6-u6-l4-fr-01",
+        "g6-u6-l4-fr-02",
+        "g6-u6-l4-fr-03"
+      ]
+    },
+    {
+      "id": "word",
+      "title": "Word Problems",
+      "subtitle": "Translate a situation, then solve",
+      "videos": [
+        {
+          "title": "Representing a relationship with an equation",
+          "checksum": "c2ac1ac11635abdc1f74a213b5403744",
+          "present": true,
+          "summary": "A story hides an equation. Name the unknown with a letter, then write down what equals what."
+        },
+        {
+          "title": "Writing basic expressions: word problems",
+          "checksum": "30024ef5d31461132423849b4fdc8936",
+          "present": true,
+          "summary": "Turn the words into math piece by piece: '$3 per pen, $12 total' becomes 3x = 12. Then solve it like any equation."
+        }
+      ],
+      "teach": {
+        "idea": "A word problem hides an equation inside a story. Your first job is to find the unknown and what is equal to what, and write that as an equation.",
+        "rule": "Translate first, then solve. The hard part is writing the equation — once you have it, you solve it just like before.",
+        "example": {
+          "equation": "A pen costs $3. You have $12. How many pens can you buy?",
+          "steps": [
+            "Let x = number of pens",
+            "3 × x = 12",
+            "x = 12 ÷ 3",
+            "x = 4"
+          ],
+          "note": "\"$3 per pen, $12 total\" becomes 3x = 12. Then solve as a multiplication equation."
+        }
+      },
+      "problem_ids": [
+        "g6-u6-l4-wp-04",
+        "g6-u6-l4-wp-01",
+        "g6-u6-l4-wp-03"
+      ],
+      "feynman": [
+        {
+          "label": "Find the unknown / define a variable",
+          "keywords": [
+            "unknown",
+            "let x",
+            "variable",
+            "represent",
+            "stands for",
+            "未知",
+            "设"
+          ]
+        },
+        {
+          "label": "Translate the story into an equation",
+          "keywords": [
+            "translate",
+            "equation",
+            "equals",
+            "write it",
+            "turn it into",
+            "列式",
+            "方程",
+            "翻译"
+          ]
+        },
+        {
+          "label": "Then solve it like before (inverse operation)",
+          "keywords": [
+            "solve",
+            "inverse",
+            "divide",
+            "subtract",
+            "undo",
+            "解"
+          ]
+        }
+      ]
+    }
+  ]
+}

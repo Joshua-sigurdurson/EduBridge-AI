@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBridge · 功能框架 + 交互重构 demo</title>
+<style>
+/* ==================================================================
+   EduBridge · Functional-framework & interaction-redesign demo
+   Visual system inherited from web/brand-sample.html ("Calm confidence").
+   Product chrome is in English (matches the real app); the dashed
+   "功能说明" notes are in Chinese (they explain the design to you).
+   Self-contained. No backend, no external fonts. Open directly.
+   ================================================================== */
+:root{
+  --bg:#F8F6F0; --surface:#FFFFFF;
+  --ink:#182A2A; --muted:#6E7872; --faint:#9AA39C;
+  --primary:#146B57; --primary-2:#0E5446; --primary-soft:#E7F0EC;
+  --hair:#E7E2D6; --hair-soft:#F0ECE2;
+  --correct:#2E7D5B; --correct-soft:#E4F0E9;
+  --wrong:#B0543E; --wrong-soft:#F6EAE4;
+  --note:#8A6D3B; --note-bg:#FBF7EE; --note-line:#E6D9BE;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+
+/* ---- sidebar (LOBBY only) ---------------------------------------- */
+.side{width:236px;flex:none;padding:20px 14px;display:flex;flex-direction:column;gap:2px;
+  border-right:1px solid var(--hair);position:sticky;top:0;height:100vh;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:600;font-size:15px}
+.mark{display:inline-block;vertical-align:middle}
+.usb{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--hair);
+  border-radius:13px;padding:9px 11px;margin:0 4px 14px}
+.usb .av{width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary-2);
+  display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.usb .nm{font-size:13px;font-weight:600;line-height:1.2}
+.usb .st{font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-top:1px}
+.nav{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;font-size:13.5px;
+  color:#3D4742;cursor:pointer;font-weight:500;transition:background .15s}
+.nav:hover{background:var(--hair-soft)}
+.nav.on{background:var(--primary-soft);color:var(--primary-2);font-weight:600}
+.nav .i{width:18px;text-align:center;opacity:.85}
+.nav .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--wrong-soft);color:var(--wrong);
+  border-radius:20px;padding:1px 8px}
+.enter{margin:12px 4px 4px;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--primary);color:#fff;border:none;border-radius:12px;padding:11px;font:inherit;
+  font-weight:600;font-size:13.5px;cursor:pointer}
+.enter:hover{background:var(--primary-2)}
+.sep{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:14px 12px 5px}
+.side .sp{flex:1}
+.foot{font-size:11px;color:var(--faint);padding:10px 8px;line-height:1.5}
+
+/* ---- main stage -------------------------------------------------- */
+main{flex:1;min-width:0;height:100vh;overflow:auto}
+.wrap{max-width:780px;margin:0 auto;padding:42px 40px 120px}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:12px}
+h1.display{font-family:var(--serif);font-weight:600;font-size:42px;line-height:1.08;letter-spacing:-.015em}
+.lede{font-size:17px;line-height:1.55;color:var(--muted);margin-top:14px;max-width:50ch}
+h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:42px 0 14px}
+p{line-height:1.6}
+
+/* ---- the dashed "功能说明" note (toggleable) --------------------- */
+.note{background:var(--note-bg);border:1px dashed var(--note-line);border-radius:14px;
+  padding:14px 16px;margin:22px 0;font-size:13px;line-height:1.65;color:#5C5238}
+.note .nl{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--note);font-weight:700;background:#F2E8D0;border-radius:6px;padding:2px 7px;margin-bottom:8px}
+.note b{color:var(--note)}
+.note ul{margin:7px 0 0 18px} .note li{margin:3px 0}
+.note .merge{font-size:11.5px;color:#8A7F63;margin-top:9px;padding-top:8px;border-top:1px dashed var(--note-line)}
+body.spec-off .note{display:none}
+
+/* ---- buttons / cards --------------------------------------------- */
+.btn{font:inherit;font-weight:600;font-size:14.5px;border:none;border-radius:13px;padding:12px 22px;cursor:pointer;transition:background .2s,transform .06s}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--primary);color:#fff}.btn.primary:hover{background:var(--primary-2)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--hair)}.btn.ghost:hover{color:var(--ink);border-color:var(--faint)}
+.btn.sm{padding:9px 16px;font-size:13px}
+.card{background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:20px}
+
+/* continue hero */
+.hero{margin-top:28px;background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:26px 28px;display:flex;gap:22px;align-items:center}
+.hero .glyph{width:76px;height:76px;flex:none;border-radius:18px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:36px}
+.hero .tag{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--primary);font-weight:700}
+.hero h3{font-family:var(--serif);font-size:23px;font-weight:600;margin:6px 0 4px}
+.hero .meta{font-size:13px;color:var(--muted)}
+.track{height:7px;background:var(--hair-soft);border-radius:20px;margin-top:14px;max-width:300px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--primary);border-radius:20px}
+
+/* small rows */
+.due{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.due .dot{width:9px;height:9px;border-radius:99px;background:var(--primary);flex:none}
+.due .dt{flex:1;font-size:14.5px}
+.due .ds{font-size:12px;color:var(--faint)}
+.rhythm{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--primary-2);background:var(--primary-soft);border-radius:20px;padding:7px 14px;font-weight:600}
+
+/* subject switcher */
+.subjbar{display:flex;gap:8px;margin:4px 0 8px;flex-wrap:wrap}
+.subjtab{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--hair);background:var(--surface);color:var(--muted);border-radius:11px;padding:8px 15px;cursor:pointer}
+.subjtab.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.subjtab.off{opacity:.55}
+.addc{margin-left:auto;font-size:13px;font-weight:600;color:var(--primary);background:none;border:none;cursor:pointer}
+
+/* knowledge map with mastery gradient */
+.map{max-width:560px;margin-top:8px}
+.node{display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:15px 17px;cursor:pointer}
+.node .mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none;font-weight:700}
+.node.mastered .mk{background:var(--primary);color:#fff}
+.node.cur{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.node.cur .mk{background:var(--primary-soft);color:var(--primary-2);border:2px solid var(--primary)}
+.node.lock{opacity:.5;cursor:default}.node.lock .mk{background:var(--hair-soft);color:var(--faint)}
+.node h3{font-size:15.5px;font-weight:600}
+.node .s{font-size:12px;color:var(--muted);margin-top:2px}
+.node .right{margin-left:auto;text-align:right;flex:none}
+.mm{display:flex;gap:3px;justify-content:flex-end}
+.mm i{width:13px;height:5px;border-radius:3px;background:var(--hair)}
+.mm i.f{background:var(--primary)}
+.node .lvl{font-size:10.5px;color:var(--faint);margin-top:5px;letter-spacing:.04em}
+.conn{width:2px;height:14px;background:var(--hair);margin:0 0 0 34px}
+
+/* reflection */
+.subhead{font-family:var(--serif);font-size:17px;font-weight:600;margin:26px 0 12px;color:var(--ink)}
+.subhead .c{font-size:12px;color:var(--faint);font-family:var(--sans);font-weight:500;margin-left:7px}
+.mrow{background:var(--surface);border:1px solid var(--hair);border-radius:15px;padding:15px 17px;margin-bottom:11px}
+.mrow .q{font-family:var(--serif);font-size:16.5px}
+.mrow .d{font-size:12.5px;color:var(--muted);margin-top:7px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mrow .mis{font-size:11.5px;font-weight:600;background:var(--wrong-soft);color:var(--wrong);border-radius:8px;padding:3px 9px}
+.mrow .redo{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--primary);background:none;border:none;cursor:pointer}
+.wp{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.wp .wn{flex:1;font-size:14.5px}
+.wp .ws{font-size:12px;color:var(--faint);margin-top:2px}
+
+/* library */
+.crow{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:15px 17px;margin-bottom:11px;display:flex;align-items:center;gap:14px}
+.crow .cnum{width:34px;height:34px;border-radius:9px;background:var(--primary-soft);color:var(--primary-2);display:grid;place-items:center;font-weight:700;font-size:12.5px;flex:none}
+.crow h3{font-size:15px;font-weight:600}
+.crow .ls{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.crow .added{font-size:12.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:9px;padding:7px 12px}
+.crow .dl{border:none;border-radius:10px;background:var(--primary);color:#fff;font-weight:600;font-size:13px;padding:9px 16px;cursor:pointer}
+
+/* overview screen specifics */
+.worlds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 8px}
+@media(max-width:720px){.worlds{grid-template-columns:1fr}}
+.world{border:1px solid var(--hair);border-radius:18px;padding:20px;background:var(--surface)}
+.world.b{background:linear-gradient(180deg,#15332B,#0F2A23);color:#EAF2EE;border-color:#0F2A23}
+.world .wt{font-family:var(--serif);font-size:19px;font-weight:600;margin-bottom:5px}
+.world.b .wt{color:#fff}
+.world .wd{font-size:13px;color:var(--muted);line-height:1.55}
+.world.b .wd{color:#B9CEC6}
+.world .chips{margin-top:13px;display:flex;flex-wrap:wrap;gap:6px}
+.world .ch{font-size:11.5px;font-weight:600;border-radius:8px;padding:4px 10px;background:var(--primary-soft);color:var(--primary-2)}
+.world.b .ch{background:rgba(255,255,255,.12);color:#D8E7E1}
+.maptab{width:100%;border-collapse:collapse;margin:10px 0 4px;font-size:13.5px}
+.maptab th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--hair)}
+.maptab td{padding:11px 10px;border-bottom:1px solid var(--hair-soft);vertical-align:top}
+.maptab td.old{color:var(--muted)}
+.maptab td .arr{color:var(--primary);font-weight:700}
+.principles{display:grid;gap:12px;margin-top:8px}
+.pri{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:16px 18px}
+.pri .pn{font-family:var(--serif);font-size:24px;color:var(--primary);font-weight:600;line-height:1;flex:none;width:30px}
+.pri h4{font-size:15px;font-weight:600;margin-bottom:3px}
+.pri p{font-size:13px;color:var(--muted)}
+.guide{background:var(--primary-soft);border:1px solid #CFE2DA;border-radius:14px;padding:14px 16px;font-size:13.5px;color:var(--primary-2);line-height:1.6;margin-top:22px}
+.guide b{color:var(--primary-2)}
+
+/* ============ FOCUS ROOM (World B · zero chrome) ============ */
+body.focusing .side{display:none}
+#focus .wrap{max-width:680px;padding:0}
+.froom{min-height:100vh;display:flex;flex-direction:column;position:relative}
+.ftop{display:flex;align-items:center;justify-content:space-between;padding:20px 26px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg) 70%,rgba(248,246,240,0));z-index:4}
+.fexit{font-size:13.5px;color:var(--muted);cursor:pointer;font-weight:500;display:flex;align-items:center;gap:6px}
+.fexit:hover{color:var(--primary)}
+.fmid{font-size:12px;color:var(--faint);letter-spacing:.06em}
+.fprog{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--faint)}
+.fprog .pd{width:7px;height:7px;border-radius:99px;background:var(--hair)}
+.fprog .pd.f{background:var(--primary)}
+.fbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 30px 40px;max-width:640px;margin:0 auto;width:100%}
+.fphase{display:none;animation:fade .4s ease;width:100%}
+.fphase.on{display:block}
+.fkicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:18px}
+.equation{font-family:var(--serif);font-size:88px;line-height:1;margin:6px 0 4px}
+.equation em{font-style:italic}
+.qbig{font-family:var(--serif);font-size:30px;line-height:1.35;margin:6px auto 4px;max-width:18ch}
+/* video (real Khan content) */
+.vtitle{font-family:var(--serif);font-size:26px;font-weight:600;margin-bottom:16px}
+.vframe{max-width:560px;margin:0 auto;border-radius:16px;overflow:hidden;border:1px solid var(--hair);background:#000;box-shadow:0 12px 34px rgba(24,42,42,.14)}
+.vframe video{display:block;width:100%;height:auto}
+.vmeta{font-size:12px;color:var(--faint);margin-top:10px}
+/* predict-then-reveal */
+.predict{display:flex;gap:12px;justify-content:center;margin-top:30px}
+.predict button{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--hair);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px 26px;cursor:pointer;transition:border-color .15s}
+.predict button:hover{border-color:var(--primary)}
+.reveal{margin-top:26px;font-size:16px;line-height:1.6;color:var(--ink);opacity:0;max-height:0;overflow:hidden;transition:opacity .35s}
+.reveal.show{opacity:1;max-height:400px}
+.reveal .ok{color:var(--correct);font-weight:600}
+/* balance */
+.balwrap{margin:22px auto 6px;display:flex;flex-direction:column;align-items:center}
+svg .beam{transition:transform .5s cubic-bezier(.34,1.3,.5,1)}
+.bcap{font-size:12.5px;margin-top:8px;font-weight:600}
+.bcap.lvl{color:var(--correct)}.bcap.brk{color:var(--wrong)}
+/* inline Bridgey voice (NOT a chat panel) */
+.brid{font-family:var(--serif);font-size:17px;line-height:1.55;color:#33403B;border-left:2px solid var(--primary);padding:2px 0 2px 16px;margin:26px auto 0;max-width:46ch;text-align:left}
+.brid .who{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:4px}
+.brid em{color:var(--primary-2);font-style:normal;font-weight:600}
+.brid.warn{border-left-color:var(--wrong)}.brid.warn .who{color:var(--wrong)}
+/* step composer */
+.composer{display:flex;gap:10px;align-items:center;margin:30px auto 0;max-width:520px}
+.sbar{flex:1;display:flex;background:var(--surface);border:1.5px solid var(--hair);border-radius:14px;padding:11px 14px}
+.sbar input{flex:1;border:none;outline:none;font-family:var(--serif);font-size:18px;background:transparent;color:var(--ink)}
+.sbar input::placeholder{font-family:var(--sans);font-size:14px;color:var(--faint)}
+.sbar:focus-within{border-color:var(--primary)}
+/* mistake chip + mastery */
+.mischip{display:inline-block;font-size:13px;font-weight:600;background:var(--wrong-soft);color:var(--wrong);border-radius:10px;padding:6px 13px;margin-top:8px}
+.savednote{font-size:13px;color:var(--muted);margin-top:18px;display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--hair);border-radius:11px;padding:9px 14px}
+/* retell / teach-back (Feynman review) */
+.retell-q{font-family:var(--serif);font-size:28px;line-height:1.3;margin-bottom:18px}
+.retell-box{max-width:540px;margin:0 auto;text-align:left}
+.retell-box textarea{width:100%;font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink);background:var(--surface);border:1.5px solid var(--hair);border-radius:14px;padding:14px 16px;min-height:92px;outline:none;resize:vertical}
+.retell-box textarea:focus{border-color:var(--primary)}
+.rubric{margin-top:22px;opacity:0;max-height:0;overflow:hidden;transition:opacity .4s}
+.rubric.show{opacity:1;max-height:600px}
+.rlabel{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:8px}
+.ritem{display:flex;align-items:flex-start;gap:11px;padding:10px 0;border-bottom:1px solid var(--hair-soft);font-size:14.5px}
+.ritem .rk{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none;background:var(--hair-soft);color:var(--faint)}
+.ritem.hit .rk{background:var(--correct-soft);color:var(--correct)}
+.ritem.miss .rk{background:#FBF1E2;color:#B45309}
+.rmeta{font-size:12px;color:var(--faint);margin-top:14px;line-height:1.55}
+/* summon + transparency (ambient, collapsed) */
+.ambient{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:16px;pointer-events:none}
+body:not(.focusing) .ambient{display:none}
+.ambient .pill{pointer-events:auto;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:8px 15px;cursor:pointer;box-shadow:0 4px 14px rgba(24,42,42,.06)}
+.ambient .pill:hover{color:var(--primary);border-color:var(--primary)}
+/* focus phase peek (DEMO control) */
+.phaserow{display:flex;align-items:center;gap:7px;flex-wrap:wrap;justify-content:center;padding:0 26px 6px}
+.phaserow .plead{font-size:11px;color:var(--faint);margin-right:4px}
+.pchip{font:inherit;font-size:12px;font-weight:600;border:1px dashed var(--note-line);background:var(--note-bg);color:var(--note);border-radius:9px;padding:6px 11px;cursor:pointer}
+.pchip.on{background:var(--note);color:#fff;border-color:var(--note)}
+/* floating spec note inside focus */
+.fnote{position:fixed;left:22px;bottom:74px;max-width:330px;background:var(--note-bg);border:1px dashed var(--note-line);border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.6;color:#5C5238;box-shadow:0 8px 26px rgba(24,42,42,.10);z-index:6}
+.fnote .nl{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--note);font-weight:700;background:#F2E8D0;border-radius:6px;padding:2px 7px;margin-bottom:8px}
+.fnote b{color:var(--note)}
+body:not(.focusing) .fnote{display:none}
+body.spec-off .fnote{display:none}
+
+/* spec toggle (global) */
+.spectoggle{position:fixed;right:18px;bottom:18px;z-index:20;font:inherit;font-size:12.5px;font-weight:600;
+  background:var(--ink);color:#fff;border:none;border-radius:22px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(24,42,42,.18)}
+.spectoggle .d{opacity:.6;margin-left:6px}
+
+@media(max-width:760px){.side{display:none}.worlds{grid-template-columns:1fr}.fnote{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Bridgey line-mark, reused everywhere via currentColor -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bridgey" viewBox="0 0 48 48">
+    <circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="17" y1="9" x2="19.5" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="31" y1="9" x2="28.5" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="19" cy="24" r="1.9" fill="currentColor"/>
+    <circle cx="29" cy="24" r="1.9" fill="currentColor"/>
+    <path d="M19 31 Q24 35 29 31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<!-- ================= SIDEBAR (LOBBY world only) ================= -->
+<aside class="side">
+  <div class="brand"><svg class="mark" width="23" height="23" style="color:var(--primary)"><use href="#bridgey"/></svg>EduBridge</div>
+  <div class="usb">
+    <div class="av">M</div>
+    <div><div class="nm">Maya</div><div class="st">🔒 Offline · on your USB</div></div>
+  </div>
+  <div class="nav" data-go="overview"><span class="i">◎</span>Overview</div>
+  <div class="nav on" data-go="today"><span class="i">⌂</span>Today</div>
+  <div class="nav" data-go="journey"><span class="i">◇</span>Learning map</div>
+  <div class="nav" data-go="reflection"><span class="i">↺</span>Reflection<span class="badge">3</span></div>
+  <div class="nav" data-go="library"><span class="i">⊞</span>Course library</div>
+  <button class="enter" data-go="focus">▶ Enter a lesson</button>
+  <div class="sp"></div>
+  <div class="foot">Demo · 演示用<br>No account · no internet needed.</div>
+</aside>
+
+<main>
+
+<!-- ===================== OVERVIEW (framework doc) ===================== -->
+<section class="screen" id="overview"><div class="wrap">
+  <div class="eyebrow">EduBridge · 产品功能框架</div>
+  <h1 class="display">从"一个工具"<br>变成"一张辅导桌"。</h1>
+  <p class="lede">这份 demo 既是<b>功能框架</b>,也是<b>前端交互重构方案</b>。左边导航切换每个界面,每个界面下方有一段虚线<b>功能说明</b>。重点看橙色按钮 <b>▶ Enter a lesson</b> —— 那是你最在意的"氛围感"学习页。</p>
+
+  <div class="guide">📋 右下角可以开关「功能说明」。建议先开着看一遍,理解每个界面在做什么、合并了你现在的哪些页面;再关掉,纯粹感受界面气质。</div>
+
+  <h2>组织原则:把产品劈成两个世界</h2>
+  <div class="worlds">
+    <div class="world">
+      <div class="wt">世界 A · 大堂(Lobby)</div>
+      <div class="wd">你<b>定位、选择、回顾</b>的地方。允许有安静的侧栏,因为它的任务就是帮你找到"下一件该做的事"。</div>
+      <div class="chips"><span class="ch">Today</span><span class="ch">Learning map</span><span class="ch">Reflection</span><span class="ch">Library</span></div>
+    </div>
+    <div class="world b">
+      <div class="wt">世界 B · 自习室(Focus Room)</div>
+      <div class="wd">真正的学习只在这里发生。<b>跨过门槛,导航全部消失</b> —— 只剩题目、你的草稿、天平、和桌边的 Bridgey。这就是"氛围感"。</div>
+      <div class="chips"><span class="ch">零侧栏</span><span class="ch">一屏一个判断</span><span class="ch">Bridgey 内联陪伴</span></div>
+    </div>
+  </div>
+  <div class="note"><span class="nl">功能说明 · 为什么这样分</span>
+    你现在 <code>app.html</code> 是一条常驻侧栏挂着 7 个并列入口的 dashboard —— 那是"软件工具"的组织方式。改成两个世界后,<b>导航只活在大堂;学习时它彻底消失</b>,认知聚焦全部留给数学。这是解决"学习页不能有页面栏"的根本办法。
+  </div>
+
+  <h2>界面地图:7+ 个入口收拢成 4 + 1</h2>
+  <table class="maptab">
+    <tr><th>你现在(app.html)</th><th>重构后</th><th>做了什么</th></tr>
+    <tr><td class="old">Home + 学科选择 + 继续学习</td><td><span class="arr">→</span> <b>Today</b></td><td>只给"下一个该做的动作",不再平铺所有功能</td></tr>
+    <tr><td class="old">Knowledge Map + 三大学科块</td><td><span class="arr">→</span> <b>Learning map</b></td><td>学科切换收进顶部;节点用掌握度渐变(非打勾)</td></tr>
+    <tr><td class="old">My Mistakes + Weak Concepts + Daily Review</td><td><span class="arr">→</span> <b>Reflection</b></td><td>三个并列入口合成一面"诚实的镜子"</td></tr>
+    <tr><td class="old">Browse Courses</td><td><span class="arr">→</span> <b>Library</b></td><td>降级为二级(添内容是偶发动作,不配占主导航)</td></tr>
+    <tr><td class="old">Learn(teach)+ Practice(lesson)+ /explore</td><td><span class="arr">→</span> <b>Focus Room</b></td><td>三块合成一段连续的全屏学习会话</td></tr>
+    <tr><td class="old">侧栏角落一句"data stays on device"</td><td><span class="arr">→</span> <b>USB 身份角标</b></td><td>把"数据装在你 U 盘里"做成可见的身份</td></tr>
+  </table>
+
+  <h2>三条设计原则</h2>
+  <div class="principles">
+    <div class="pri"><div class="pn">1</div><div><h4>产品是一张辅导桌,不是一个工具</h4><p>每个界面映射一个物理直觉:门槛(Today)、桌子(Focus Room)、墙上地图(Map)、错题本(Reflection)、书架(Library)、书包(USB)。</p></div></div>
+    <div class="pri"><div class="pn">2</div><div><h4>氛围感 = 减到只剩思考,不是加东西</h4><p>不是娱乐式沉浸,是图书馆自习隔间式的沉浸。房间越安静,脑子越响。Brilliant 的学习页就是这个黄金标准。</p></div></div>
+    <div class="pri"><div class="pn">3</div><div><h4>动机靠内在掌握 + 家教温度</h4><p>掌握度渐变(Khan 式)+ Bridgey 苏格拉底陪伴。坚决不用 Duolingo 的红心/联赛/断签愧疚 —— 那会精准惩罚拿不到电脑的孩子。</p></div></div>
+  </div>
+</div></section>
+
+<!-- ===================== TODAY ===================== -->
+<section class="screen on" id="today"><div class="wrap">
+  <div class="eyebrow">Welcome back, Maya</div>
+  <h1 class="display">Let's pick up<br>where you left off.</h1>
+
+  <div class="hero">
+    <div class="glyph">x</div>
+    <div style="flex:1">
+      <div class="tag">Continue · Algebra</div>
+      <h3>One-step equations</h3>
+      <div class="meta">3 of 5 problems · last seen yesterday</div>
+      <div class="track"><i style="width:60%"></i></div>
+    </div>
+    <button class="btn primary" data-go="focus">Resume</button>
+  </div>
+
+  <h2>Worth a quick look today</h2>
+  <div class="due" data-go="focus" style="cursor:pointer">
+    <span class="dot"></span>
+    <div class="dt">Inverse operations<div class="ds">Spaced review · fading — 2 min</div></div>
+    <button class="btn ghost sm">Review</button>
+  </div>
+  <div class="due" data-go="focus" style="cursor:pointer">
+    <span class="dot" style="opacity:.5"></span>
+    <div class="dt">Negative numbers<div class="ds">Spaced review · due today</div></div>
+    <button class="btn ghost sm">Review</button>
+  </div>
+
+  <div class="rhythm">🌱 You've studied 3 days this week — nice rhythm.</div>
+
+  <div class="note"><span class="nl">功能说明 · Today(门槛 / 起点)</span>
+    回答唯一一个问题:<b>"我现在该做什么?"</b> 不是 dashboard,是一个只给下一个正确动作的安静落地页。
+    <ul>
+      <li><b>Continue 卡</b>:接着上次的知识点,一键进 Focus Room。</li>
+      <li><b>Worth a quick look</b>:到期的<b>间隔复习</b>主动找上门(这是 Daily Review 的真正归宿,不该是侧栏一个并列入口)。</li>
+      <li><b>节奏条</b>("这周来了 3 天"):只庆祝、<b>从不愧疚</b> —— 适配"一周才借到电脑两次"的不规律访问,刻意拒绝 Duolingo 的断签惩罚。</li>
+    </ul>
+    <div class="merge">合并自:现在的 home + math「继续学习」+ review 提醒。一屏最多 2–3 个决策。</div>
+  </div>
+</div></section>
+
+<!-- ===================== JOURNEY / MAP ===================== -->
+<section class="screen" id="journey"><div class="wrap">
+  <div class="eyebrow">Learning map</div>
+  <div class="subjbar">
+    <button class="subjtab on">∑ Mathematics</button>
+    <button class="subjtab off">A English · soon</button>
+    <button class="subjtab off">° Science · soon</button>
+    <button class="addc" data-go="library">＋ Add courses</button>
+  </div>
+  <h1 class="display" style="font-size:34px;margin-top:14px">Expressions &amp; equations</h1>
+  <p class="lede" style="font-size:15px">Grade 6 · 6.EE — each step gets steadier the more you practise it.</p>
+
+  <div class="map">
+    <div class="node mastered" data-go="focus"><span class="mk">✓</span>
+      <div><h3>Order of operations</h3><div class="s">Mastered · 2 days ago</div></div>
+      <div class="right"><div class="mm"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div class="lvl">MASTERED</div></div></div>
+    <div class="conn"></div>
+    <div class="node mastered" data-go="focus"><span class="mk">✓</span>
+      <div><h3>Writing expressions</h3><div class="s">Proficient · yesterday</div></div>
+      <div class="right"><div class="mm"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div><div class="lvl">PROFICIENT</div></div></div>
+    <div class="conn"></div>
+    <div class="node cur" data-go="focus"><span class="mk">▶</span>
+      <div><h3>One-step equations</h3><div class="s">Learning · 3 of 5</div></div>
+      <div class="right"><div class="mm"><i class="f"></i><i class="f"></i><i></i><i></i></div><div class="lvl">FAMILIAR</div></div></div>
+    <div class="conn"></div>
+    <div class="node lock"><span class="mk">🔒</span>
+      <div><h3>Two-step equations</h3><div class="s">Unlocks next</div></div>
+      <div class="right"><div class="mm"><i></i><i></i><i></i><i></i></div><div class="lvl">LOCKED</div></div></div>
+    <div class="conn"></div>
+    <div class="node lock"><span class="mk">🔒</span>
+      <div><h3>Inequalities</h3><div class="s">Locked</div></div>
+      <div class="right"><div class="mm"><i></i><i></i><i></i><i></i></div><div class="lvl">LOCKED</div></div></div>
+  </div>
+
+  <div class="note"><span class="nl">功能说明 · Learning map(墙上的地图)</span>
+    学生看见自己在更大图景里位置的地方 —— 成就感来源。
+    <ul>
+      <li><b>学科切换</b>(Math / English / Science)收成顶部一排,不再让首页三个大方块占一屏。</li>
+      <li><b>掌握度渐变</b>:每个节点不是"做完打勾",而是 4 格掌握度条 + 状态(Familiar / Proficient / Mastered)。借鉴 Khan Academy 的掌握度系统,替换你现在二元的 solved/unsolved,正好接你计划里的 BKT。</li>
+      <li>点任意节点 = <b>进入 Focus Room</b>。</li>
+      <li><b>＋ Add courses</b>:Library 降级成这里一个动作。</li>
+    </ul>
+    <div class="merge">合并自:现在的 home 学科选择 + Knowledge Map。</div>
+  </div>
+</div></section>
+
+<!-- ===================== REFLECTION ===================== -->
+<section class="screen" id="reflection"><div class="wrap">
+  <div class="eyebrow">This week</div>
+  <h1 class="display">What tripped<br>you up.</h1>
+  <p class="lede">Not failures — just the spots worth a second look. Bridgey already named the pattern behind each one.</p>
+
+  <div class="subhead">Recently tripped you up <span class="c">· your mistakes</span></div>
+  <div class="mrow"><div class="q">3<em>x</em> = 18 &nbsp;→&nbsp; you wrote <em>x</em> = 54</div>
+    <div class="d"><span class="mis">multiplied instead of divided</span> · one-step equations · yesterday <button class="redo" data-go="focus">Redo →</button></div></div>
+  <div class="mrow"><div class="q">−7 + 4 &nbsp;→&nbsp; you wrote 11</div>
+    <div class="d"><span class="mis">sign of the larger number</span> · negative numbers · 2 days ago <button class="redo" data-go="focus">Redo →</button></div></div>
+
+  <div class="subhead">Getting stronger · still shaky <span class="c">· weak concepts</span></div>
+  <div class="wp"><div style="flex:1"><div class="wn">Inverse operations (÷ vs −)</div><div class="ws">seen ×3 · verified from your wrong steps</div></div>
+    <div class="mm"><i class="f"></i><i class="f"></i><i></i><i></i></div></div>
+  <div class="wp"><div style="flex:1"><div class="wn">Translating words into an equation</div><div class="ws">seen ×1</div></div>
+    <div class="mm"><i class="f"></i><i></i><i></i><i></i></div></div>
+
+  <div class="subhead">Time to review <span class="c">· spaced retrieval</span></div>
+  <div class="due" data-go="focus" style="cursor:pointer"><span class="dot"></span>
+    <div class="dt">7<em>x</em> = 63 <span style="color:var(--faint);font-size:12px">· was 8x=56, new number</span><div class="ds">Learned 7 days ago — at the forgetting edge</div></div>
+    <button class="btn ghost sm">Practise</button></div>
+
+  <div class="note"><span class="nl">功能说明 · Reflection(错题笔记本)</span>
+    把你现在<b>三个并列入口</b>合成一面诚实的镜子 —— 学生不用在三个 tab 间猜区别,它们本就是同一件事的三个切面。
+    <ul>
+      <li><b>Recently tripped you up</b> = 错题本:题 + 卡在哪步 + 确定性命名的误区(如 "multiplied instead of divided")。</li>
+      <li><b>Getting stronger / still shaky</b> = 易错知识点:从错步自动发现、确定性验证,带掌握度趋势。</li>
+      <li><b>Time to review</b> = 间隔复习到期项,换个数再考。</li>
+      <li>语气温和("不是失败,只是值得再看一眼")—— 错误不羞辱人。每一项的动作都一样:→ 进 Focus Room 针对性练。</li>
+    </ul>
+    <div class="merge">合并自:My Mistakes + Weak Concepts + Daily Review 三个入口。</div>
+  </div>
+</div></section>
+
+<!-- ===================== LIBRARY ===================== -->
+<section class="screen" id="library"><div class="wrap">
+  <div class="eyebrow">Course library</div>
+  <h1 class="display" style="font-size:34px">Add what you<br>want to learn.</h1>
+  <p class="lede" style="font-size:15px">Preview what a unit teaches, then download. Parsing runs on this device — nothing leaves it.</p>
+
+  <div style="margin-top:24px">
+    <div class="crow"><div class="cnum">U2</div><div style="flex:1"><h3>Introducing ratios</h3><div class="ls">Ratios · equivalent ratios · ratio tables · unit rate +3 more</div></div><button class="btn primary sm">Download</button></div>
+    <div class="crow"><div class="cnum">U6</div><div style="flex:1"><h3>Expressions &amp; equations</h3><div class="ls">Order of operations · writing expressions · one-step equations +5 more</div></div><span class="added">✓ Added</span></div>
+    <div class="crow"><div class="cnum">U7</div><div style="flex:1"><h3>Rational numbers</h3><div class="ls">Negative numbers · the number line · absolute value +4 more</div></div><button class="btn primary sm">Download</button></div>
+  </div>
+
+  <div class="note"><span class="nl">功能说明 · Library(书架 · 二级界面)</span>
+    <b>不是日常学习入口,是"添内容"的偶发动作</b> —— 所以它不配占常驻主导航位,从 Learning map 顶部的"＋ Add courses"进来即可。
+    <ul>
+      <li>预览单元教什么 → Download → 在<b>设备上</b>解析(你的 Kolibri 流水线,任意题型→AI 可读题库)→ 进 Learning map。</li>
+      <li>解析全程离线、零数据外流,契合你的隐私立场。</li>
+    </ul>
+    <div class="merge">就是现在的 Browse Courses,降级为二级。</div>
+  </div>
+</div></section>
+
+<!-- ===================== FOCUS ROOM (World B) ===================== -->
+<section class="screen" id="focus">
+  <div class="froom">
+    <div class="ftop">
+      <div class="fexit" data-go="journey">← Leave</div>
+      <div class="fmid">One-step equations · 6.EE.B.7</div>
+      <div class="fprog"><span class="pd f"></span><span class="pd f"></span><span class="pd f"></span><span class="pd"></span><span class="pd"></span></div>
+    </div>
+
+    <div class="phaserow">
+      <span class="plead">演示 · 点开房间的各阶段 →</span>
+      <button class="pchip" data-phase="watch">Watch</button>
+      <button class="pchip" data-phase="concept">Concept</button>
+      <button class="pchip on" data-phase="practice">Practice</button>
+      <button class="pchip" data-phase="diagnose">When wrong</button>
+      <button class="pchip" data-phase="retell">Teach back</button>
+      <button class="pchip" data-phase="mastery">Mastered</button>
+    </div>
+
+    <div class="fbody">
+
+      <!-- PHASE: watch (REAL Khan video, streamed off-disk) -->
+      <div class="fphase" data-phase="watch">
+        <div class="fkicker">Learn · video 1 of 41 in this unit</div>
+        <div class="vtitle">What is a variable?</div>
+        <div class="vframe">
+          <video controls preload="metadata" playsinline
+            src="../content/kolibri/khan_us_grade_6_math_im_aligned/files/5/9/5944950109edfd13029e9feb1f8b69d9.mp4"></video>
+        </div>
+        <div class="vmeta">Real Khan Academy · IM-aligned · plays from this device, fully offline</div>
+        <div class="brid"><div class="who">Bridgey</div>Two minutes — then we'll <em>use</em> it. Watching is the warm-up; the real learning is the practice right after.</div>
+        <button class="btn primary sm" style="margin-top:22px" onclick="setPhase('practice')">Got it → start doing</button>
+      </div>
+
+      <!-- PHASE: concept (predict-then-reveal) -->
+      <div class="fphase" data-phase="concept">
+        <div class="fkicker">The one rule</div>
+        <div class="qbig">We take <em>8x = 56</em> and divide <em>both</em> sides by 8.<br>What happens to the balance?</div>
+        <div class="predict">
+          <button onclick="revealConcept(this,true)">It stays level</button>
+          <button onclick="revealConcept(this,false)">It tips over</button>
+        </div>
+        <div class="reveal" id="revC">
+          <span class="ok">Stays level. ✓</span> Do the <em>same</em> thing to both sides and the scale never moves — that single rule is behind every equation you'll ever solve.
+          <div class="brid"><div class="who">Bridgey</div>So the question is always just: <em>what is being done to x</em> — and what undoes it?</div>
+        </div>
+      </div>
+
+      <!-- PHASE: practice -->
+      <div class="fphase on" data-phase="practice">
+        <div class="fkicker">Problem 3 of 5</div>
+        <div class="equation">8<em>x</em> = 56</div>
+        <div class="balwrap"><svg id="balP" width="300" height="120" viewBox="0 0 300 120"></svg>
+          <div class="bcap lvl">Both sides equal · balanced</div></div>
+        <div class="brid"><div class="who">Bridgey</div>8 is <em>multiplied</em> by x. Write your first step — I'll watch the balance with you.</div>
+        <div class="composer">
+          <div class="sbar"><input placeholder="Write this step, e.g.  x = 56 ÷ 8"></div>
+          <button class="btn ghost sm">I'm stuck</button>
+          <button class="btn primary sm">Next →</button>
+        </div>
+      </div>
+
+      <!-- PHASE: diagnose (wrong step) -->
+      <div class="fphase" data-phase="diagnose">
+        <div class="fkicker" style="color:var(--wrong)">That step broke the balance</div>
+        <div class="equation" style="font-size:60px"><em>x</em> = 56 − 8 <span style="color:var(--faint)">→ 48</span></div>
+        <div class="balwrap"><svg id="balD" width="300" height="120" viewBox="0 0 300 120"></svg>
+          <div class="bcap brk">Tipped — this step doesn't keep both sides equal</div></div>
+        <div class="mischip">Subtracted, but 8 is multiplied by x</div>
+        <div class="brid warn"><div class="who">Bridgey</div>That gives <em>x = 48</em>, but 8 isn't <em>added</em> to x — it's <em>multiplied</em>. What undoes a × 8?</div>
+        <div class="savednote">🔒 Saved to your USB · this concept now shows up in Reflection</div>
+      </div>
+
+      <!-- PHASE: retell / teach-back (NEW — the "learning review" / Feynman beat) -->
+      <div class="fphase" data-phase="retell">
+        <div class="fkicker">Lock it in · teach it back</div>
+        <div class="retell-q">In your own words —<br>what did you just learn?</div>
+        <div class="retell-box">
+          <textarea id="retellTxt">A variable is a letter that stands for a number we don't know yet. To get x by itself in 8x = 56, I divide by 8 and get x = 7.</textarea>
+          <button class="btn primary sm" style="margin-top:14px" onclick="gradeRetell()">Teach it back →</button>
+          <div class="rubric" id="rubric">
+            <div class="rlabel">Absorption · matched against 3 key ideas stored for this lesson</div>
+            <div class="ritem" id="rk1"><span class="rk">○</span><div>A variable stands for an unknown number</div></div>
+            <div class="ritem" id="rk2"><span class="rk">○</span><div>You undo it with the inverse operation</div></div>
+            <div class="ritem" id="rk3"><span class="rk">○</span><div>You keep the equation true by doing the same to both sides</div></div>
+            <div class="brid" id="retellBrid" style="margin-top:18px"></div>
+            <div class="rmeta">The AI matches your words to the lesson's stored key ideas — it never invents the answer. The <b>coverage</b> is what gets saved to your USB as evidence of mastery.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE: mastery -->
+      <div class="fphase" data-phase="mastery">
+        <div class="fkicker" style="color:var(--correct)">Solved</div>
+        <div class="equation"><em>x</em> = 7 🎉</div>
+        <div class="brid"><div class="who">Bridgey</div>Every step stayed balanced — so this answer is <em>trustworthy</em>, not a guess. You've got the inverse now.</div>
+        <div style="margin-top:8px"><span class="lvl" style="font-size:11px;color:var(--faint);letter-spacing:.06em">MASTERY</span>
+          <div class="mm" style="justify-content:center;margin-top:6px"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></div></div>
+        <div class="savednote" style="margin-top:22px">↻ We'll bring this back in 5 days with a new number — that's how we know it really stuck.</div>
+      </div>
+
+    </div>
+
+    <div class="ambient">
+      <div class="pill" onclick="setPhase('diagnose')">💬 Ask Bridgey anything</div>
+      <div class="pill" onclick="toggleSee()" id="seePill">👁 What I can see</div>
+    </div>
+  </div>
+
+  <div class="fnote"><span class="nl">功能说明 · Focus Room(学习页 · 世界 B)</span>
+    这就是你要的"氛围感"。<b>没有侧栏、没有顶栏</b>,只剩左上 ← Leave、右上极淡的进度点、和正中的思考。
+    <ul>
+      <li><b>一屏一个判断</b>:概念(预测-揭示)→ 例题 → 练习 → 诊断 → 掌握,像翻页一样流动,而不是切到不同界面。点上面的灰色 chip 体验各阶段。</li>
+      <li><b>Bridgey 内联、低声、衬线</b> —— 像家教在你耳边的旁白,<b>不是一个 330px 聊天栏</b>。想问它时底部浮现输入条。</li>
+      <li><b>天平是舞台主角</b>,平=绿、破=赤陶。判定来自你的确定性引擎 —— 所以反馈永远可信。</li>
+      <li>"预测-揭示" + "天平" 就是 Brilliant 式的判断节点:屏幕很空,但每屏都逼你做一次判断。</li>
+      <li><b>视频是开场的"Watch"一拍</b>:你真实的 Khan 视频(<b>181 个已在设备上</b>)就放在房间里播,看完立刻进入"做",而不是另开一个带侧栏的页面。点上面的 <b>Watch</b> chip 看真实视频。</li>
+      <li><b>"Teach back"是收尾的回顾拍</b>:学生用自己的话讲一遍学到了什么,AI 对照本课<b>预存的关键点</b>判吸收度(不是自由打分)。点 <b>Teach back</b> chip 试一下。</li>
+    </ul>
+    <div class="merge">合并自:Learn(teach) + Practice(lesson) + /explore 三块,变成一段连续会话。</div>
+  </div>
+</section>
+
+</main>
+
+<button class="spectoggle" id="specBtn">📋 功能说明<span class="d">ON</span></button>
+
+<script>
+/* ---- router: lobby vs focus (two worlds) ---- */
+let curPhase='practice';
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+  document.body.classList.toggle('focusing', id==='focus');
+  const m=document.querySelector('main'); if(m)m.scrollTo(0,0);
+  if(id==='focus') setPhase(curPhase);
+}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',e=>{e.stopPropagation();go(el.dataset.go);}));
+
+/* ---- spec-note toggle ---- */
+const specBtn=document.getElementById('specBtn');
+specBtn.onclick=()=>{
+  document.body.classList.toggle('spec-off');
+  const off=document.body.classList.contains('spec-off');
+  specBtn.querySelector('.d').textContent=off?'OFF':'ON';
+};
+
+/* ---- focus room: phase switcher ---- */
+function setPhase(p){
+  curPhase=p;
+  document.querySelectorAll('.fphase').forEach(el=>el.classList.toggle('on',el.dataset.phase===p));
+  document.querySelectorAll('.pchip').forEach(c=>c.classList.toggle('on',c.dataset.phase===p));
+  if(p!=='watch') document.querySelectorAll('#focus video').forEach(v=>v.pause());
+  if(p==='practice') drawBal('balP',false);
+  if(p==='diagnose') drawBal('balD',true);
+}
+document.querySelectorAll('.pchip').forEach(c=>c.addEventListener('click',()=>setPhase(c.dataset.phase)));
+
+/* ---- concept predict-then-reveal ---- */
+function revealConcept(btn,correct){
+  document.querySelectorAll('#focus .predict button').forEach(b=>b.style.borderColor='');
+  btn.style.borderColor = correct ? 'var(--correct)' : 'var(--wrong)';
+  document.getElementById('revC').classList.add('show');
+}
+
+/* ---- balance scale (level / tipped) ---- */
+function drawBal(id,tip){
+  const el=document.getElementById(id); if(!el)return;
+  const ang=tip?-9:0;
+  const fl=tip?'#F6EAE4':'#E7F0EC', br=tip?'#D8A98F':'#9FC4B5', pin=tip?'#C98A4B':'#9AA39C';
+  el.innerHTML=
+   '<line x1="150" y1="22" x2="150" y2="92" stroke="#9AA39C" stroke-width="1.6"/>'+
+   '<path d="M135 92 L165 92 L150 106 Z" fill="none" stroke="#9AA39C" stroke-width="1.6"/>'+
+   '<g class="beam" transform="rotate('+ang+' 150 30)">'+
+   '<rect x="52" y="28" width="196" height="4" rx="2" fill="#3A4A45"/>'+
+   '<line x1="70" y1="31" x2="70" y2="55" stroke="'+pin+'" stroke-width="1.2"/>'+
+   '<line x1="230" y1="31" x2="230" y2="55" stroke="'+pin+'" stroke-width="1.2"/>'+
+   '<g transform="translate(70,68)"><rect x="-36" y="-14" width="72" height="28" rx="9" fill="'+fl+'" stroke="'+br+'"/><text x="0" y="5" text-anchor="middle" font-family="ui-serif,Georgia,serif" font-style="italic" font-size="15" fill="#2A332F">8x</text></g>'+
+   '<g transform="translate(230,68)"><rect x="-36" y="-14" width="72" height="28" rx="9" fill="'+fl+'" stroke="'+br+'"/><text x="0" y="5" text-anchor="middle" font-family="ui-serif,Georgia,serif" font-size="15" fill="#2A332F">56</text></g>'+
+   '</g>';
+}
+
+/* ---- teach-back: live keyword pre-scan (demo of Layer 1; real Layer 2 = AI semantic match) ---- */
+function gradeRetell(){
+  const t=(document.getElementById('retellTxt').value||'').toLowerCase();
+  const hits=[
+    /variabl|unknown|stands for|letter|don'?t know/.test(t),
+    /invers|divid|undo|opposite|÷/.test(t),
+    /both sides|same.*both|keep.*equal|balanc/.test(t)
+  ];
+  ['rk1','rk2','rk3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.className='ritem '+(hits[i]?'hit':'miss');
+    el.querySelector('.rk').textContent=hits[i]?'✓':'○';
+  });
+  const n=hits.filter(Boolean).length;
+  let msg;
+  if(n===3) msg="That's all three — variable, inverse, <em>and</em> keeping both sides equal. You've really got it.";
+  else if(hits[0]&&hits[1]&&!hits[2]) msg="Variable and inverse — spot on. One thing you didn't mention: when you divide by 8, you do it to <em>both</em> sides. Why does that keep the answer trustworthy?";
+  else msg="Good start — you've got <em>"+n+" of the 3</em> key ideas. Let's nail the rest before we call it mastered.";
+  document.getElementById('retellBrid').innerHTML='<div class="who">Bridgey</div>'+msg;
+  document.getElementById('rubric').classList.add('show');
+}
+
+/* ---- "what I can see" transparency demo ---- */
+let seen=false;
+function toggleSee(){
+  seen=!seen;
+  document.getElementById('seePill').innerHTML = seen
+    ? '👁 Problem 8x=56 · on step 1 · last: —'
+    : '👁 What I can see';
+}
+
+/* boot */
+go('today');
+drawBal('balP',false);
+</script>
+</body>
+</html>

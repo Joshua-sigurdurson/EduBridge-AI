@@ -1,0 +1,24 @@
+venv/
+.venv/
+# Local workspace settings and private demo data
+.*
+!.gitignore
+*.docx
+*.gguf
+profile.json
+chat_history/
+history/
+summaries/
+models/
+__pycache__/
+*.pyc
+backups/
+*.backup
+
+# Large downloaded data / vendored research — keep out of git history
+content/
+vendor_research/mathigon-textbooks/
+
+# Generated on-device by the importer (regenerated from Kolibri on demand)
+courses/problems/
+courses/maps/

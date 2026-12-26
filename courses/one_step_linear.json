@@ -1,0 +1,20 @@
+{
+  "topic_id": "algebra_one_step_linear_equations",
+  "title": "Solving One-Step Linear Equations",
+  "prerequisites": [
+    {
+      "name": "basic arithmetic",
+      "explain_hint": "Adding, subtracting, multiplying, and dividing whole numbers and integers (including negatives)."
+    },
+    {
+      "name": "understanding variables",
+      "explain_hint": "A variable like x is just a placeholder for an unknown number. It is not a special object — it stands for whatever number makes the equation true."
+    },
+    {
+      "name": "equality as balance",
+      "explain_hint": "The equals sign means both sides have the same value, like a balance scale. Whatever you do to one side, you must do to the other to keep it balanced."
+    }
+  ],
+  "core_concept": "To solve a one-step linear equation, use the inverse operation to isolate the variable while keeping both sides balanced.",
+  "core_concept_analogy": "Think of the equation as a balance scale. To get x alone, undo whatever is attached to it, and do the exact same thing to the other side so the scale stays level."
+}

@@ -1,0 +1,506 @@
+{
+  "lesson_id": "g6-u6-l4",
+  "title": "Practice Solving Equations and Representing Situations with Equations",
+  "grade": 6,
+  "unit": 6,
+  "lesson": 4,
+  "standards": [
+    "6.EE.B.5",
+    "6.EE.B.6",
+    "6.EE.B.7",
+    "6.NS.B.3"
+  ],
+  "source": {
+    "curriculum": "Open Up Resources / Illustrative Mathematics 6-8 Math (1st ed.)",
+    "license": "CC BY 4.0",
+    "url": "https://access.openupresources.org/curricula/our6-8math-v1/6/teachers/6/4.html",
+    "attribution_required": true
+  },
+  "problems": [
+    {
+      "id": "g6-u6-l4-eq-01",
+      "type": "equation",
+      "stem": "$18 = 2x$",
+      "check": {
+        "var": "x",
+        "lhs": "18",
+        "rhs": "2*x",
+        "answer": "9"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "18",
+        "right": "2*x"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-02",
+      "type": "equation",
+      "stem": "$17 = x + 9$",
+      "check": {
+        "var": "x",
+        "lhs": "17",
+        "rhs": "x + 9",
+        "answer": "8"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "17",
+        "right": "x + 9"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-03",
+      "type": "equation",
+      "stem": "$8x = 56$",
+      "check": {
+        "var": "x",
+        "lhs": "8*x",
+        "rhs": "56",
+        "answer": "7"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "8*x",
+        "right": "56"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-04",
+      "type": "equation",
+      "stem": "$21 = \\frac{1}{4}x$",
+      "check": {
+        "var": "x",
+        "lhs": "21",
+        "rhs": "(1/4)*x",
+        "answer": "84"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "21",
+        "right": "(1/4)*x"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-05",
+      "type": "equation",
+      "stem": "$6x = 45$",
+      "check": {
+        "var": "x",
+        "lhs": "6*x",
+        "rhs": "45",
+        "answer": "15/2"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "6*x",
+        "right": "45"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-06",
+      "type": "equation",
+      "stem": "$x + 4\\frac{5}{6} = 9$",
+      "check": {
+        "var": "x",
+        "lhs": "x + 29/6",
+        "rhs": "9",
+        "answer": "25/6"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "x + 29/6",
+        "right": "9"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-07",
+      "type": "equation",
+      "stem": "$\\frac{5}{7}x = 55$",
+      "check": {
+        "var": "x",
+        "lhs": "(5/7)*x",
+        "rhs": "55",
+        "answer": "77"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "(5/7)*x",
+        "right": "55"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-08",
+      "type": "equation",
+      "stem": "$\\frac{1}{5} = 6x$",
+      "check": {
+        "var": "x",
+        "lhs": "1/5",
+        "rhs": "6*x",
+        "answer": "1/30"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "1/5",
+        "right": "6*x"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-09",
+      "type": "equation",
+      "stem": "$2.17 + x = 5$",
+      "check": {
+        "var": "x",
+        "lhs": "217/100 + x",
+        "rhs": "5",
+        "answer": "283/100"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "217/100 + x",
+        "right": "5"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-10",
+      "type": "equation",
+      "stem": "$\\frac{20}{3} = \\frac{10}{9}x$",
+      "check": {
+        "var": "x",
+        "lhs": "20/3",
+        "rhs": "(10/9)*x",
+        "answer": "6"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "20/3",
+        "right": "(10/9)*x"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-11",
+      "type": "equation",
+      "stem": "$14.88 + x = 17.05$",
+      "check": {
+        "var": "x",
+        "lhs": "1488/100 + x",
+        "rhs": "1705/100",
+        "answer": "217/100"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "1488/100 + x",
+        "right": "1705/100"
+      }
+    },
+    {
+      "id": "g6-u6-l4-eq-12",
+      "type": "equation",
+      "stem": "$3\\frac{3}{4}x = 1\\frac{1}{4}$",
+      "check": {
+        "var": "x",
+        "lhs": "(15/4)*x",
+        "rhs": "5/4",
+        "answer": "1/3"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "(15/4)*x",
+        "right": "5/4"
+      }
+    },
+    {
+      "id": "g6-u6-l4-wp-01",
+      "type": "word_problem",
+      "stem": "Clare has 8 fewer books than Mai. If Mai has 26 books, how many books does Clare have?",
+      "check": {
+        "var": "x",
+        "lhs": "x + 8",
+        "rhs": "26",
+        "answer": "18"
+      },
+      "target_equation": {
+        "var": "x",
+        "lhs": "x + 8",
+        "rhs": "26"
+      },
+      "accepted_equation_forms": [
+        "26 - x = 8",
+        "x + 8 = 26",
+        "26 - 8 = x"
+      ],
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "x + 8",
+        "right": "26"
+      }
+    },
+    {
+      "id": "g6-u6-l4-wp-02",
+      "type": "word_problem",
+      "stem": "A coach formed teams of 8 from all the players in a soccer league. There are 14 teams. How many players are in the league?",
+      "check": {
+        "var": "y",
+        "lhs": "(1/8)*y",
+        "rhs": "14",
+        "answer": "112"
+      },
+      "target_equation": {
+        "var": "y",
+        "lhs": "(1/8)*y",
+        "rhs": "14"
+      },
+      "accepted_equation_forms": [
+        "y/8 = 14",
+        "(1/8)y = 14",
+        "y = 14*8"
+      ],
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "(1/8)*y",
+        "right": "14"
+      }
+    },
+    {
+      "id": "g6-u6-l4-wp-03",
+      "type": "word_problem",
+      "stem": "Kiran scored 223 more points in a computer game than Tyler. If Kiran scored 409 points, how many points did Tyler score?",
+      "check": {
+        "var": "z",
+        "lhs": "223 + z",
+        "rhs": "409",
+        "answer": "186"
+      },
+      "target_equation": {
+        "var": "z",
+        "lhs": "223 + z",
+        "rhs": "409"
+      },
+      "accepted_equation_forms": [
+        "223 = 409 - z",
+        "409 - 223 = z",
+        "409 = 223 + z"
+      ],
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "223 + z",
+        "right": "409"
+      }
+    },
+    {
+      "id": "g6-u6-l4-wp-04",
+      "type": "word_problem",
+      "stem": "Mai ran 27 miles last week, which was three times as far as Jada ran. How far did Jada run?",
+      "check": {
+        "var": "w",
+        "lhs": "3*w",
+        "rhs": "27",
+        "answer": "9"
+      },
+      "target_equation": {
+        "var": "w",
+        "lhs": "3*w",
+        "rhs": "27"
+      },
+      "accepted_equation_forms": [
+        "3w = 27",
+        "w = (1/3)*27",
+        "w = 27/3"
+      ],
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "3*w",
+        "right": "27"
+      }
+    },
+    {
+      "id": "g6-u6-l4-ts-01",
+      "type": "equation",
+      "stem": "$2x + 3 = 11$",
+      "check": {
+        "var": "x",
+        "lhs": "2*x+3",
+        "rhs": "11",
+        "answer": "4"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "2*x+3",
+        "right": "11"
+      }
+    },
+    {
+      "id": "g6-u6-l4-ts-02",
+      "type": "equation",
+      "stem": "$3x - 5 = 7$",
+      "check": {
+        "var": "x",
+        "lhs": "3*x-5",
+        "rhs": "7",
+        "answer": "4"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "3*x-5",
+        "right": "7"
+      }
+    },
+    {
+      "id": "g6-u6-l4-ts-03",
+      "type": "equation",
+      "stem": "$4x + 2 = 14$",
+      "check": {
+        "var": "x",
+        "lhs": "4*x+2",
+        "rhs": "14",
+        "answer": "3"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "4*x+2",
+        "right": "14"
+      }
+    },
+    {
+      "id": "g6-u6-l4-bs-01",
+      "type": "equation",
+      "stem": "$5x = 2x + 9$",
+      "check": {
+        "var": "x",
+        "lhs": "5*x",
+        "rhs": "2*x+9",
+        "answer": "3"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "5*x",
+        "right": "2*x+9"
+      }
+    },
+    {
+      "id": "g6-u6-l4-bs-02",
+      "type": "equation",
+      "stem": "$4x + 1 = 2x + 7$",
+      "check": {
+        "var": "x",
+        "lhs": "4*x+1",
+        "rhs": "2*x+7",
+        "answer": "3"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "4*x+1",
+        "right": "2*x+7"
+      }
+    },
+    {
+      "id": "g6-u6-l4-bs-03",
+      "type": "equation",
+      "stem": "$6x - 2 = 3x + 7$",
+      "check": {
+        "var": "x",
+        "lhs": "6*x-2",
+        "rhs": "3*x+7",
+        "answer": "3"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "6*x-2",
+        "right": "3*x+7"
+      }
+    },
+    {
+      "id": "g6-u6-l4-fr-01",
+      "type": "equation",
+      "stem": "$\\dfrac{x}{3} = 6$",
+      "check": {
+        "var": "x",
+        "lhs": "x/3",
+        "rhs": "6",
+        "answer": "18"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "x/3",
+        "right": "6"
+      }
+    },
+    {
+      "id": "g6-u6-l4-fr-02",
+      "type": "equation",
+      "stem": "$\\dfrac{2}{3}x = 8$",
+      "check": {
+        "var": "x",
+        "lhs": "(2/3)*x",
+        "rhs": "8",
+        "answer": "12"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "(2/3)*x",
+        "right": "8"
+      }
+    },
+    {
+      "id": "g6-u6-l4-fr-03",
+      "type": "equation",
+      "stem": "$\\dfrac{x}{2} + 1 = 5$",
+      "check": {
+        "var": "x",
+        "lhs": "x/2+1",
+        "rhs": "5",
+        "answer": "8"
+      },
+      "single_path": false,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "x/2+1",
+        "right": "5"
+      }
+    }
+  ],
+  "spaced_retrieval": [
+    {
+      "id": "g6-u6-l4-cd-01",
+      "type": "equation",
+      "stem": "$x + 2\\frac{1}{2} = 10$",
+      "check": {
+        "var": "x",
+        "lhs": "x + 5/2",
+        "rhs": "10",
+        "answer": "15/2"
+      },
+      "single_path": true,
+      "visual": "balance_scale",
+      "visual_params": {
+        "left": "x + 5/2",
+        "right": "10"
+      },
+      "note": "From Cool-Down 4.4. Reparameterizable: change the constants for spaced practice."
+    }
+  ]
+}

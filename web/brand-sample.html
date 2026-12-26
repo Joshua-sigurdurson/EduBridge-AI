@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduBridge — brand sample</title>
+<style>
+/* ==================================================================
+   EduBridge · unified brand sample ("Calm confidence")
+   The mockup's direction applied to the real product surfaces.
+   Self-contained — no backend, no external fonts. Open directly.
+   ================================================================== */
+:root{
+  --bg:#F8F6F0;          /* warm paper                    */
+  --surface:#FFFFFF;
+  --ink:#182A2A;         /* near-black, slightly warm      */
+  --muted:#6E7872;
+  --faint:#9AA39C;
+  --primary:#146B57;     /* dignified pine-teal            */
+  --primary-2:#0E5446;
+  --primary-soft:#E7F0EC;
+  --hair:#E7E2D6;        /* warm hairline                  */
+  --hair-soft:#F0ECE2;
+  --correct:#2E7D5B;
+  --wrong:#B0543E;       /* terracotta, not bright red     */
+  --wrong-soft:#F6EAE4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+
+/* reusable Bridgey line-mark via <use> */
+.mark{display:inline-block;vertical-align:middle}
+
+/* ---- sidebar : quiet, no chrome ---------------------------------- */
+.side{width:230px;flex:none;padding:22px 16px;display:flex;flex-direction:column;gap:3px;
+  border-right:1px solid var(--hair);position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 22px;font-weight:600;
+  font-size:15px;letter-spacing:.02em}
+.brand .sub{color:var(--faint);font-weight:500}
+.nav{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;
+  font-size:13.5px;color:#3D4742;cursor:pointer;font-weight:500;transition:background .15s}
+.nav:hover{background:var(--hair-soft)}
+.nav.on{background:var(--primary-soft);color:var(--primary-2);font-weight:600}
+.nav .i{width:18px;text-align:center;opacity:.85}
+.nav .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--wrong-soft);
+  color:var(--wrong);border-radius:20px;padding:1px 8px}
+.sep{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);
+  font-weight:700;padding:16px 12px 6px}
+.side .sp{flex:1}
+.privacy{display:flex;align-items:flex-start;gap:9px;background:var(--surface);
+  border:1px solid var(--hair);border-radius:13px;padding:11px 13px;font-size:11.5px;
+  color:var(--muted);line-height:1.5}
+.privacy b{color:var(--primary-2);display:block;font-size:12px;margin-bottom:2px}
+.privacy .lock{color:var(--primary);flex:none;margin-top:1px}
+
+/* ---- main stage -------------------------------------------------- */
+main{flex:1;min-width:0;overflow:auto;height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:48px 40px 96px}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);
+  font-weight:600;margin-bottom:14px}
+h1.display{font-family:var(--serif);font-weight:600;font-size:46px;line-height:1.06;
+  letter-spacing:-.015em}
+.lede{font-size:18px;line-height:1.55;color:var(--muted);margin-top:16px;max-width:46ch}
+
+/* continue hero ---------------------------------------------------- */
+.hero{margin-top:34px;background:var(--surface);border:1px solid var(--hair);border-radius:22px;
+  padding:30px 32px;display:flex;gap:26px;align-items:center}
+.hero .glyph{width:84px;height:84px;flex:none;border-radius:20px;background:var(--primary-soft);
+  color:var(--primary);display:grid;place-items:center;font-family:var(--serif);font-style:italic;
+  font-size:40px}
+.hero .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);
+  font-weight:700}
+.hero h3{font-family:var(--serif);font-size:25px;font-weight:600;margin:7px 0 4px}
+.hero .meta{font-size:13.5px;color:var(--muted)}
+.track{height:7px;background:var(--hair-soft);border-radius:20px;margin-top:16px;max-width:320px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--primary);border-radius:20px}
+
+/* buttons ---------------------------------------------------------- */
+.btn{font:inherit;font-weight:600;font-size:15px;border:none;border-radius:14px;
+  padding:14px 26px;cursor:pointer;transition:background .2s,transform .06s}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-2)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--hair)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--faint)}
+.btn.sm{padding:10px 18px;font-size:13.5px}
+
+/* subject row ------------------------------------------------------ */
+h2{font-family:var(--serif);font-size:21px;font-weight:600;margin:48px 0 16px}
+.subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.subj{background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:22px;
+  cursor:pointer;transition:border-color .15s}
+.subj:hover{border-color:var(--primary)}
+.subj.off{opacity:.55;cursor:default}
+.subj .sg{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;
+  font-family:var(--serif);font-style:italic;font-size:25px;margin-bottom:14px;
+  background:var(--primary-soft);color:var(--primary)}
+.subj.off .sg{background:var(--hair-soft);color:var(--faint)}
+.subj h3{font-size:17px;font-weight:600}
+.subj p{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.5}
+.subj .go{margin-top:14px;font-size:13px;font-weight:600;color:var(--primary)}
+.subj.off .go{color:var(--faint)}
+
+/* knowledge map ---------------------------------------------------- */
+.map{max-width:520px}
+.node{display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--hair);
+  border-radius:16px;padding:16px 18px}
+.node .mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+.node.done .mk{background:var(--primary);color:#fff}
+.node.next{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft);cursor:pointer}
+.node.next .mk{background:var(--primary);color:#fff}
+.node.lock{opacity:.5}.node.lock .mk{background:var(--hair-soft);color:var(--faint)}
+.node h3{font-size:15.5px;font-weight:600}
+.node .s{font-size:12px;color:var(--muted);margin-top:2px}
+.node .pill{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--primary);
+  background:var(--primary-soft);border-radius:20px;padding:3px 11px}
+.conn{width:2px;height:16px;background:var(--hair);margin-left:34px}
+
+/* practice --------------------------------------------------------- */
+.counter{font-size:13px;color:var(--faint);letter-spacing:.14em}
+.equation{font-family:var(--serif);font-size:110px;line-height:1;margin:20px 0 8px}
+.equation em{font-style:italic}
+.answer-row{display:flex;align-items:center;gap:14px;margin-top:34px}
+.answer-row label{font-family:var(--serif);font-style:italic;font-size:34px}
+.answer-row input{font-family:var(--serif);font-size:34px;width:150px;text-align:center;
+  padding:6px 10px;border:none;border-bottom:2px solid var(--hair);background:transparent;
+  color:var(--ink);outline:none;transition:border-color .2s}
+.answer-row input:focus{border-color:var(--primary)}
+.feedback{min-height:26px;margin-top:26px;font-size:18px;opacity:0;transition:opacity .25s}
+.feedback.show{opacity:1}
+.feedback.ok{color:var(--correct)}.feedback.no{color:var(--wrong)}
+.row-actions{display:flex;gap:14px;margin-top:40px}
+
+/* tutor ------------------------------------------------------------ */
+.tutor-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.tutor-head .nm{font-family:var(--serif);font-size:26px;font-weight:600}
+.tutor-head .rl{font-size:14px;color:var(--faint)}
+.chat{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);
+  font-weight:700;margin-bottom:8px}
+.bubble{font-size:19px;line-height:1.5;padding:17px 21px;border-radius:20px;max-width:60ch;
+  animation:rise .4s ease both}
+.bubble.them{background:var(--surface);border:1px solid var(--hair);align-self:flex-start;
+  border-bottom-left-radius:6px}
+.bubble.me{background:var(--ink);color:#fff;align-self:flex-end;border-bottom-right-radius:6px;font-size:17px}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ask{margin-top:34px;display:flex;gap:12px;max-width:620px}
+.ask input{flex:1;font:inherit;font-size:16px;padding:15px 19px;border:1px solid var(--hair);
+  border-radius:15px;background:var(--surface);outline:none}
+.ask input:focus{border-color:var(--primary)}
+.ask button{border:none;background:var(--primary);color:#fff;border-radius:15px;padding:0 24px;
+  font:inherit;font-weight:600;cursor:pointer}
+
+/* progress / mistakes --------------------------------------------- */
+.stat-line{display:flex;gap:56px;margin:30px 0 12px}
+.stat .n{font-family:var(--serif);font-size:56px;line-height:1}
+.stat .l{font-size:14px;color:var(--muted);margin-top:6px}
+.wp{border-top:1px solid var(--hair-soft);padding:20px 2px;display:flex;align-items:center;gap:15px}
+.wp .pip{width:9px;height:9px;border-radius:99px;background:var(--primary);flex:none}
+.wp .wn{font-size:18px;flex:1}
+.wp .ws{font-size:14px;color:var(--faint)}
+.mrow{background:var(--surface);border:1px solid var(--hair);border-radius:15px;padding:16px 18px;margin-bottom:12px}
+.mrow .q{font-family:var(--serif);font-size:17px}
+.mrow .d{font-size:13px;color:var(--muted);margin-top:7px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mrow .mis{font-size:11.5px;font-weight:600;background:var(--wrong-soft);color:var(--wrong);
+  border-radius:8px;padding:3px 9px}
+
+@media(max-width:760px){.side{display:none}.subjects{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Bridgey line-mark, reused everywhere by currentColor -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="bridgey" viewBox="0 0 48 48">
+    <circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <line x1="17" y1="9" x2="19.5" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="31" y1="9" x2="28.5" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="19" cy="24" r="1.9" fill="currentColor"/>
+    <circle cx="29" cy="24" r="1.9" fill="currentColor"/>
+    <path d="M19 31 Q24 35 29 31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<aside class="side">
+  <div class="brand">
+    <svg class="mark" width="24" height="24" style="color:var(--primary)"><use href="#bridgey"/></svg>
+    EduBridge
+  </div>
+  <div class="nav on" data-go="home"><span class="i">⌂</span>Home</div>
+  <div class="nav" data-go="map"><span class="i">◇</span>Knowledge map</div>
+  <div class="sep">This week</div>
+  <div class="nav" data-go="mistakes"><span class="i">✕</span>My mistakes<span class="badge">3</span></div>
+  <div class="nav" data-go="progress"><span class="i">▲</span>Weak concepts<span class="badge">2</span></div>
+  <div class="nav" data-go="practice"><span class="i">↻</span>Daily review</div>
+  <div class="sp"></div>
+  <div class="privacy">
+    <svg class="lock mark" width="15" height="15" viewBox="0 0 24 24" fill="none">
+      <rect x="4" y="10" width="16" height="11" rx="2.5" stroke="currentColor" stroke-width="2"/>
+      <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2"/></svg>
+    <div><b>Offline · on this device</b>Your progress lives on your USB. No account, no internet needed.</div>
+  </div>
+</aside>
+
+<main><div class="wrap">
+
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="eyebrow">Welcome back, Maya</div>
+    <h1 class="display">Let&rsquo;s pick up<br>where you left off.</h1>
+
+    <div class="hero">
+      <div class="glyph">x</div>
+      <div style="flex:1">
+        <div class="tag">Continue · Algebra</div>
+        <h3>One-step equations</h3>
+        <div class="meta">3 of 5 problems · last seen yesterday</div>
+        <div class="track"><i style="width:60%"></i></div>
+      </div>
+      <button class="btn primary" data-go="practice">Resume</button>
+    </div>
+
+    <h2>Subjects</h2>
+    <div class="subjects">
+      <div class="subj" data-go="map">
+        <div class="sg">∑</div>
+        <h3>Mathematics</h3>
+        <p>Grades 6&ndash;8 · Common Core</p>
+        <div class="go">Open &rarr;</div>
+      </div>
+      <div class="subj off">
+        <div class="sg">A</div>
+        <h3>English</h3>
+        <p>Reading &amp; writing</p>
+        <div class="go">Coming soon</div>
+      </div>
+      <div class="subj off">
+        <div class="sg">&deg;</div>
+        <h3>Science</h3>
+        <p>NGSS foundations</p>
+        <div class="go">Coming soon</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KNOWLEDGE MAP -->
+  <section class="screen" id="map">
+    <div class="eyebrow">Mathematics</div>
+    <h1 class="display">Expressions<br>&amp; equations</h1>
+    <p class="lede">A short path. Each step unlocks the next once you&rsquo;re steady on it.</p>
+    <div class="map" style="margin-top:34px">
+      <div class="node done"><span class="mk">&checkmark;</span><div><h3>Order of operations</h3><div class="s">Mastered · 2 days ago</div></div></div>
+      <div class="conn"></div>
+      <div class="node done"><span class="mk">&checkmark;</span><div><h3>Writing expressions</h3><div class="s">Mastered · yesterday</div></div></div>
+      <div class="conn"></div>
+      <div class="node next" data-go="practice"><span class="mk">&rarr;</span><div><h3>One-step equations</h3><div class="s">In progress · 3 of 5</div></div><span class="pill">Continue</span></div>
+      <div class="conn"></div>
+      <div class="node lock"><span class="mk">&#9679;</span><div><h3>Two-step equations</h3><div class="s">Unlocks next</div></div></div>
+      <div class="conn"></div>
+      <div class="node lock"><span class="mk">&#9679;</span><div><h3>Inequalities</h3><div class="s">Locked</div></div></div>
+    </div>
+  </section>
+
+  <!-- PRACTICE -->
+  <section class="screen" id="practice">
+    <div class="counter">PROBLEM 4 OF 5 &middot; ALGEBRA</div>
+    <div class="equation"><em>x</em> + 5 = 12</div>
+    <div class="answer-row">
+      <label><em>x</em> =</label>
+      <input id="ans" inputmode="numeric" autocomplete="off" placeholder="?">
+    </div>
+    <div class="feedback" id="fb"></div>
+    <div class="row-actions">
+      <button class="btn ghost" data-go="tutor">Stuck? Ask Bridgey</button>
+      <button class="btn primary" id="checkBtn">Check</button>
+    </div>
+  </section>
+
+  <!-- TUTOR -->
+  <section class="screen" id="tutor">
+    <div class="tutor-head">
+      <svg class="mark" width="36" height="36" style="color:var(--primary)"><use href="#bridgey"/></svg>
+      <div><div class="nm">Bridgey</div><div class="rl">Your Socratic tutor</div></div>
+    </div>
+    <div class="chat">
+      <div class="bubble me">I&rsquo;m stuck on <em>x</em> + 5 = 12.</div>
+      <div class="bubble them" style="animation-delay:.15s">
+        <div class="tag">Socratic hint</div>
+        What is being done to <em style="font-family:var(--serif)">x</em> right now &mdash; and what is the opposite of that?
+      </div>
+    </div>
+    <div class="ask">
+      <input placeholder="Tell Bridgey what you&rsquo;re thinking&hellip;">
+      <button>Send</button>
+    </div>
+    <div class="row-actions"><button class="btn ghost" data-go="practice">&larr; Back to the problem</button></div>
+  </section>
+
+  <!-- PROGRESS / WEAK -->
+  <section class="screen" id="progress">
+    <div class="eyebrow">Your learning</div>
+    <h1 class="display">Steady progress.</h1>
+    <div class="stat-line">
+      <div class="stat"><div class="n">12</div><div class="l">solved</div></div>
+      <div class="stat"><div class="n">2</div><div class="l">reviewing</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">sessions</div></div>
+    </div>
+    <div style="margin-top:20px">
+      <div class="wp"><span class="pip"></span><span class="wn">Negative numbers</span><span class="ws">reviewing</span></div>
+      <div class="wp"><span class="pip" style="opacity:.3"></span><span class="wn">Inverse operations</span><span class="ws">solid</span></div>
+    </div>
+  </section>
+
+  <!-- MISTAKES -->
+  <section class="screen" id="mistakes">
+    <div class="eyebrow">This week</div>
+    <h1 class="display">What tripped<br>you up.</h1>
+    <p class="lede">Not failures &mdash; just the spots worth a second look. Bridgey already named the pattern.</p>
+    <div style="margin-top:30px">
+      <div class="mrow"><div class="q">3<em>x</em> = 18 &nbsp;&rarr;&nbsp; you wrote <em>x</em> = 54</div>
+        <div class="d"><span class="mis">multiplied instead of divided</span> · one-step equations · yesterday</div></div>
+      <div class="mrow"><div class="q">&minus;7 + 4 &nbsp;&rarr;&nbsp; you wrote 11</div>
+        <div class="d"><span class="mis">sign of the larger number</span> · negative numbers · 2 days ago</div></div>
+      <div class="mrow"><div class="q"><em>x</em> &minus; 6 = 2 &nbsp;&rarr;&nbsp; you wrote <em>x</em> = &minus;4</div>
+        <div class="d"><span class="mis">subtracted instead of added</span> · one-step equations · 3 days ago</div></div>
+    </div>
+  </section>
+
+</div></main>
+
+<script>
+  const screens=[...document.querySelectorAll('.screen')];
+  const navs=[...document.querySelectorAll('.nav')];
+  function go(id){
+    screens.forEach(s=>s.classList.toggle('on',s.id===id));
+    navs.forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+    document.querySelector('main').scrollTo({top:0});
+  }
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>go(el.dataset.go));
+
+  const checkBtn=document.getElementById('checkBtn');
+  if(checkBtn)checkBtn.onclick=()=>{
+    const v=Number(document.getElementById('ans').value);
+    const fb=document.getElementById('fb');
+    fb.classList.add('show');
+    if(v===7){fb.className='feedback show ok';fb.textContent='Balanced. Well done.';}
+    else{fb.className='feedback show no';fb.textContent='Not yet — what undoes “+ 5”?';}
+  };
+</script>
+</body>
+</html>

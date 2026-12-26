@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduBridge</title>
+<link rel="stylesheet" href="/web/vendor/katex/katex.min.css">
+<script defer src="/web/vendor/katex/katex.min.js"></script>
+<script defer src="/web/vendor/katex/contrib/auto-render.min.js"></script>
+<style>
+/* ===== EduBridge · real app on the new framework ("Calm confidence") =====
+   Two worlds: Lobby (quiet sidebar) + Focus Room (zero chrome).
+   Wired to the real backend: /api/unit_course /api/problems /api/step
+   /api/video /api/profile /api/review /api/curriculum /api/chat. */
+:root{
+  --bg:#F8F6F0; --surface:#FFFFFF;
+  --ink:#182A2A; --muted:#6E7872; --faint:#9AA39C;
+  --primary:#146B57; --primary-2:#0E5446; --primary-soft:#E7F0EC;
+  --hair:#E7E2D6; --hair-soft:#F0ECE2;
+  --correct:#2E7D5B; --correct-soft:#E4F0E9;
+  --wrong:#B0543E; --wrong-soft:#F6EAE4;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,ui-serif,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);
+  -webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+.katex{font-size:1.04em}
+
+/* ---- sidebar (lobby) ---- */
+.side{width:236px;flex:none;padding:20px 14px;display:flex;flex-direction:column;gap:2px;
+  border-right:1px solid var(--hair);position:sticky;top:0;height:100vh;background:var(--bg)}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;font-weight:600;font-size:15px}
+.mark{display:inline-block;vertical-align:middle}
+.usb{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--hair);
+  border-radius:13px;padding:9px 11px;margin:0 4px 14px}
+.usb .av{width:30px;height:30px;border-radius:9px;background:var(--primary-soft);color:var(--primary-2);
+  display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.usb .nm{font-size:13px;font-weight:600;line-height:1.2}
+.usb .st{font-size:10.5px;color:var(--muted);margin-top:1px}
+.nav{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:11px;font-size:13.5px;
+  color:#3D4742;cursor:pointer;font-weight:500;transition:background .15s}
+.nav:hover{background:var(--hair-soft)}
+.nav.on{background:var(--primary-soft);color:var(--primary-2);font-weight:600}
+.nav .i{width:18px;text-align:center;opacity:.85}
+.nav .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--wrong-soft);color:var(--wrong);
+  border-radius:20px;padding:1px 8px}
+.side .sp{flex:1}
+.foot{font-size:11px;color:var(--faint);padding:10px 8px;line-height:1.5}
+
+/* ---- main / screens ---- */
+main{flex:1;min-width:0;height:100vh;overflow:auto}
+.wrap{max-width:780px;margin:0 auto;padding:42px 40px 110px}
+.screen{display:none;animation:fade .35s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:12px}
+h1.display{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.08;letter-spacing:-.015em}
+.lede{font-size:16px;line-height:1.55;color:var(--muted);margin-top:13px;max-width:52ch}
+h2{font-family:var(--serif);font-size:20px;font-weight:600;margin:40px 0 14px}
+.btn{font:inherit;font-weight:600;font-size:14.5px;border:none;border-radius:13px;padding:12px 22px;cursor:pointer;transition:background .2s,transform .06s}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--primary);color:#fff}.btn.primary:hover{background:var(--primary-2)}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--hair)}.btn.ghost:hover{color:var(--ink);border-color:var(--faint)}
+.btn.sm{padding:9px 16px;font-size:13px}
+.empty{color:var(--muted);font-size:14px;background:var(--surface);border:1px dashed var(--hair);border-radius:14px;padding:24px;text-align:center}
+
+/* continue hero + due rows */
+.hero{margin-top:26px;background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:24px 26px;display:flex;gap:20px;align-items:center}
+.hero .glyph{width:72px;height:72px;flex:none;border-radius:18px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:34px}
+.hero .tag{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--primary);font-weight:700}
+.hero h3{font-family:var(--serif);font-size:22px;font-weight:600;margin:6px 0 4px}
+.hero .meta{font-size:13px;color:var(--muted)}
+.track{height:7px;background:var(--hair-soft);border-radius:20px;margin-top:13px;max-width:300px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--primary);border-radius:20px;transition:width .4s}
+.due{display:flex;align-items:center;gap:13px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:13px 16px;margin-bottom:10px;cursor:pointer}
+.due .dot{width:9px;height:9px;border-radius:99px;background:var(--primary);flex:none}
+.due .dt{flex:1;font-size:14.5px}.due .ds{font-size:12px;color:var(--faint)}
+.rhythm{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;color:var(--primary-2);background:var(--primary-soft);border-radius:20px;padding:7px 14px;font-weight:600}
+
+/* subject switcher + map */
+.subjbar{display:flex;gap:8px;margin:4px 0 8px;flex-wrap:wrap;align-items:center}
+.subjtab{font:inherit;font-size:13.5px;font-weight:600;border:1px solid var(--hair);background:var(--surface);color:var(--muted);border-radius:11px;padding:8px 15px;cursor:pointer}
+.subjtab.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.subjtab.off{opacity:.55;cursor:default}
+.addc{margin-left:auto;font-size:13px;font-weight:600;color:var(--primary);background:none;border:none;cursor:pointer}
+.map{max-width:580px;margin-top:8px}
+.node{display:flex;align-items:center;gap:15px;background:var(--surface);border:1px solid var(--hair);border-radius:16px;padding:15px 17px;cursor:pointer}
+.node .mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none;font-weight:700}
+.node.mastered .mk{background:var(--primary);color:#fff}
+.node.cur{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.node.cur .mk{background:var(--primary-soft);color:var(--primary-2);border:2px solid var(--primary)}
+.node.todo .mk{background:var(--hair-soft);color:var(--faint)}
+.node h3{font-size:15.5px;font-weight:600}
+.node .s{font-size:12px;color:var(--muted);margin-top:2px}
+.node .right{margin-left:auto;text-align:right;flex:none}
+.mm{display:flex;gap:3px;justify-content:flex-end}
+.mm i{width:13px;height:5px;border-radius:3px;background:var(--hair)}.mm i.f{background:var(--primary)}
+.node .lvl{font-size:10.5px;color:var(--faint);margin-top:5px;letter-spacing:.04em}
+.conn{width:2px;height:14px;background:var(--hair);margin:0 0 0 34px}
+
+/* reflection + library */
+.subhead{font-family:var(--serif);font-size:17px;font-weight:600;margin:26px 0 12px}
+.subhead .c{font-size:12px;color:var(--faint);font-family:var(--sans);font-weight:500;margin-left:7px}
+.mrow{background:var(--surface);border:1px solid var(--hair);border-radius:15px;padding:14px 17px;margin-bottom:11px}
+.mrow .top{display:flex;align-items:center;gap:10px}
+.mrow .q{font-family:var(--serif);font-size:16px}.mrow .when{margin-left:auto;font-size:11.5px;color:var(--faint)}
+.mrow .d{font-size:12.5px;color:var(--muted);margin-top:7px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mrow .mis{font-size:11.5px;font-weight:600;background:var(--wrong-soft);color:var(--wrong);border-radius:8px;padding:3px 9px}
+.mrow .mono{font-family:var(--mono);font-size:11.5px;background:var(--hair-soft);color:#4A4F57;border-radius:7px;padding:3px 8px}
+.wp{display:flex;align-items:center;gap:14px;background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.wp .wn{flex:1;font-size:14.5px}.wp .ws{font-size:12px;color:var(--faint);margin-top:2px}
+.crow{background:var(--surface);border:1px solid var(--hair);border-radius:14px;padding:14px 17px;margin-bottom:11px;display:flex;align-items:center;gap:14px}
+.crow .cnum{width:34px;height:34px;border-radius:9px;background:var(--primary-soft);color:var(--primary-2);display:grid;place-items:center;font-weight:700;font-size:12.5px;flex:none}
+.crow h3{font-size:15px;font-weight:600}.crow .ls{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+.crow .added{font-size:12.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);border-radius:9px;padding:7px 12px}
+.crow .dl{border:none;border-radius:10px;background:var(--primary);color:#fff;font-weight:600;font-size:13px;padding:9px 16px;cursor:pointer}
+.crow .dl[disabled]{background:#A9C7BC;cursor:default}
+.crow .open{border:1px solid var(--hair);border-radius:10px;background:#fff;color:var(--primary-2);font-weight:600;font-size:13px;padding:8px 14px;cursor:pointer}
+
+/* ===== FOCUS ROOM (zero chrome) ===== */
+body.focusing .side{display:none}
+#focus{display:none}#focus.on{display:block}
+.froom{min-height:100vh;display:flex;flex-direction:column}
+.ftop{display:flex;align-items:center;justify-content:space-between;padding:18px 26px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg) 72%,rgba(248,246,240,0));z-index:4}
+.fexit{font-size:13.5px;color:var(--muted);cursor:pointer;font-weight:500}.fexit:hover{color:var(--primary)}
+.fmid{font-size:12px;color:var(--faint);letter-spacing:.05em;text-align:center;flex:1;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fprog{display:flex;align-items:center;gap:6px}
+.fprog .pd{width:7px;height:7px;border-radius:99px;background:var(--hair)}.fprog .pd.f{background:var(--primary)}
+.phaserow{display:flex;align-items:center;gap:7px;justify-content:center;padding:0 26px 4px;flex-wrap:wrap}
+.pchip{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--hair);background:var(--surface);color:var(--muted);border-radius:9px;padding:6px 12px;cursor:pointer}
+.pchip.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pchip[disabled]{opacity:.4;cursor:default}
+.fbody{flex:1;width:100%;max-width:640px;margin:0 auto;padding:14px 30px 60px;text-align:center}
+@keyframes phasein{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fphase{display:none;animation:phasein .45s cubic-bezier(.34,1.15,.5,1)}.fphase.on{display:block}
+.fkicker{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);font-weight:600;margin-bottom:18px}
+/* watch */
+.vtitle{font-family:var(--serif);font-size:24px;font-weight:600;margin-bottom:14px}
+.vframe{max-width:560px;margin:0 auto 8px;border-radius:16px;overflow:hidden;border:1px solid var(--hair);background:#000;box-shadow:0 12px 34px rgba(24,42,42,.14)}
+.vframe video{display:block;width:100%;height:auto}
+.vmeta{font-size:12px;color:var(--faint);margin:6px 0 4px}
+/* watch walkthrough (stepped, with transitions) */
+.wstage{min-height:330px;display:flex;flex-direction:column;justify-content:center}
+@keyframes wslide{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.wstep{animation:wslide .42s cubic-bezier(.34,1.2,.5,1)}
+.wnav{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:22px}
+.wdots{display:flex;gap:7px}
+.wdots i{width:7px;height:7px;border-radius:99px;background:var(--hair);transition:background .3s,transform .3s}
+.wdots i.f{background:var(--primary)}.wdots i.cur{transform:scale(1.5)}
+.wkind{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:10px}
+.recap{max-width:480px;margin:0 auto;background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:24px 26px;text-align:left;box-shadow:0 10px 30px rgba(24,42,42,.06)}
+.recap .rh{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:13px}
+.recap .rh .dot{width:8px;height:8px;border-radius:99px;background:var(--primary)}
+.recap .rt{font-family:var(--serif);font-size:18.5px;line-height:1.55;color:var(--ink)}
+.wex{max-width:470px;margin:0 auto;text-align:left}
+.wex .wq{font-family:var(--serif);font-size:26px;text-align:center;margin-bottom:6px}
+.wex .wnote{font-size:13px;color:var(--muted);text-align:center;margin:0 auto 20px;max-width:36ch;line-height:1.5}
+.wex .ws{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:18px;color:var(--ink);background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:12px 17px;margin-bottom:11px;opacity:0;transform:translateY(12px);animation:wexin .5s cubic-bezier(.34,1.2,.5,1) forwards}
+.wex .ws .ar{color:var(--primary);font-weight:700;flex:none}
+@keyframes wexin{to{opacity:1;transform:none}}
+/* practice */
+.stem{font-family:var(--serif);font-size:46px;line-height:1.1;margin:6px 0 0}
+.stem.wp{font-size:24px;line-height:1.4;max-width:24ch;margin:0 auto}
+.lead{font-family:var(--serif);font-size:14.5px;color:var(--muted);margin-top:10px}
+.balance{display:flex;flex-direction:column;align-items:center;margin:22px 0 4px}
+svg .beam{transition:transform .5s cubic-bezier(.34,1.3,.5,1)}
+.bcap{font-size:12.5px;margin-top:7px;font-weight:600}.bcap.lvl{color:var(--correct)}.bcap.brk{color:var(--wrong)}
+.work{max-width:360px;margin:20px auto 0;text-align:left;border-top:1px solid var(--hair);padding-top:18px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.step .nd{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center;font-size:9px;color:var(--muted);flex:none}
+.step .nd.ok{border-color:var(--correct);color:var(--correct)}.step .nd.bad{border-color:var(--wrong);color:var(--wrong)}
+.step .eq{font-family:var(--mono);font-size:16px}
+.step.bad .eq{color:var(--faint);text-decoration:line-through}
+.fmsgs{max-width:520px;margin:24px auto 0;display:flex;flex-direction:column;gap:14px;text-align:left}
+.brid{font-family:var(--serif);font-size:16px;line-height:1.55;color:#33403B;border-left:2px solid var(--primary);padding:2px 0 2px 15px}
+.brid .who{font-family:var(--sans);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--primary);font-weight:700;margin-bottom:4px}
+.brid em{color:var(--primary-2);font-style:normal;font-weight:600}
+.brid.warn{border-left-color:var(--wrong)}.brid.warn .who{color:var(--wrong)}
+.brid.me{border-left-color:var(--faint);color:var(--muted);font-family:var(--sans);font-size:14px}
+.brid.me .who{color:var(--faint)}
+.brid.think{color:var(--faint);font-style:italic}
+.brid .caret{color:var(--primary);animation:blink 1s steps(1) infinite;margin-left:1px}
+@keyframes blink{50%{opacity:0}}
+.composer{display:flex;gap:10px;align-items:center;margin:26px auto 0;max-width:520px}
+.sbar{flex:1;display:flex;background:var(--surface);border:1.5px solid var(--hair);border-radius:14px;padding:10px 14px}
+.sbar input{flex:1;border:none;outline:none;font-family:var(--serif);font-size:17px;background:transparent;color:var(--ink)}
+.sbar input::placeholder{font-family:var(--sans);font-size:14px;color:var(--faint)}
+.sbar:focus-within{border-color:var(--primary)}
+/* retell */
+.retell-q{font-family:var(--serif);font-size:26px;line-height:1.3;margin-bottom:16px}
+.retell-box{max-width:540px;margin:0 auto;text-align:left}
+.retell-box textarea{width:100%;font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink);background:var(--surface);border:1.5px solid var(--hair);border-radius:14px;padding:14px 16px;min-height:92px;outline:none;resize:vertical}
+.retell-box textarea:focus{border-color:var(--primary)}
+.rmeta{font-size:12px;color:var(--faint);margin-top:14px;line-height:1.55}
+/* feynman coverage checklist */
+.covwrap{max-width:540px;margin:18px auto 0;text-align:left}
+.covhead{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:10px}
+.covtrack{flex:1;height:7px;background:var(--hair-soft);border-radius:20px;overflow:hidden}
+.covtrack i{display:block;height:100%;background:var(--primary);border-radius:20px;transition:width .5s}
+.cov{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px solid var(--hair);border-radius:12px;padding:11px 14px;margin-bottom:8px;font-size:14px}
+.cov .ck{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.cov.hit .ck{background:var(--correct-soft);color:var(--correct)}
+.cov.miss .ck{background:var(--hair-soft);color:var(--faint)}
+.cov.miss{color:var(--muted)}
+/* lesson mastery summary (Khan-style ending) */
+.msum{max-width:520px;margin:6px auto 0;text-align:center}
+.mbadge{display:inline-flex;align-items:center;gap:9px;border-radius:22px;padding:9px 20px;font-weight:700;font-size:14px;letter-spacing:.06em;margin:6px 0 6px}
+.mbadge.l4{background:var(--primary);color:#fff}
+.mbadge.l3{background:var(--primary-soft);color:var(--primary-2)}
+.mbadge.l2{background:#FBF1DE;color:#9A7A2E}
+.mbadge.l1{background:var(--hair-soft);color:var(--muted)}
+.mbig{font-family:var(--serif);font-size:30px;font-weight:600;margin:14px 0 6px}
+.mmeter{display:flex;gap:5px;justify-content:center;margin:14px 0 18px}
+.mmeter i{width:34px;height:7px;border-radius:4px;background:var(--hair)}.mmeter i.f{background:var(--primary)}
+.mrowsum{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--hair);border-radius:13px;padding:13px 16px;margin-bottom:9px;text-align:left;font-size:14px}
+.mrowsum .ic{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;flex:none}
+.mrowsum .ic.ok{background:var(--correct-soft);color:var(--correct)}
+.mrowsum .ic.no{background:var(--wrong-soft);color:var(--wrong)}
+.mrowsum .mt{flex:1}.mrowsum .mt .sub{font-size:12px;color:var(--faint);margin-top:2px}
+.mnote{font-size:12.5px;color:var(--muted);line-height:1.55;margin:14px auto 0;max-width:42ch}
+/* ambient summon */
+.ambient{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:10px;padding:14px;pointer-events:none;z-index:5}
+body:not(.focusing) .ambient{display:none}
+.ambient .pill{pointer-events:auto;font-size:12.5px;color:var(--muted);background:var(--surface);border:1px solid var(--hair);border-radius:20px;padding:8px 15px;cursor:pointer;box-shadow:0 4px 14px rgba(24,42,42,.06)}
+.ambient .pill:hover{color:var(--primary);border-color:var(--primary)}
+.sees{max-width:520px;margin:0 auto;font-size:11.5px;color:var(--muted);background:var(--surface);border:1px solid var(--hair);border-radius:11px;padding:9px 12px;text-align:left;line-height:1.5;display:none}
+.sees.on{display:block}
+.sees code{font-family:var(--mono);background:var(--hair-soft);padding:1px 5px;border-radius:5px}
+/* two-pane Focus Room: work stage (left) + persistent tutor conversation (right) */
+.fmain{display:flex;height:calc(100vh - 56px);min-height:0}
+.stage{flex:1;min-width:0;overflow:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 28px 60px}
+.stage .phaserow{margin-bottom:10px}
+.chatpane{width:384px;flex:none;border-left:1px solid var(--hair);display:flex;flex-direction:column;background:#FCFBF8;min-height:0}
+.chatpane .chead{padding:14px 18px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.chatpane .chead .seebtn{margin-left:auto;font-size:11.5px;color:var(--muted);cursor:pointer;font-weight:500}
+.chatpane .chead .seebtn:hover{color:var(--primary)}
+.chatpane .fmsgs{flex:1;overflow:auto;padding:16px 18px;margin:0;max-width:none;gap:15px}
+.chatpane .brid.me{align-self:flex-end;background:var(--ink);color:#fff;border:none;border-radius:14px 14px 4px 14px;padding:8px 12px;font-family:var(--sans);font-size:13.5px;max-width:85%}
+.chatpane .brid.me .who{display:none}
+.chatpane .ccomposer{border-top:1px solid var(--hair);padding:12px 14px}
+.chatpane .cbar{display:flex;align-items:flex-end;gap:8px;background:var(--surface);border:1.5px solid var(--hair);border-radius:14px;padding:7px 7px 7px 13px}
+.chatpane .cbar:focus-within{border-color:var(--primary)}
+.chatpane .cbar textarea{flex:1;border:none;outline:none;resize:none;font-family:var(--sans);font-size:14px;line-height:1.4;background:transparent;color:var(--ink);max-height:120px;padding:5px 0}
+.chatpane .cbar .send{border:none;background:var(--primary);color:#fff;border-radius:10px;width:34px;height:34px;cursor:pointer;flex:none;font-size:16px}
+.chatpane .chint{font-size:11.5px;color:var(--faint);margin-top:8px;text-align:center}
+.chataction{margin-top:2px}
+.sees.inpane{position:static!important;max-width:none}
+.stepfb{max-width:430px;margin:14px auto 0;text-align:left}
+.sfb{font-size:14px;line-height:1.55;color:#33403B;border-left:2px solid var(--primary);padding:5px 0 5px 13px}
+.sfb.ok{border-left-color:var(--correct)}
+.sfb.warn{border-left-color:var(--wrong)}
+.sfb em{font-style:normal;font-weight:600;color:var(--primary-2)}
+.sfb b{color:var(--wrong)}
+
+@media(max-width:760px){.side{display:none}.chatpane{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute"><symbol id="bridgey" viewBox="0 0 48 48">
+  <circle cx="24" cy="26" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  <line x1="17" y1="9" x2="19.5" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="31" y1="9" x2="28.5" y2="16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="19" cy="24" r="1.9" fill="currentColor"/><circle cx="29" cy="24" r="1.9" fill="currentColor"/>
+  <path d="M19 31 Q24 35 29 31" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+</symbol></svg>
+
+<aside class="side">
+  <div class="brand"><svg class="mark" width="23" height="23" style="color:var(--primary)"><use href="#bridgey"/></svg>EduBridge</div>
+  <div class="usb"><div class="av">M</div><div><div class="nm" id="usbName">Guest</div><div class="st" id="usbStatus">🔒 Offline · this device</div></div></div>
+  <div class="nav on" data-go="today"><span class="i">⌂</span>Today</div>
+  <div class="nav" data-go="journey"><span class="i">◇</span>Learning map</div>
+  <div class="nav" data-go="reflection"><span class="i">↺</span>Reflection<span class="badge" id="bRef" style="display:none">0</span></div>
+  <div class="nav" data-go="library"><span class="i">⊞</span>Course library</div>
+  <div class="sp"></div>
+  <div class="foot">Offline learning station · your progress stays on your USB.</div>
+</aside>
+
+<main>
+  <!-- TODAY -->
+  <section class="screen on" id="today"><div class="wrap">
+    <div class="eyebrow" id="todayHi">Welcome back</div>
+    <h1 class="display">Let&rsquo;s pick up<br>where you left off.</h1>
+    <div class="hero">
+      <div class="glyph">x</div>
+      <div style="flex:1">
+        <div class="tag" id="contTag">Continue</div>
+        <h3 id="contTitle">—</h3>
+        <div class="meta" id="contNode">—</div>
+        <div class="track"><i id="contBar" style="width:0%"></i></div>
+      </div>
+      <button class="btn primary" id="resumeBtn">Resume</button>
+    </div>
+    <h2>Worth a quick look today</h2>
+    <div id="todayReview"><div class="empty">Loading…</div></div>
+    <div class="rhythm">🌱 Your work stays with you — no account, no internet needed.</div>
+  </div></section>
+
+  <!-- JOURNEY -->
+  <section class="screen" id="journey"><div class="wrap">
+    <div class="eyebrow">Learning map</div>
+    <div class="subjbar">
+      <button class="subjtab on">∑ Mathematics</button>
+      <button class="subjtab off">A English · soon</button>
+      <button class="subjtab off">° Science · soon</button>
+      <button class="addc" data-go="library">＋ Add courses</button>
+    </div>
+    <h1 class="display" style="font-size:32px;margin-top:12px" id="jTitle">—</h1>
+    <p class="lede" style="font-size:15px" id="jSub">—</p>
+    <div class="track" style="max-width:none;margin:16px 0 24px"><i id="jBar" style="width:0%"></i></div>
+    <div class="map" id="jNodes"></div>
+  </div></section>
+
+  <!-- REFLECTION -->
+  <section class="screen" id="reflection"><div class="wrap">
+    <div class="eyebrow">This week</div>
+    <h1 class="display">What tripped<br>you up.</h1>
+    <p class="lede">Not failures — just the spots worth a second look. Bridgey already named the pattern behind each one.</p>
+    <div class="subhead">Recently tripped you up <span class="c">· your mistakes</span></div>
+    <div id="refMistakes"></div>
+    <div class="subhead">Getting stronger · still shaky <span class="c">· weak concepts</span></div>
+    <div id="refWeak"></div>
+    <div class="subhead">Time to review <span class="c">· spaced retrieval</span></div>
+    <div id="refReview"></div>
+  </div></section>
+
+  <!-- LIBRARY -->
+  <section class="screen" id="library"><div class="wrap">
+    <div class="eyebrow">Course library</div>
+    <h1 class="display" style="font-size:32px">Add what you<br>want to learn.</h1>
+    <p class="lede" style="font-size:15px">Preview what a unit teaches, then download. Parsing runs on this device — nothing leaves it.</p>
+    <div id="libList" style="margin-top:22px"><div class="empty">Loading…</div></div>
+  </div></section>
+
+  <!-- FOCUS ROOM -->
+  <section class="screen" id="focus">
+    <div class="froom">
+      <div class="ftop">
+        <div class="fexit" data-go="journey">← Leave</div>
+        <div class="fmid" id="fMid">—</div>
+        <div class="fprog" id="fProg"></div>
+      </div>
+      <div class="fmain">
+        <!-- LEFT: work stage -->
+        <div class="stage">
+          <div class="phaserow">
+            <button class="pchip" data-phase="watch" id="chipWatch">Watch</button>
+            <button class="pchip on" data-phase="practice" id="chipPractice">Practice</button>
+            <button class="pchip" data-phase="retell" id="chipRetell">Teach back</button>
+            <button class="pchip" data-phase="summary" id="chipMastery" disabled>Mastery</button>
+          </div>
+          <!-- WATCH (stepped walkthrough: video → recap → worked example) -->
+          <div class="fphase" data-phase="watch">
+            <div class="fkicker" id="watchKick">Learn</div>
+            <div class="wstage" id="watchStage"></div>
+            <div class="wnav">
+              <button class="btn ghost sm" id="wPrev">← Back</button>
+              <span class="wdots" id="wDots"></span>
+              <button class="btn primary sm" id="wNext">Next →</button>
+            </div>
+          </div>
+          <!-- PRACTICE (work only; the conversation lives in the right pane) -->
+          <div class="fphase on" data-phase="practice">
+            <div class="fkicker" id="pKick">Practice</div>
+            <div class="stem" id="fStem"></div>
+            <div class="lead">Write each step below — I check it against the balance. Curious or stuck? Ask Bridgey on the right.</div>
+            <div class="balance"><svg id="fbal" width="300" height="120" viewBox="0 0 300 120"></svg><div class="bcap lvl" id="fbcap">Both sides equal · balanced</div></div>
+            <div class="work" id="fwork" style="display:none"></div>
+            <div class="stepfb" id="fStepMsg"></div>
+            <div class="composer" style="max-width:430px">
+              <div class="sbar"><input id="fStepInput" placeholder="Write this step, e.g.  x = 56 ÷ 8"></div>
+              <button class="btn ghost sm" id="fdunno">Stuck</button>
+              <button class="btn primary sm" id="fcheck">Check →</button>
+            </div>
+          </div>
+          <!-- TEACH BACK -->
+          <div class="fphase" data-phase="retell">
+            <div class="fkicker">Lock it in · teach it back</div>
+            <div class="retell-q">In your own words —<br>what did you just learn?</div>
+            <div class="retell-box">
+              <textarea id="retellTxt" placeholder="Explain it like you're teaching a friend…"></textarea>
+              <button class="btn primary sm" style="margin-top:14px" id="retellBtn">Teach it back →</button>
+              <div class="covwrap" id="retellCover"></div>
+              <div class="fmsgs" id="retellMsgs"></div>
+              <button class="btn primary sm" style="margin-top:16px;display:none" id="toMastery">See my mastery →</button>
+              <div class="rmeta">Bridgey checks your words against this lesson&rsquo;s key ideas with the deterministic engine — it never invents the answer.</div>
+            </div>
+          </div>
+          <!-- MASTERY SUMMARY (lesson ending) -->
+          <div class="fphase" data-phase="summary">
+            <div class="fkicker">Lesson complete</div>
+            <div class="msum" id="summaryBody"></div>
+          </div>
+        </div>
+        <!-- RIGHT: free tutor conversation (natural language only; steps stay on the left) -->
+        <aside class="chatpane">
+          <div class="chead"><svg class="mark" width="18" height="18" style="color:var(--primary)"><use href="#bridgey"/></svg>Bridgey<span class="seebtn" id="seePill">👁 What I see</span></div>
+          <div class="sees inpane" id="sees" style="margin:10px 14px 0"></div>
+          <div class="fmsgs" id="fmsgs"></div>
+          <div class="ccomposer">
+            <div class="cbar"><textarea id="fchat" rows="1" placeholder="Ask Bridgey anything…"></textarea><button class="send" id="fchatsend">↑</button></div>
+            <div class="chint">Ask <em>why</em>, or for the idea behind it — I won&rsquo;t hand you the answer.</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const KATEX_OPTS={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
+function renderMath(el){if(window.renderMathInElement){try{renderMathInElement(el,KATEX_OPTS);}catch(e){}}}
+const $=id=>document.getElementById(id);
+const pretty=s=>(s||'').replace(/(\d)\s*\*\s*(\d)/g,'$1×$2').replace(/\*/g,'');
+const api={
+  course:()=>fetch('/api/course').then(r=>r.json()),
+  unitCourse:()=>fetch('/api/unit_course').then(r=>r.json()),
+  problems:()=>fetch('/api/problems').then(r=>r.json()),
+  step:(id,steps)=>fetch('/api/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problem_id:id,steps})}).then(r=>r.json()),
+  chat:(message,extra={})=>fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,...extra})}).then(r=>r.json()),
+  curriculum:()=>fetch('/api/curriculum').then(r=>r.json()),
+  importUnit:(node_id)=>fetch('/api/import_unit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:'khan_us_grade_6_math_im_aligned',node_id})}).then(r=>r.json()),
+  review:()=>fetch('/api/review').then(r=>r.json()),
+  reviewDone:(concept,correct)=>fetch('/api/review_done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({concept,correct})}).then(r=>r.json()),
+  feynman:(node_id,text)=>fetch('/api/feynman',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({node_id,text})}).then(r=>r.json()),
+  profile:()=>fetch('/api/profile').then(r=>r.json()),
+};
+
+let PMAP={}, COURSE=null, NODES=[], activeNode=0, cur=null, committed=[], history=[], sessionMistakes=[], UNIT_ID='', CHANNEL='', PROFILE=null, curPhase='practice';
+const L={steps:0,stuck:null,last:'—',lastWhy:null,solved:false};
+
+/* progress (localStorage) */
+function loadProg(){let p;try{p=JSON.parse(localStorage.getItem('eb_progress_v2'))||{};}catch(e){p={};}p.solved=p.solved||{};p.feynman=p.feynman||{};return p;}
+function saveProg(){localStorage.setItem('eb_progress_v2',JSON.stringify(PROG));}
+let PROG=loadProg();
+const nodeDone=n=>n.problem_ids.length>0 && n.problem_ids.every(id=>PROG.solved[id]);
+const nodeStarted=n=>n.problem_ids.some(id=>PROG.solved[id]);
+const allProblemIds=()=>NODES.reduce((a,n)=>a.concat(n.problem_ids),[]);
+function curNodeIdx(){for(let i=0;i<NODES.length;i++){if(!nodeDone(NODES[i]))return i;}return Math.max(0,NODES.length-1);}
+function coursePct(){const all=allProblemIds();return all.length?Math.round(100*all.filter(id=>PROG.solved[id]).length/all.length):0;}
+
+/* ===== router (two worlds) ===== */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+  document.body.classList.toggle('focusing', id==='focus');
+  if(id==='today')renderToday();
+  if(id==='journey')renderJourney();
+  if(id==='reflection')renderReflection();
+  if(id==='library')renderLibrary();
+  const m=document.querySelector('main'); if(m)m.scrollTo(0,0);
+}
+function bindGo(){document.querySelectorAll('[data-go]').forEach(el=>el.onclick=e=>{e.stopPropagation();go(el.dataset.go);});}
+
+/* ===== TODAY ===== */
+async function renderToday(){
+  const ci=curNodeIdx(), node=NODES[ci]||{title:'—',subtitle:''}, done=coursePct();
+  $('contTag').textContent = COURSE? ('Continue · '+(COURSE.standard||'Math')) : 'Continue';
+  $('contTitle').textContent = node.title||'—';
+  $('contNode').textContent = done>=100 ? 'Course complete — review any topic' : (node.subtitle||'');
+  $('contBar').style.width=done+'%';
+  // due reviews
+  const el=$('todayReview');
+  try{
+    const r=await api.review();
+    const due=(r.due||[]);
+    if(r.guest){el.innerHTML='<div class="empty">Insert your USB to track spaced review across sessions.</div>';}
+    else if(!due.length){el.innerHTML='<div class="empty">🎉 Nothing due right now. Concepts you miss return here until they stick.</div>';}
+    else{el.innerHTML=due.slice(0,3).map(d=>`<div class="due" data-revprac="1"><span class="dot"></span><div class="dt">${d.label||d.concept}<div class="ds">Spaced review · ${d.overdue_days>0?('overdue '+d.overdue_days+'d'):'due today'}</div></div><button class="btn ghost sm">Review</button></div>`).join('');
+      el.querySelectorAll('[data-revprac]').forEach(x=>x.onclick=()=>enterNode(curNodeIdx()));}
+  }catch(e){el.innerHTML='<div class="empty">Couldn\'t load your review queue.</div>';}
+}
+
+/* ===== JOURNEY (knowledge map w/ mastery) ===== */
+function feynCov(n){const f=(PROG.feynman||{})[n.id];return f?(f.cov||0):0;} // 0..1 best teach-back coverage
+function masteryLevel(n){ // 0..4 — reaching MASTERED needs BOTH doing + explaining
+  if(!n.problem_ids.length) return n.videos&&n.videos.length?1:0;
+  const done=n.problem_ids.filter(id=>PROG.solved[id]).length, frac=done/n.problem_ids.length;
+  const fc=feynCov(n);
+  if(frac>=1 && fc>=0.99) return 4;   // solved every problem AND explained every key idea
+  if(frac>=1) return 3;               // can DO it — explanation still incomplete
+  if(frac>=.5) return 2;
+  if(frac>0) return 1;
+  return 0;
+}
+const LVLNAME=['NOT STARTED','FAMILIAR','FAMILIAR','PROFICIENT','MASTERED'];
+function renderJourney(){
+  if(!COURSE)return;
+  $('jTitle').textContent=COURSE.title||'Mathematics';
+  $('jSub').textContent=(COURSE.subtitle||'')+(COURSE.standard?(' · '+COURSE.standard):'');
+  $('jBar').style.width=coursePct()+'%';
+  const ci=curNodeIdx();
+  $('jNodes').innerHTML=NODES.map((n,i)=>{
+    const lv=masteryLevel(n), done=lv>=4, isCur=(i===ci&&!done);
+    const st=done?'mastered':(isCur?'cur':'todo');
+    const mk=done?'✓':(isCur?'▶':'•');
+    const meter=[0,1,2,3].map(k=>`<i class="${k<lv?'f':''}"></i>`).join('');
+    const conn=i<NODES.length-1?'<div class="conn"></div>':'';
+    return `<div class="node ${st}" data-node="${i}"><span class="mk">${mk}</span>
+      <div style="flex:1"><h3>${n.title}</h3><div class="s">${n.subtitle||''}</div></div>
+      <div class="right"><div class="mm">${meter}</div><div class="lvl">${LVLNAME[lv]}</div></div></div>${conn}`;
+  }).join('');
+  $('jNodes').querySelectorAll('.node').forEach(el=>el.onclick=()=>enterNode(+el.dataset.node));
+}
+
+/* ===== REFLECTION (mistakes + weak + review merged) ===== */
+async function loadProfile(){
+  try{PROFILE=await api.profile();}catch(e){PROFILE=null;}
+  // merge persisted teach-back coverage into local progress (keep the better of the two)
+  if(PROFILE&&!PROFILE.guest&&PROFILE.feynman){let ch=false;
+    for(const k in PROFILE.feynman){const sv=PROFILE.feynman[k]||{},c=sv.coverage||0;
+      if(c>((PROG.feynman[k]||{}).cov||0)){PROG.feynman[k]={cov:c,covered:sv.covered||0,total:sv.total||0};ch=true;}}
+    if(ch)saveProg();}
+  paintBadge(); return PROFILE;
+}
+function persisted(){return PROFILE && !PROFILE.guest;}
+function mistakeRows(){
+  if(persisted() && (PROFILE.recent_mistakes||[]).length)
+    return PROFILE.recent_mistakes.map(m=>({stem:m.problem||'',step:m.step||m.student_answer||'',got:m.student_answer||'',label:m.label||'',when:'saved'}));
+  return sessionMistakes.map(m=>({stem:m.stem,step:m.step,got:m.got,label:m.label,when:'this session'}));
+}
+function weakRows(){
+  if(persisted() && (PROFILE.weak_points||[]).length){
+    const lbl={};(PROFILE.recent_mistakes||[]).forEach(m=>{if(m.concept&&m.label)lbl[m.concept]=m.label;});
+    return PROFILE.weak_points.map(w=>({kp:w.concept,label:lbl[w.concept]||w.concept,n:w.evidence_count||1}));
+  }
+  const agg={};sessionMistakes.forEach(m=>{(agg[m.kp]=agg[m.kp]||{kp:m.kp,label:m.label,n:0}).n++;});
+  return Object.values(agg).sort((a,b)=>b.n-a.n);
+}
+function paintBadge(){const n=mistakeRows().length+weakRows().length;const b=$('bRef');if(b){b.textContent=n;b.style.display=n?'inline-block':'none';}}
+async function renderReflection(){
+  await loadProfile();
+  const mr=mistakeRows();
+  $('refMistakes').innerHTML = mr.length ? mr.slice(0,8).map(m=>{const sp=(m.stem||'').replace(/[$]/g,'');return `<div class="mrow"><div class="top"><span class="q">${sp}</span><span class="when">${m.when}</span></div><div class="d">Stuck on <span class="mono">${pretty(m.step)}</span>${m.got&&m.got!==m.step?(' → got '+m.got):''}${m.label?('<span class="mis">'+m.label+'</span>'):''}</div></div>`;}).join('') : '<div class="empty">No mistakes yet — when you miss a step it lands here with the concept behind it.</div>';
+  document.querySelectorAll('#refMistakes .q').forEach(q=>renderMath(q));
+  const wr=weakRows();
+  $('refWeak').innerHTML = wr.length ? wr.map(w=>`<div class="wp"><div style="flex:1"><div class="wn">${w.label||w.kp}</div><div class="ws">seen ×${w.n} · verified from your wrong steps</div></div><div class="mm"><i class="f"></i><i class="${w.n>1?'f':''}"></i><i></i><i></i></div></div>`).join('') : '<div class="empty">No weak concepts yet — discovered automatically from wrong steps.</div>';
+  try{
+    const r=await api.review(); const due=r.due||[];
+    $('refReview').innerHTML = (r.guest)?'<div class="empty">Insert your USB to track spaced review.</div>' : (due.length?due.map(d=>`<div class="due" data-revprac="1"><span class="dot"></span><div class="dt">${d.label||d.concept}<div class="ds">seen ×${d.evidence_count} · ${d.overdue_days>0?('overdue '+d.overdue_days+'d'):'due today'}</div></div><button class="btn ghost sm">Practise</button></div>`).join('') : '<div class="empty">🎉 Nothing due right now.</div>');
+    $('refReview').querySelectorAll('[data-revprac]').forEach(x=>x.onclick=()=>enterNode(curNodeIdx()));
+  }catch(e){$('refReview').innerHTML='<div class="empty">Couldn\'t load review queue.</div>';}
+}
+
+/* ===== LIBRARY ===== */
+async function renderLibrary(){
+  const el=$('libList');
+  let C; try{C=await api.curriculum();}catch(e){el.innerHTML='<div class="empty">Couldn\'t load the course list.</div>';return;}
+  const units=C.units||[];
+  if(!units.length){el.innerHTML='<div class="empty">No courses available.</div>';return;}
+  el.innerHTML=units.map(u=>{
+    const ls=(u.lessons||[]),prev=ls.slice(0,4).map(l=>l.title).join(' · '),more=ls.length>4?` +${ls.length-4} more`:'';
+    const act=u.imported?`<span class="added">✓ Added</span>`:`<button class="dl" data-dl="${u.kolibri_id}">Download</button>`;
+    return `<div class="crow"><div class="cnum">U${u.order}</div><div style="flex:1"><h3>${u.title}</h3><div class="ls">${prev||'—'}${more}</div></div><div>${act}</div></div>`;
+  }).join('');
+  el.querySelectorAll('[data-dl]').forEach(b=>b.onclick=async()=>{b.disabled=true;b.textContent='Parsing on device…';try{const r=await api.importUnit(b.dataset.dl);if(r&&r.error){b.disabled=false;b.textContent='Retry';return;}renderLibrary();}catch(e){b.disabled=false;b.textContent='Retry';}});
+}
+
+/* ===== FOCUS ROOM ===== */
+function setPhase(p){
+  curPhase=p;
+  document.querySelectorAll('#focus .fphase').forEach(el=>el.classList.toggle('on',el.dataset.phase===p));
+  document.querySelectorAll('#focus .pchip').forEach(c=>c.classList.toggle('on',c.dataset.phase===p));
+  if(p!=='watch')document.querySelectorAll('#focus video').forEach(v=>v.pause());
+  if(p==='practice'&&!cur)startPractice();
+}
+document.querySelectorAll('#focus .pchip').forEach(c=>c.onclick=()=>{if(c.hasAttribute('disabled'))return;setPhase(c.dataset.phase);});
+
+function enterNode(i){
+  activeNode=i; cur=null;
+  const n=NODES[i]||{}; const vids=(n.videos||[]).filter(v=>v.present);
+  $('fMid').textContent=(n.title||'')+(COURSE&&COURSE.standard?(' · '+COURSE.standard):'');
+  // progress dots = problems in this node
+  const total=Math.max(1,(n.problem_ids||[]).length), doneN=(n.problem_ids||[]).filter(id=>PROG.solved[id]).length;
+  $('fProg').innerHTML=Array.from({length:Math.min(total,6)},(_,k)=>`<span class="pd ${k<doneN?'f':''}"></span>`).join('');
+  // watch phase — build a stepped walkthrough: video → recap → … → worked example
+  buildWatch(n, vids);
+  $('chipWatch').toggleAttribute('disabled', WSTEPS[0].kind==='none');
+  // reset practice + retell
+  $('fmsgs').innerHTML=''; $('fwork').innerHTML=''; $('fwork').style.display='none';
+  if($('fStepMsg'))$('fStepMsg').innerHTML='';
+  sayChat('Hi! Work the steps on the left. Stuck, or want to know <em>why</em>? Ask me here — I won&rsquo;t give you the answer, I&rsquo;ll help you see it.');
+  $('retellMsgs').innerHTML=''; $('retellTxt').value='';
+  $('retellCover').innerHTML=''; $('toMastery').style.display='none';
+  $('chipMastery').toggleAttribute('disabled', feynCov(n)<0.99);
+  go('focus');
+  setPhase(vids.length || (COURSE.lite && WSTEPS[0].kind!=='none') ? 'watch' : 'practice');
+}
+/* ---- Watch: stepped walkthrough with transitions ---- */
+let WSTEPS=[], wIdx=0;
+function buildWatch(n, vids){
+  WSTEPS=[];
+  vids.forEach(v=>{
+    WSTEPS.push({kind:'video', v});
+    if(v.summary) WSTEPS.push({kind:'recap', v});
+  });
+  // worked examples: prefer an `examples` array (e.g. one-step ax=b AND two-step ax+b=c),
+  // fall back to a single `example`. Each becomes its own stepped card.
+  const exs = (n.teach && n.teach.examples) ? n.teach.examples
+            : (n.teach && n.teach.example ? [n.teach.example] : []);
+  exs.forEach(ex=>WSTEPS.push({kind:'example', ex, rule:(n.teach&&n.teach.rule)||'', title:n.title}));
+  if(!WSTEPS.length) WSTEPS.push({kind:'none'});
+  wIdx=0;
+  $('watchKick').textContent = vids.length? ('Learn · step 1 of '+WSTEPS.length) : 'Learn';
+  renderWatchStep();
+}
+function renderWatchStep(){
+  const s=WSTEPS[wIdx]||{kind:'none'};
+  document.querySelectorAll('#watchStage video').forEach(v=>v.pause());
+  const stage=$('watchStage'); let html='';
+  if(s.kind==='video'){
+    const src='/api/video?channel='+encodeURIComponent(CHANNEL)+'&cs='+encodeURIComponent(s.v.checksum||'');
+    html='<div class="wkind">▶ Watch</div><div class="vtitle">'+(s.v.title||'(untitled)')+'</div>'+
+         '<div class="vframe"><video controls preload="metadata" playsinline src="'+src+'"></video></div>'+
+         '<div class="vmeta">Real Khan Academy · IM-aligned · plays from this device, fully offline</div>';
+  }else if(s.kind==='recap'){
+    html='<div class="recap"><div class="rh"><span class="dot"></span>Quick recap · what that video showed</div><div class="rt">'+s.v.summary+'</div></div>';
+  }else if(s.kind==='example'){
+    const ex=s.ex, steps=(ex.steps||[]);
+    html='<div class="wkind">✎ Worked example'+(ex.label?' · '+ex.label:'')+'</div><div class="wex"><div class="wq">'+pretty(ex.equation||'')+'</div>'+
+      '<div class="wnote">'+(ex.note||s.rule||'')+'</div>'+
+      steps.map((st,k)=>'<div class="ws" style="animation-delay:'+(k*340+120)+'ms"><span class="ar">'+(k===0?'start':'→')+'</span><span>'+pretty(st)+'</span></div>').join('')+
+      '</div>';
+  }else{
+    html='<div class="vtitle" style="color:var(--muted)">Straight to practice for this topic.</div>';
+  }
+  stage.innerHTML='<div class="wstep">'+html+'</div>';
+  renderMath(stage);
+  // dots
+  $('wDots').innerHTML=WSTEPS.map((_,k)=>'<i class="'+(k<wIdx?'f':'')+(k===wIdx?' f cur':'')+'"></i>').join('');
+  $('watchKick').textContent='Learn · step '+(wIdx+1)+' of '+WSTEPS.length;
+  // nav buttons
+  $('wPrev').style.visibility = wIdx>0 ? 'visible':'hidden';
+  $('wNext').textContent = wIdx>=WSTEPS.length-1 ? 'Start practising →' : 'Next →';
+}
+$('wNext').onclick=()=>{ if(wIdx>=WSTEPS.length-1){setPhase('practice');return;} wIdx++; renderWatchStep(); };
+$('wPrev').onclick=()=>{ if(wIdx>0){wIdx--; renderWatchStep();} };
+
+/* practice: real deterministic step solver (ported from app.html) */
+function balLabels(){if(cur.type==='word_problem'&&committed.length===0)return['?','?'];return[pretty(cur.left),pretty(cur.right)];}
+function fbal(t){const fl=t?'#F6EAE4':'#E7F0EC',br=t?'#D8A98F':'#9FC4B5',pin=t?'#C98A4B':'#9AA39C',lab=balLabels();
+  $('fbal').innerHTML='<line x1="150" y1="22" x2="150" y2="92" stroke="#9AA39C" stroke-width="1.6"/>'+
+   '<path d="M135 92 L165 92 L150 106 Z" fill="none" stroke="#9AA39C" stroke-width="1.6"/>'+
+   '<g class="beam" transform="rotate('+(t?-9:0)+' 150 30)"><rect x="52" y="28" width="196" height="4" rx="2" fill="#3A4A45"/>'+
+   '<line x1="70" y1="31" x2="70" y2="55" stroke="'+pin+'" stroke-width="1.2"/><line x1="230" y1="31" x2="230" y2="55" stroke="'+pin+'" stroke-width="1.2"/>'+
+   '<g transform="translate(70,68)"><rect x="-36" y="-14" width="72" height="28" rx="9" fill="'+fl+'" stroke="'+br+'"/><text x="0" y="5" text-anchor="middle" font-family="ui-serif,Georgia,serif" font-size="14" fill="#2A332F">'+lab[0]+'</text></g>'+
+   '<g transform="translate(230,68)"><rect x="-36" y="-14" width="72" height="28" rx="9" fill="'+fl+'" stroke="'+br+'"/><text x="0" y="5" text-anchor="middle" font-family="ui-serif,Georgia,serif" font-size="14" fill="#2A332F">'+lab[1]+'</text></g></g>';
+  const cap=$('fbcap');cap.textContent=t?'That step broke the balance':'Both sides equal · balanced';cap.className='bcap '+(t?'brk':'lvl');}
+function sayChat(h,me,warn,think){const d=document.createElement('div');d.className='brid'+(me?' me':'')+(warn?' warn':'')+(think?' think':'');d.innerHTML=(me?'<div class="who">You</div>':'<div class="who">Bridgey</div>')+h;const c=$('fmsgs');c.appendChild(d);if(!me)renderMath(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});return d;}
+/* Output throttle — reveal Bridgey's reply gradually to mimic an old offline
+   device generating token-by-token. The model already produced the full text;
+   we only pace the DISPLAY. Tune SLOW_OUTPUT_CPS (chars/sec) + the warm-up. */
+const SLOW_OUTPUT_CPS = 28;      // ~7 tokens/sec — feels like low-power hardware
+const SLOW_WARMUP_MS  = 650;     // brief "thinking" pause before the first char
+function typeReply(text){
+  const c=$('fmsgs');
+  const d=document.createElement('div'); d.className='brid';
+  d.innerHTML='<div class="who">Bridgey</div><span class="typed"></span><span class="caret">▍</span>';
+  c.appendChild(d);
+  const span=d.querySelector('.typed'); let i=0;
+  setTimeout(()=>{
+    const iv=setInterval(()=>{
+      i++; span.textContent=text.slice(0,i);
+      d.scrollIntoView({behavior:'smooth',block:'nearest'});
+      if(i>=text.length){clearInterval(iv); d.innerHTML='<div class="who">Bridgey</div>'+text; renderMath(d);}
+    }, Math.max(8, Math.round(1000/SLOW_OUTPUT_CPS)));
+  }, SLOW_WARMUP_MS);
+  return d;
+}
+function updateSees(){const st=L.solved?'solved ✓':(L.stuck?('stuck on step '+L.stuck):(L.steps?('on step '+(L.steps+1)):'not started'));const hs=history.length?history.map(h=>pretty(h.raw)+(h.ok?' ✓':' ✗')).join(' · '):'—';$('sees').innerHTML='👁 Structured state (not a screenshot): <code>'+pretty(cur.stemPlain)+'</code> · '+st+'<br>steps so far: '+hs;}
+function addRow(eq,st){$('fwork').style.display='block';const d=document.createElement('div');d.className='step '+st;d.innerHTML='<span class="nd '+st+'">'+(st==='ok'?'✓':'!')+'</span><span class="eq">'+eq+'</span>';$('fwork').appendChild(d);d.scrollIntoView({behavior:'smooth',block:'nearest'});}
+function startPractice(){const n=NODES[activeNode];if(!n.problem_ids||!n.problem_ids.length){$('pKick').textContent='Practice';$('fStem').textContent='No practice problems wired for this topic yet.';return;}const pid=n.problem_ids.find(id=>!PROG.solved[id])||n.problem_ids[0];enterProblem(pid);}
+function enterProblem(pid){
+  cur=PMAP[pid]; if(!cur){$('fStem').textContent='(problem not found)';return;}
+  cur.stemPlain=(cur.stem||'').replace(/[$]/g,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'').trim();
+  committed=[];history=[];L.steps=0;L.stuck=null;L.last='—';L.lastWhy=null;L.solved=false;L.kp=null;
+  $('pKick').textContent=(NODES[activeNode].title||'Practice');
+  const st=$('fStem');st.className='stem'+(cur.type==='word_problem'?' wp':'');st.innerHTML=cur.stem;renderMath(st);
+  $('fwork').innerHTML='';$('fwork').style.display='none';$('fStepInput').value='';
+  fbal(false); updateSees();
+  if(cur.type==='word_problem')stepMsg('Read it, then write it as an equation first — what equals what?');
+  else stepMsg('Write your first step below. I&rsquo;ll check it against the balance.');
+  $('fStepInput').focus();
+}
+/* LEFT: structured step solving — feedback shows on the left, not in the chat */
+function stepMsg(html,kind){const el=$('fStepMsg');el.innerHTML='<div class="sfb '+(kind||'')+'">'+html+'</div>';renderMath(el);}
+function stepAction(label,fn){const el=$('fStepMsg').querySelector('.sfb')||$('fStepMsg');const b=document.createElement('button');b.className='btn primary sm';b.style.cssText='margin-top:12px';b.textContent=label;b.onclick=fn;el.appendChild(document.createElement('br'));el.appendChild(b);}
+function checkStep(){const raw=$('fStepInput').value.trim(); if(!raw)return; $('fStepInput').value=''; if(!cur){stepMsg('Open a topic first.','warn');return;} handleStep(raw);}
+async function handleStep(raw){
+  if(L.solved){stepMsg('This one&rsquo;s already solved — ready for the next?','ok');return;}
+  const trial=committed.concat([raw]);
+  let res; try{res=await api.step(cur.id,trial);}catch(err){stepMsg('Can&rsquo;t reach the checker — try again in a moment.','warn');return;}
+  addRow(pretty(raw), res.stuck===null?'ok':'bad');   // append this step below the others (keep history)
+  history.push({raw:raw, ok:res.stuck===null});        // full trajectory, so the chat sees every step
+  L.last=raw;
+  if(res.stuck===null){
+    committed=trial; fbal(false); L.steps=committed.length; L.stuck=null; L.lastWhy=null;
+    L.kp=null;
+    if(res.solved){L.solved=true;stepMsg('Solved — every step stayed balanced, so <em>'+pretty(raw)+'</em> is trustworthy. 🎉','ok');completeProblem();}
+    else stepMsg('Step '+committed.length+' keeps the balance. Nice — keep going.','ok');
+  }else{
+    fbal(true); const bad=res.steps[res.stuck-1]; L.stuck=res.stuck;
+    L.kp=res.diagnosis?.kp;
+    if(res.diagnosis){const label=res.diagnosis.label;L.lastWhy=label;
+      stepMsg('That step gives '+cur.var+' = '+(bad.value||'?')+", which breaks the balance. <b>"+label+"</b>. Want to talk it through? Ask me on the right.",'warn');
+      sessionMistakes.unshift({stem:cur.stem,step:pretty(raw),got:bad.value||'—',kp:res.diagnosis.kp,label:res.diagnosis.label});paintBadge();
+    }else if(bad.status==='cant_parse'){L.lastWhy=null;stepMsg('That doesn&rsquo;t read as an equation step ('+(bad.detail||'')+'). If it&rsquo;s a question, ask me on the right.','warn');}
+    else if(bad.status==='nonlinear'){L.lastWhy=null;stepMsg('That step goes beyond one-step equations.','warn');}
+    else{L.lastWhy=null;stepMsg('That step doesn&rsquo;t isolate '+cur.var+' or keep the balance — go back a line.','warn');}
+  }
+  updateSees();
+}
+function completeProblem(){
+  PROG.solved[cur.id]=true; saveProg();
+  const node=NODES[activeNode];
+  if(nodeDone(node)){
+    $('chipRetell').removeAttribute('disabled');
+    setTimeout(()=>stepAction('Teach it back →',()=>setPhase('retell')),200);
+  }else{
+    const np=node.problem_ids.find(id=>!PROG.solved[id]);
+    setTimeout(()=>stepAction('Next problem →',()=>enterProblem(np)),200);
+  }
+}
+/* LEFT step composer (structured, deterministic) */
+$('fcheck').onclick=checkStep;
+$('fStepInput').addEventListener('keydown',e=>{if(e.key==='Enter')checkStep();});
+$('fdunno').onclick=()=>{
+  if(!cur){stepMsg('Open a topic first.','warn');return;}
+  sayChat("I&rsquo;m stuck — can you explain this?",1);   // hand off to the conversation
+  $('fchat').focus();
+  handleAsk("I'm stuck. Explain what to do at the exact point I'm at, one idea at a time, Socratically — don't give the final answer.",true);
+};
+/* RIGHT free conversation (natural language → Bridgey) */
+function sendChat(){const q=$('fchat').value.trim(); if(!q)return; $('fchat').value=''; $('fchat').style.height='auto'; sayChat(q,1); handleAsk(q);}
+$('fchatsend').onclick=sendChat;
+$('fchat').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendChat();}});
+$('fchat').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,120)+'px';});
+
+/* non-step text from the unified input → Bridgey (real model via /api/chat) */
+async function handleAsk(q,hintOnly=false){
+  if(COURSE.lite){
+    const problem=cur;
+    if(!problem){sayChat('Open a practice problem first.');return;}
+    const t=sayChat('thinking…',0,0,1);
+    try{
+      const r=await api.chat(q,{problem_id:problem.id,last_step:committed.at(-1),error:L.kp,hint_only:hintOnly});
+      if(cur===problem){
+        const msg=sayChat('');
+        const text=document.createElement('span');
+        text.textContent=r.reply||r.error;
+        msg.appendChild(text);
+        renderMath(text);
+      }
+    }catch(e){sayChat('Could not reach the local checker.',0,1);}
+    finally{t.remove();}
+    return;
+  }
+  const status=L.solved?'solved it':(L.stuck?('stuck on step '+L.stuck):(L.steps?('on step '+(L.steps+1)):'just started'));
+  const why=L.lastWhy?(' Their last mistake: '+L.lastWhy+'.'):'';
+  const steps=history.length?(' Steps they have written so far: '+history.map(h=>pretty(h.raw)+(h.ok?' (ok)':' (wrong)')).join(', ')+'.'):'';
+  const ctx=cur?('(Context: the student is solving '+pretty(cur.stemPlain)+', '+status+'.'+steps+why+' Be Socratic; never give the final answer.) '):'';
+  const t=sayChat('thinking…',0,0,1);
+  try{const r=await api.chat(ctx+q);t.remove();typeReply(r.reply||r.error||'(no reply)');}
+  catch(e){t.remove();sayChat('Can&rsquo;t reach Bridgey right now (the local model may be off — start llama-server).',0,1);}
+}
+$('seePill').onclick=()=>$('sees').classList.toggle('on');
+
+/* teach back — deterministic key-point coverage from the backend (/api/feynman).
+   The student explains in their own words; the engine checks which of THIS
+   lesson's key ideas they actually covered. No LLM grading — same trust model
+   as the step checker. Coverage feeds the lesson's mastery level. */
+function bridge(box,html,cls){const d=document.createElement('div');d.className='brid'+(cls?' '+cls:'');d.innerHTML='<div class="who">Bridgey</div>'+html;box.appendChild(d);renderMath(d);return d;}
+$('retellBtn').onclick=async()=>{
+  const t=($('retellTxt').value||'').trim();
+  const box=$('retellMsgs'), cover=$('retellCover');
+  box.innerHTML=''; cover.innerHTML=''; $('toMastery').style.display='none';
+  if(t.length<10){bridge(box,'Give me a sentence or two in your own words — even a rough one.','warn');return;}
+  const node=NODES[activeNode]||{};
+  let r; try{r=await api.feynman(node.id,t);}catch(e){bridge(box,'Can&rsquo;t reach the checker — try again in a moment.','warn');return;}
+  if(r.error||r.verdict==='too_short'){bridge(box,'Give me a sentence or two in your own words.','warn');return;}
+  // checklist: every key idea, hit or missed — so the student sees exactly what they left out
+  const pct=Math.round((r.coverage||0)*100);
+  cover.innerHTML='<div class="covhead"><span>You covered '+r.covered+' / '+r.total+' key ideas</span><span class="covtrack"><i style="width:'+pct+'%"></i></span></div>'+
+    r.points.map(p=>`<div class="cov ${p.covered?'hit':'miss'}"><span class="ck">${p.covered?'✓':'○'}</span><span>${p.label}</span></div>`).join('');
+  // store best coverage locally → drives mastery meter; also persisted server-side
+  const prev=(PROG.feynman[node.id]||{}).cov||0;
+  if((r.coverage||0)>=prev){PROG.feynman[node.id]={cov:r.coverage,covered:r.covered,total:r.total};saveProg();}
+  // verbal verdict
+  let msg;
+  if(r.verdict==='complete')msg='You named <em>every</em> key idea, in your own words — that&rsquo;s what mastery looks like. 🎉';
+  else{const miss=r.points.filter(p=>!p.covered).map(p=>p.label);
+    msg='Solid start. You&rsquo;re missing: <b>'+miss.join('</b>, <b>')+'</b>. Add those and you&rsquo;ll have the whole picture — try again, or talk it through with me on the right.';}
+  bridge(box,msg,r.verdict==='complete'?'':'warn');
+  // unlock the lesson-mastery ending
+  $('chipMastery').removeAttribute('disabled');
+  $('toMastery').style.display='inline-block';
+};
+$('toMastery').onclick=()=>{renderMasterySummary();setPhase('summary');};
+
+/* lesson ending — Khan-style mastery: DID it (step engine) × EXPLAINED it (teach-back) */
+function renderMasterySummary(){
+  const n=NODES[activeNode]||{}; const lv=masteryLevel(n);
+  const total=(n.problem_ids||[]).length, done=(n.problem_ids||[]).filter(id=>PROG.solved[id]).length;
+  const f=PROG.feynman[n.id]||{covered:0,total:(n.feynman||[]).length||0};
+  const meter=[0,1,2,3].map(k=>`<i class="${k<lv?'f':''}"></i>`).join('');
+  const pOk=done>=total&&total>0, fOk=f.total>0&&f.covered>=f.total;
+  const note = lv>=4
+    ? 'Mastered means you can <b>do it</b> and <b>explain it</b>. You did both.'
+    : (pOk&&!fOk ? 'You can solve these — but mastery also means being able to <b>explain</b> the idea. Cover every key point in Teach-back to reach Mastered.'
+                 : 'Keep going — solve the rest and explain the idea in your own words to climb to Mastered.');
+  $('summaryBody').innerHTML=
+    '<div class="mbadge l'+lv+'">'+(lv>=4?'★ ':'')+LVLNAME[lv]+'</div>'+
+    '<div class="mbig">'+(n.title||'This lesson')+'</div>'+
+    '<div class="mmeter">'+meter+'</div>'+
+    '<div class="mrowsum"><span class="ic '+(pOk?'ok':'no')+'">'+(pOk?'✓':'!')+'</span>'+
+      '<span class="mt">Solved the problems<div class="sub">deterministic step engine · '+done+' / '+total+' correct</div></span></div>'+
+    '<div class="mrowsum"><span class="ic '+(fOk?'ok':'no')+'">'+(fOk?'✓':'!')+'</span>'+
+      '<span class="mt">Explained it in your own words<div class="sub">teach-back coverage · '+(f.covered||0)+' / '+(f.total||0)+' key ideas</div></span></div>'+
+    '<div class="mnote">'+note+'</div>'+
+    '<button class="btn primary sm" style="margin-top:22px" id="sumDone">Back to learning map →</button>';
+  $('sumDone').onclick=()=>go('journey');
+}
+
+/* ===== boot ===== */
+function boot(){
+  bindGo();
+  Promise.all([api.course(), api.problems()]).then(([c,p])=>{
+    COURSE=c; NODES=c.nodes||[]; UNIT_ID=c.unit_id||'';
+    CHANNEL='khan_us_grade_6_math_im_aligned';
+    COURSE.subtitle=COURSE.subtitle||'Grade 6 · Illustrative Mathematics';
+    COURSE.standard=COURSE.standard||'6.EE.B.7';
+    (p.problems||[]).forEach(x=>PMAP[x.id]=x);
+    // Attach real Khan videos (real files on disk, streamed via /api/video) to each topic.
+    // This is the demo bridge; the real version maps videos per knowledge point via the unit map.
+    const VID={
+      0:[{title:'What is a variable?',checksum:'5944950109edfd13029e9feb1f8b69d9',present:true},
+         {title:'Same thing to both sides of equations',checksum:'0970a0a03b843019866570e258b141a5',present:true}],
+      1:[{title:"Why aren't we using the multiplication sign?",checksum:'fdf8af02ffd0bd32f21975e3319c1b78',present:true},
+         {title:'Same thing to both sides of equations',checksum:'0970a0a03b843019866570e258b141a5',present:true}],
+      2:[{title:'Representing a relationship with an equation',checksum:'c2ac1ac11635abdc1f74a213b5403744',present:true},
+         {title:'Writing basic expressions word problems',checksum:'30024ef5d31461132423849b4fdc8936',present:true}]
+    };
+    if(c.lite)$('chipWatch').textContent='Examples';
+    NODES.forEach((n,i)=>{ if(!c.lite&&(!n.videos||!n.videos.length))n.videos=VID[i]||VID[0]; const pc=(n.problem_ids||[]).length; if(!n.subtitle)n.subtitle=pc+' problems'; });
+    loadProfile().then(()=>{ if(PROFILE&&!PROFILE.guest){$('usbName').textContent=PROFILE.name||'Student';$('usbStatus').textContent='🔒 USB · '+(PROFILE.name||'profile');} });
+    renderToday(); go('today');
+    $('resumeBtn').onclick=()=>enterNode(curNodeIdx());
+  }).catch(()=>{ $('contTitle').textContent='Couldn\'t reach the backend'; $('contNode').textContent='Start the server and reload.'; });
+}
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bridgey</title>
+<link rel="stylesheet" href="/web/vendor/katex/katex.min.css">
+<script defer src="/web/vendor/katex/katex.min.js"></script>
+<script defer src="/web/vendor/katex/contrib/auto-render.min.js"></script>
+<style>
+  :root{
+    --paper:#FBFAF7; --card:#FFFFFF; --ink:#23272E; --muted:#8B9099; --faint:#B7BBC2;
+    --hair:#ECE8E0; --indigo:#4F46E5; --indigo-soft:#EEEFFE; --indigo-ink:#3F38C9;
+    --green:#15803D; --green-soft:#EBF6EF; --amber:#B45309; --amber-soft:#FBF1E2;
+    --sans:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    --serif:ui-serif,Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{display:flex;min-height:100vh;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--indigo-soft)}
+  .katex{font-size:1.05em}
+  .side{width:236px;flex:none;background:var(--paper);border-right:1px solid var(--hair);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px;padding:6px 8px 16px}
+  .brand .dot{width:24px;height:24px;border-radius:8px;background:var(--indigo);color:#fff;display:grid;place-items:center;font-size:14px}
+  .nav{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;font-size:13.5px;color:#4A4F57;cursor:pointer;font-weight:500}
+  .nav:hover{background:#F2EFE9}.nav.on{background:var(--indigo-soft);color:var(--indigo-ink);font-weight:600}
+  .nav .i{width:17px;text-align:center}
+  .nav .badge{margin-left:auto;font-size:11px;font-weight:700;background:var(--amber-soft);color:var(--amber);border-radius:20px;padding:0 7px}
+  .side .sp{flex:1}.side .foot{font-size:11px;color:var(--faint);padding:8px}
+  .chatside{width:330px;flex:none;display:none;flex-direction:column;background:var(--paper);border-right:1px solid var(--hair);position:sticky;top:0;height:100vh}
+  .chatside.on{display:flex}
+  .chatside .chead{padding:15px 18px;border-bottom:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between}
+  .chatside .exit{font-size:12.5px;color:var(--muted);cursor:pointer}.chatside .exit:hover{color:var(--indigo)}
+  .sees{margin:12px 14px 0;padding:9px 11px;background:var(--indigo-soft);border-radius:11px;font-size:11.5px;color:var(--indigo-ink);line-height:1.5}
+  .sees .lbl{font-weight:700}.sees code{font-family:var(--mono);background:rgba(79,70,229,.10);padding:1px 5px;border-radius:5px}
+  .cmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:13px}
+  .cmsg{font-family:var(--serif);font-size:14.5px;color:#3A3F47;line-height:1.55}
+  .cmsg .who{font-family:var(--sans);font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--indigo-ink);font-weight:700;margin-bottom:3px}
+  .cmsg.me{align-self:flex-end;max-width:82%;background:var(--ink);color:#fff;font-family:var(--sans);font-size:13px;padding:7px 11px;border-radius:13px 13px 3px 13px}
+  .cmsg.warn .who{color:var(--amber)}.cmsg em{color:var(--indigo-ink);font-style:normal;font-weight:600}
+  .cmsg.think{color:var(--faint);font-style:italic}
+  .cinput{padding:12px 14px;border-top:1px solid var(--hair)}
+  .cibar{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--hair);border-radius:14px;padding:5px 5px 5px 12px}
+  .cibar:focus-within{border-color:var(--indigo)}
+  .cibar input{flex:1;border:none;outline:none;font-size:13px;padding:6px 0;background:transparent}
+  .cibar .go2{border:none;background:var(--indigo);color:#fff;border-radius:10px;width:30px;height:30px;cursor:pointer}
+  main{flex:1;min-width:0}
+  .wrap{max-width:880px;margin:0 auto;padding:34px 36px 90px}
+  .screen{display:none;animation:fade .25s ease}.screen.on{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  h1{font-size:27px;font-weight:800;letter-spacing:-.01em;margin:0}h1 .hl{color:var(--indigo)}
+  .sub{color:#5A6069;margin:6px 0 0;font-size:14.5px}
+  h2{font-size:15px;font-weight:700;margin:34px 0 14px}
+  .eyebrow{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);font-weight:700}
+  .card{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:20px}
+  .lift{transition:transform .12s,box-shadow .12s,border-color .12s;cursor:pointer}
+  .lift:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(40,40,60,.07);border-color:#E0DCD2}
+  .cont{display:flex;gap:18px;align-items:center;background:linear-gradient(180deg,#FFFFFF,#FCFBFE);border-color:#E7E5F6}
+  .cont .glyph{width:64px;height:64px;border-radius:14px;background:var(--indigo-soft);color:var(--indigo);display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:30px;flex:none}
+  .cont .chip{display:inline-block;font-size:10.5px;font-weight:700;color:var(--indigo-ink);background:var(--indigo-soft);border-radius:20px;padding:2px 9px}
+  .cont h3{margin:8px 0 3px;font-size:18px}.cont .p{font-size:13px;color:var(--muted)}
+  .bar{height:8px;background:#EFEAE1;border-radius:20px;margin-top:12px;overflow:hidden;max-width:340px}
+  .bar i{display:block;height:100%;background:var(--indigo);border-radius:20px;transition:width .4s}
+  .btn{border:none;border-radius:12px;font-family:var(--sans);font-weight:600;font-size:14px;cursor:pointer;padding:11px 20px}
+  .btn.primary{background:var(--indigo);color:#fff}.btn.primary:hover{background:var(--indigo-ink)}
+  .btn.ghost{background:transparent;color:var(--muted)}.btn.ghost:hover{color:var(--indigo)}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.feat{grid-template-columns:1fr}.side{display:none}}
+  .feat .card{display:flex;flex-direction:column;gap:8px}
+  .feat .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:19px}
+  .feat h3{margin:2px 0 0;font-size:16px}.feat .p{font-size:12.5px;color:var(--muted);line-height:1.5}.feat .n{font-size:22px;font-weight:800}
+  .ic.amber{background:var(--amber-soft);color:var(--amber)}.ic.indigo{background:var(--indigo-soft);color:var(--indigo)}.ic.green{background:var(--green-soft);color:var(--green)}
+  .back{font-size:13px;color:var(--indigo-ink);cursor:pointer;font-weight:600;display:inline-flex;gap:6px;margin-bottom:18px}
+  .map{max-width:560px;margin:0 auto}
+  .node{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:16px 18px}
+  .node .mk{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:15px;flex:none}
+  .node.done .mk{background:var(--green);color:#fff}.node.done{border-color:#CDE9D6;cursor:pointer}
+  .node.next{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.10);cursor:pointer}.node.next .mk{background:var(--indigo);color:#fff}
+  .node.lock{opacity:.55}.node.lock .mk{background:#EDEAE3;color:var(--faint)}
+  .node h3{margin:0;font-size:15.5px}.node .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .node .tag{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--indigo-ink);background:var(--indigo-soft);border-radius:20px;padding:3px 10px}
+  .conn{width:2px;height:16px;background:var(--hair);margin:0 0 0 35px}
+  .mrow{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:15px 17px;margin-bottom:12px}
+  .mrow .top{display:flex;align-items:center;gap:10px}.mrow .q{font-family:var(--serif)}
+  .mrow .when{margin-left:auto;font-size:11.5px;color:var(--faint)}
+  .mrow .detail{font-size:13px;color:#5A6069;margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{font-size:11.5px;font-weight:600;border-radius:8px;padding:3px 9px}
+  .pill.bad{background:var(--amber-soft);color:var(--amber)}.pill.mono{font-family:var(--mono);background:#F2EFE9;color:#4A4F57}
+  .wcard{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .wcard .ring{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--amber-soft);color:var(--amber)}
+  .wcard h3{margin:0;font-size:14.5px;line-height:1.35}.wcard .s{font-size:12px;color:var(--muted);margin-top:2px}
+  .empty{color:var(--muted);font-size:14px;background:var(--card);border:1px dashed var(--hair);border-radius:14px;padding:26px;text-align:center}
+  /* teach (Learn) screen */
+  .teach-idea{font-family:var(--serif);font-size:18px;line-height:1.65;color:#33383F;margin:14px 0 0;max-width:620px}
+  .callout{background:var(--indigo-soft);border:1px solid #DEDDFB;border-radius:14px;padding:15px 18px;margin:20px 0 0;font-size:15px;line-height:1.6;color:#33323F;max-width:620px}
+  .callout b{color:var(--indigo-ink)}
+  .example{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:20px 22px;max-width:620px}
+  .ex-q{font-family:var(--serif);font-style:italic;font-size:17px;color:#2A2E35;margin-bottom:14px}
+  .ex-step{display:flex;align-items:center;gap:10px;margin:7px 0;font-family:var(--mono);font-size:16px}
+  .ex-step .arrow{font-family:var(--sans);font-size:12.5px;color:var(--indigo-ink);font-style:normal}
+  .ex-step.res{color:var(--green);font-weight:600}
+  .ex-step .ok{font-family:var(--sans);font-size:11px;color:var(--green);background:var(--green-soft);border-radius:20px;padding:2px 9px;margin-left:4px}
+  .ex-note{font-size:13px;color:var(--muted);margin-top:14px;border-top:1px solid var(--hair);padding-top:12px}
+  .stem{font-family:var(--serif);font-size:30px;margin:6px 0 0}
+  .stem.wp{font-size:20px;line-height:1.4}
+  .lead{font-family:var(--serif);font-size:15px;color:#5A6069;margin-top:8px}
+  .balance{display:flex;flex-direction:column;align-items:center;margin:26px 0 4px}
+  svg .beam{transition:transform .5s cubic-bezier(.34,1.3,.5,1)}
+  .bcap{font-size:12.5px;margin-top:6px;font-weight:600}.bcap.lvl{color:var(--green)}.bcap.brk{color:var(--amber)}
+  .work{position:relative;padding-left:24px;margin-top:24px;border-top:1px solid var(--hair);padding-top:22px}
+  .step{display:flex;align-items:center;gap:10px;margin-bottom:13px}
+  .step .nd{width:15px;height:15px;border-radius:50%;border:1.5px solid var(--faint);display:grid;place-items:center;font-size:9px;color:var(--muted)}
+  .step .nd.ok{border-color:var(--green);color:var(--green)}.step .nd.bad{border-color:var(--amber);color:var(--amber)}
+  .step .eq{font-family:var(--mono);font-size:16px}
+  .lcomposer{display:flex;gap:10px;align-items:center;margin-top:22px}
+  .sbar{flex:1;display:flex;background:#fff;border:1.5px solid var(--hair);border-radius:14px;padding:8px 10px}
+  .sbar:focus-within{border-color:var(--indigo)}
+  .sbar input{flex:1;border:none;outline:none;font-family:var(--mono);font-size:16px;background:transparent}
+  .sbar input::placeholder{font-family:var(--sans);color:var(--faint)}
+  .navsep{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;padding:14px 11px 5px}
+  .subjects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  @media(max-width:760px){.subjects{grid-template-columns:1fr}}
+  .subj{background:var(--card);border:1px solid var(--hair);border-radius:16px;padding:22px;cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
+  .subj:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(40,40,60,.07);border-color:#E0DCD2}
+  .subj.se,.subj.ss{opacity:.62}
+  .subj .sglyph{width:52px;height:52px;border-radius:13px;display:grid;place-items:center;font-family:var(--serif);font-size:26px;font-style:italic;margin-bottom:12px}
+  .subj.sm .sglyph{background:var(--indigo-soft);color:var(--indigo)}
+  .subj.se .sglyph{background:var(--amber-soft);color:var(--amber)}
+  .subj.ss .sglyph{background:var(--green-soft);color:var(--green)}
+  .subj h3{margin:0;font-size:17px}.subj .p{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .subj .sgo{margin-top:14px;font-size:13px;font-weight:600;color:var(--indigo-ink)}.subj .sgo.muted{color:var(--faint)}
+  .crow{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:14px}
+  .crow .cnum{width:34px;height:34px;border-radius:9px;background:var(--indigo-soft);color:var(--indigo-ink);display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+  .crow h3{margin:0;font-size:15.5px}.crow .lessons{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.5}
+  .crow .act{margin-left:auto;flex:none}
+  .crow .dl{border:none;border-radius:10px;background:var(--indigo);color:#fff;font-weight:600;font-size:13px;padding:9px 16px;cursor:pointer}
+  .crow .dl[disabled]{background:#C7C3F0;cursor:default}
+  .crow .added{font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);border-radius:8px;padding:6px 11px}
+  .crow .open{border:1px solid var(--hair);border-radius:10px;background:#fff;color:var(--indigo-ink);font-weight:600;font-size:13px;padding:8px 14px;cursor:pointer;margin-left:8px}
+</style>
+</head>
+<body>
+
+<aside class="side">
+  <div class="brand"><span class="dot">B</span>Bridgey</div>
+  <div class="nav on" data-go="home"><span class="i">⌂</span>Home</div>
+  <div class="nav" data-go="catalog"><span class="i">⊞</span>Browse Courses</div>
+  <div class="navsep">Math</div>
+  <div class="nav" data-go="map"><span class="i">◇</span>Knowledge Map</div>
+  <div class="nav" data-go="mistakes"><span class="i">✕</span>My Mistakes<span class="badge" id="bMis" style="display:none">0</span></div>
+  <div class="nav" data-go="weak"><span class="i">▲</span>Weak Concepts<span class="badge" id="bWeak" style="display:none">0</span></div>
+  <div class="nav" data-go="review"><span class="i">↻</span>Daily Review</div>
+  <div class="sp"></div>
+  <div class="nav" onclick="location.href='/classic'"><span class="i">💬</span>Classic Chat</div>
+  <div class="foot">Offline learning station · data stays on this device</div>
+</aside>
+
+<aside class="chatside" id="chatside">
+  <div class="chead"><div class="brand" style="padding:0"><span class="dot">B</span>Bridgey</div><span class="exit" id="exitLesson">Exit ✕</span></div>
+  <div class="sees" id="sees">—</div>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="cinput"><div class="cibar"><input id="ask2" placeholder="Ask me anything…"><button class="go2" id="ask2go">↑</button></div></div>
+</aside>
+
+<main><div class="wrap">
+  <section class="screen on" id="home">
+    <h1>Welcome back</h1>
+    <p class="sub">Choose a subject to learn.</p>
+    <div class="subjects">
+      <div class="subj sm" data-subject="math">
+        <div class="sglyph">∑</div>
+        <h3>Mathematics</h3>
+        <div class="p" id="subjMathSub">Grade 6 · Illustrative Mathematics</div>
+        <div class="sgo">Open →</div>
+      </div>
+      <div class="subj se" data-subject="english">
+        <div class="sglyph">A</div>
+        <h3>English</h3>
+        <div class="p">No courses yet</div>
+        <div class="sgo muted">Empty</div>
+      </div>
+      <div class="subj ss" data-subject="science">
+        <div class="sglyph">⚗</div>
+        <h3>Science</h3>
+        <div class="p">No courses yet</div>
+        <div class="sgo muted">Empty</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="math">
+    <div class="back" data-go="home">← Subjects</div>
+    <h1>Mathematics</h1>
+    <p class="sub">Grade 6 · Illustrative Mathematics</p>
+    <h2>Continue learning</h2>
+    <div class="card cont">
+      <div class="glyph">x</div>
+      <div style="flex:1">
+        <span class="chip">Math · 6.EE.B.7</span>
+        <h3 id="contTitle">One-Step Linear Equations</h3>
+        <div class="p" id="contNode">—</div>
+        <div class="bar"><i id="contBar" style="width:0%"></i></div>
+      </div>
+      <button class="btn primary" id="continueBtn">Continue →</button>
+    </div>
+    <h2>Based on your learning</h2>
+    <div class="feat">
+      <div class="card lift" data-go="mistakes"><div class="ic amber">✕</div><div class="n" id="nMis">0</div><h3>My Mistakes</h3><div class="p">Revisit what you got wrong and where you got stuck.</div></div>
+      <div class="card lift" data-go="weak"><div class="ic indigo">▲</div><div class="n" id="nWeak">0</div><h3>Weak Concepts</h3><div class="p">Found automatically from your wrong steps.</div></div>
+      <div class="card lift" data-go="review"><div class="ic green">↻</div><div class="n" id="nReview">0</div><h3>Daily Review</h3><div class="p">Spaced practice when a skill is fading.</div></div>
+    </div>
+  </section>
+
+  <section class="screen" id="subjectEmpty">
+    <div class="back" data-go="home">← Subjects</div>
+    <h1 id="seTitle">English</h1>
+    <p class="sub">This subject has no courses yet.</p>
+    <div class="empty" style="margin-top:24px">Nothing here yet. Use <b>Browse Courses</b> to add content when it becomes available for this subject.</div>
+  </section>
+
+  <section class="screen" id="catalog">
+    <div class="back" data-go="home">← Subjects</div>
+    <h1>Browse Courses</h1>
+    <p class="sub">Preview what a unit teaches, then download. Parsing runs on this device and adds the unit to your catalog.</p>
+    <div id="catalogList" style="margin-top:22px"><div class="empty">Loading available courses…</div></div>
+  </section>
+
+  <section class="screen" id="map">
+    <div class="back" data-go="home">← Home</div>
+    <h1 id="mapTitle">One-Step Linear Equations</h1>
+    <p class="sub" id="mapSub">Grade 6 · 6.EE.B.7</p>
+    <div class="bar" style="max-width:none;margin:14px 0 30px"><i id="mapBar" style="width:0%"></i></div>
+    <div class="map" id="mapNodes"></div>
+  </section>
+
+  <section class="screen" id="teach">
+    <div class="back" data-go="map">← Map</div>
+    <div class="eyebrow" id="tEyebrow">—</div>
+    <h1 id="tTitle">Learn</h1>
+    <p class="teach-idea" id="tIdea"></p>
+    <div class="callout" id="tRule"></div>
+    <h2>Worked example</h2>
+    <div class="example" id="tExample"></div>
+    <button class="btn primary" id="startPractice" style="margin-top:26px">Start practice →</button>
+  </section>
+
+  <section class="screen" id="lesson">
+    <div class="back" id="lessonBack">← Map</div>
+    <div class="eyebrow" id="lEyebrow">—</div>
+    <div class="stem" id="lStem"></div>
+    <div class="lead">Solve it one step at a time. After each step I check the balance. Bridgey on the left follows along.</div>
+    <div class="balance"><svg id="bal" width="280" height="112" viewBox="0 0 280 112"></svg><div class="bcap lvl" id="bcap">Both sides equal · balanced</div></div>
+    <div class="work" id="work" style="display:none"></div>
+    <div class="lcomposer">
+      <div class="sbar"><input id="entry" placeholder="Write this step, e.g.  x = 56 ÷ 8"></div>
+      <button class="btn ghost" id="dunno">I'm stuck</button>
+      <button class="btn primary" id="next">Next step →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="mistakes">
+    <div class="back" data-go="home">← Home</div>
+    <h1>My Mistakes</h1>
+    <p class="sub">Every mistake records the problem, the step you got stuck on, and the concept behind it.</p>
+    <div id="mlist" style="margin-top:24px"></div>
+  </section>
+
+  <section class="screen" id="weak">
+    <div class="back" data-go="home">← Home</div>
+    <h1>Weak Concepts</h1>
+    <p class="sub">These are found automatically from your <b>wrong steps</b> and verified against your own work.</p>
+    <div id="wlist" style="margin-top:24px"></div>
+  </section>
+
+  <section class="screen" id="review">
+    <div class="back" data-go="home">← Home</div>
+    <h1>Daily Review</h1>
+    <p class="sub">Spaced practice keeps skills from fading. Concepts you got wrong come back on a growing schedule until they stick.</p>
+    <div id="rlist" style="margin-top:24px"><div class="empty">Loading…</div></div>
+  </section>
+</div></main>
+
+<script>
+const KATEX_OPTS={delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false};
+function renderMath(el){if(window.renderMathInElement){try{renderMathInElement(el,KATEX_OPTS);}catch(e){}}}
+const $=id=>document.getElementById(id);
+const pretty=s=>(s||'').replace(/\*/g,'');
+const api={
+  course:()=>fetch('/api/course').then(r=>r.json()),
+  unitCourse:()=>fetch('/api/unit_course').then(r=>r.json()),
+  problems:()=>fetch('/api/problems').then(r=>r.json()),
+  step:(id,steps)=>fetch('/api/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({problem_id:id,steps})}).then(r=>r.json()),
+  chat:(message)=>fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message})}).then(r=>r.json()),
+  curriculum:()=>fetch('/api/curriculum').then(r=>r.json()),
+  importUnit:(node_id)=>fetch('/api/import_unit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({channel:'khan_us_grade_6_math_im_aligned',node_id})}).then(r=>r.json()),
+  review:()=>fetch('/api/review').then(r=>r.json()),
+  reviewDone:(concept,correct)=>fetch('/api/review_done',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({concept,correct})}).then(r=>r.json()),
+};
+
+let PMAP={}, COURSE=null, NODES=[], activeNode=0, cur=null, committed=[], sessionMistakes=[], UNIT_ID='', CHANNEL='';
+const L={steps:0,stuck:null,last:'—',lastWhy:null,solved:false};
+
+/* ---- real progress (localStorage) ---- */
+function loadProg(){try{return JSON.parse(localStorage.getItem('eb_progress_v1'))||{solved:{}};}catch(e){return{solved:{}};}}
+function saveProg(){localStorage.setItem('eb_progress_v1',JSON.stringify(PROG));}
+let PROG=loadProg();
+const nodeDone=n=>n.problem_ids.length>0 && n.problem_ids.every(id=>PROG.solved[id]);
+const allProblemIds=()=>NODES.reduce((a,n)=>a.concat(n.problem_ids),[]);
+function curNodeIdx(){for(let i=0;i<NODES.length;i++){if(!nodeDone(NODES[i]))return i;}return Math.max(0,NODES.length-1);}
+function coursePct(){const all=allProblemIds();return all.length?Math.round(100*all.filter(id=>PROG.solved[id]).length/all.length):0;}
+
+/* ---- router ---- */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('on',n.dataset.go===id));
+  const lesson=id==='lesson';
+  document.querySelector('.side').style.display=lesson?'none':'flex';
+  $('chatside').classList.toggle('on',lesson);
+  if(id==='math')renderMathHome(); if(id==='map')renderMap(); if(id==='mistakes')renderMistakes(); if(id==='weak')renderWeak(); if(id==='catalog')renderCatalog(); if(id==='review')renderReview();
+  window.scrollTo(0,0);
+}
+function bindGo(){
+  document.querySelectorAll('[data-go]').forEach(el=>el.onclick=()=>showScreen(el.dataset.go));
+  document.querySelectorAll('[data-subject]').forEach(el=>el.onclick=()=>{
+    const s=el.dataset.subject;
+    if(s==='math'){showScreen('math');return;}
+    $('seTitle').textContent = s==='english' ? 'English' : 'Science';
+    showScreen('subjectEmpty');
+  });
+}
+
+/* ---- home / map ---- */
+function renderHome(){updateBadges();}
+function renderMathHome(){
+  const ci=curNodeIdx(), node=NODES[ci]||{title:'—'};
+  const done=coursePct();
+  if(COURSE)$('contTitle').textContent=COURSE.title;
+  $('contNode').textContent = done>=100 ? 'Course complete — review any node' : ('Up next: '+node.title);
+  $('contBar').style.width=done+'%';
+  updateBadges();
+}
+
+/* ---- course catalog (browse + download un-imported units) ---- */
+let CURRICULUM=null;
+async function renderCatalog(){
+  const el=$('catalogList');
+  try{CURRICULUM=await api.curriculum();}catch(e){el.innerHTML='<div class="empty">Couldn\'t load the course list.</div>';return;}
+  const units=CURRICULUM.units||[];
+  if(!units.length){el.innerHTML='<div class="empty">No courses available to download.</div>';return;}
+  el.innerHTML=units.map(u=>{
+    const ls=(u.lessons||[]); const preview=ls.slice(0,5).map(l=>l.title).join(' · ');
+    const more=ls.length>5?` +${ls.length-5} more`:'';
+    const act=u.imported
+      ? `<span class="added">✓ Added</span><button class="open" data-open="${u.kolibri_id}">Open</button>`
+      : `<button class="dl" data-dl="${u.kolibri_id}">Download</button>`;
+    return `<div class="crow" id="crow-${u.kolibri_id}">
+      <div class="cnum">U${u.order}</div>
+      <div style="flex:1"><h3>${u.title}</h3><div class="lessons">${preview||'—'}${more}</div></div>
+      <div class="act">${act}</div></div>`;
+  }).join('');
+  el.querySelectorAll('[data-dl]').forEach(b=>b.onclick=()=>downloadUnit(b.dataset.dl,b));
+  el.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{location.href='/explore#'+b.dataset.open;});
+}
+async function downloadUnit(id,btn){
+  btn.disabled=true; btn.textContent='Parsing on device…';
+  try{
+    const r=await api.importUnit(id);
+    if(r&&r.error){btn.disabled=false;btn.textContent='Retry';return;}
+    renderCatalog();   // refresh: unit now shows "✓ Added"
+  }catch(e){btn.disabled=false;btn.textContent='Retry';}
+}
+function renderMap(){
+  if(!COURSE)return;
+  $('mapTitle').textContent=COURSE.title; $('mapSub').textContent=COURSE.subtitle+' · '+COURSE.standard;
+  $('mapBar').style.width=coursePct()+'%';
+  const ci=curNodeIdx(), open=COURSE.open_all;
+  $('mapNodes').innerHTML=NODES.map((n,i)=>{
+    const st = nodeDone(n)?'done':((i===ci||open)?'next':'lock');
+    const mk = st==='done'?'✓':(st==='next'?'▶':'🔒');
+    const s  = st==='done'?'Mastered':(i===ci?'Tap to start':(open?'Open':'Locked'));
+    const tag= (i===ci&&!nodeDone(n))?'<span class="tag">Next</span>':'';
+    const conn = i<NODES.length-1?'<div class="conn"></div>':'';
+    return `<div class="node ${st}" data-node="${i}"><span class="mk">${mk}</span><div><h3>${n.title}</h3><div class="s">${n.subtitle} · ${s}</div></div>${tag}</div>${conn}`;
+  }).join('');
+  document.querySelectorAll('#mapNodes .node').forEach(el=>{
+    const i=+el.dataset.node;
+    if(el.classList.contains('lock'))return;
+    el.onclick=()=>enterNode(i);
+  });
+}
+
+/* ---- chat panel ---- */
+function sayChat(h,me,warn,think){const d=document.createElement('div');d.className='cmsg'+(me?' me':'')+(warn?' warn':'')+(think?' think':'');d.innerHTML=(me?'':'<div class="who">Bridgey</div>')+h;const c=$('cmsgs');c.appendChild(d);if(!me)renderMath(d);c.scrollTop=c.scrollHeight;return d;}
+function updateSees(){
+  const st=L.solved?'solved ✓':(L.stuck?('stuck on step '+L.stuck):(L.steps?('on step '+(L.steps+1)):'not started'));
+  $('sees').innerHTML='<span class="lbl">👁 What I can see (structured state, not a screenshot)</span><br>Problem <code>'+pretty(cur.stemPlain)+'</code> · '+st+'<br>Your last step: '+(L.last==='—'?'—':('<code>'+pretty(L.last)+'</code>'));
+}
+
+/* ---- balance ---- */
+function balLabels(){if(cur.type==='word_problem'&&committed.length===0)return['?','?'];return[pretty(cur.left),pretty(cur.right)];}
+function bal(t){const c=t?'#C98A4B':'#9AA0A8',fl=t?'#FBF1E2':'#EEEFFE',br=t?'#E3B57A':'#C9CBF4',lab=balLabels();
+  $('bal').innerHTML=`<line x1="140" y1="20" x2="140" y2="88" stroke="#9AA0A8" stroke-width="1.5"/><path d="M126 88 L154 88 L140 102 Z" fill="none" stroke="#9AA0A8" stroke-width="1.5"/>
+   <g class="beam" transform="rotate(${t?-9:0} 140 28)"><rect x="48" y="26" width="184" height="4" rx="2" fill="#3A3F47"/>
+   <line x1="64" y1="29" x2="64" y2="52" stroke="${c}" stroke-width="1.2"/><line x1="216" y1="29" x2="216" y2="52" stroke="${c}" stroke-width="1.2"/>
+   <g transform="translate(64,64)"><rect x="-34" y="-13" width="68" height="26" rx="8" fill="${fl}" stroke="${br}"/><text x="0" y="5" text-anchor="middle" font-family="ui-monospace" font-size="13">${lab[0]}</text></g>
+   <g transform="translate(216,64)"><rect x="-34" y="-13" width="68" height="26" rx="8" fill="${fl}" stroke="${br}"/><text x="0" y="5" text-anchor="middle" font-family="ui-monospace" font-size="13">${lab[1]}</text></g></g>`;
+  const cap=$('bcap');cap.textContent=t?'That step broke the balance':'Both sides equal · balanced';cap.className='bcap '+(t?'brk':'lvl');}
+
+/* ---- knowledge-point detail (real unit: videos + practice count) ---- */
+function enterNode(i){activeNode=i;showLessonDetail(i);}
+function showLessonDetail(i){
+  const n=NODES[i]||{}, vids=n.videos||[], pc=(n.problem_ids||[]).length;
+  $('tEyebrow').textContent='Knowledge point '+(i+1)+' / '+NODES.length;
+  $('tTitle').textContent=n.title||'—';
+  $('tIdea').textContent=n.subtitle||'';
+  $('tRule').innerHTML='<b>Videos.</b> '+(vids.length
+    ? (vids.length+' video'+(vids.length!==1?'s':'')+' in this knowledge point. Tap any to play — they stream from the device, fully offline.')
+    : 'No videos for this knowledge point.');
+  // Repurpose the "Worked example" heading + body to hold the video players.
+  const h2=document.querySelector('#teach h2'); if(h2)h2.textContent=vids.length?'Videos in this knowledge point':'Practice';
+  $('tExample').innerHTML = vids.length
+    ? vids.map(v=>{
+        if(!v.present) return '<div class="ex-step">🎬 '+(v.title||'(untitled)')+' <span class="ok" style="color:#C98A4B">file missing</span></div>';
+        const src='/api/video?channel='+encodeURIComponent(CHANNEL)+'&cs='+encodeURIComponent(v.checksum||'');
+        return '<div style="margin-bottom:18px"><div style="font-weight:600;margin-bottom:7px">🎬 '+(v.title||'(untitled)')+'</div>'
+             +'<video controls preload="none" style="width:100%;max-width:520px;border-radius:10px;background:#000" src="'+src+'"></video></div>';
+      }).join('')
+    : '<div class="ex-note">This knowledge point has practice problems but no videos.</div>';
+  const sp=$('startPractice');
+  if(pc){ sp.style.display=''; sp.textContent='Browse '+pc+' practice problem'+(pc!==1?'s':'')+' →';
+          sp.onclick=()=>{ location.href='/explore#'+(UNIT_ID||''); }; }
+  else { sp.style.display='none'; }
+  showScreen('teach');
+}
+function showTeach(i){
+  const n=NODES[i], t=n.teach||{};
+  $('tEyebrow').textContent=n.title;
+  $('tTitle').textContent='Learn: '+n.title;
+  $('tIdea').textContent=t.idea||'';
+  $('tRule').innerHTML='<b>Key idea.</b> '+(t.rule||'');
+  const ex=t.example||{steps:[]};
+  let h='<div class="ex-q">'+(ex.equation||'')+'</div>';
+  (ex.steps||[]).forEach((s,k)=>{
+    const last=k===ex.steps.length-1;
+    h+='<div class="ex-step'+(last?' res':'')+'">'+s+(last?'<span class="ok">✓ balanced</span>':'')+'</div>';
+    if(!last) h+='<div class="ex-step"><span class="arrow">↓</span></div>';
+  });
+  if(ex.note) h+='<div class="ex-note">'+ex.note+'</div>';
+  $('tExample').innerHTML=h;
+  $('startPractice').onclick=()=>startPractice();
+  showScreen('teach');
+}
+function startPractice(){const n=NODES[activeNode];const pid=n.problem_ids.find(id=>!PROG.solved[id])||n.problem_ids[0];enterProblem(pid);}
+function enterProblem(pid){
+  cur=PMAP[pid]; if(!cur){return;}
+  cur.stemPlain=(cur.stem||'').replace(/[$]/g,'').replace(/\\[a-zA-Z]+/g,'').replace(/[{}]/g,'').trim();
+  committed=[]; L.steps=0;L.stuck=null;L.last='—';L.lastWhy=null;L.solved=false;
+  $('lEyebrow').textContent=NODES[activeNode].title;
+  const st=$('lStem'); st.className='stem'+(cur.type==='word_problem'?' wp':''); st.innerHTML=cur.stem; renderMath(st);
+  $('work').innerHTML=''; $('work').style.display='none';
+  $('entry').value=''; const nb=$('next'); nb.textContent='Next step →'; nb.onclick=submitStep;
+  $('cmsgs').innerHTML='';
+  bal(false); updateSees();
+  if(cur.type==='word_problem') sayChat("Read the problem, then write it as an equation first. What is equal to what?");
+  else sayChat('Let\'s solve <em>'+pretty(cur.stemPlain)+'</em>. Write your first step — I\'ll follow along.');
+  showScreen('lesson'); $('entry').focus();
+}
+function addRow(eq,st){$('work').style.display='block';const d=document.createElement('div');d.className='step';d.innerHTML=`<span class="nd ${st}">${st==='ok'?'✓':'!'}</span><span class="eq">${eq}</span>`;$('work').appendChild(d);}
+function isolated(raw,v){const p=raw.split('=');if(p.length!==2)return false;const n=s=>s.replace(/[\s*]/g,'');return n(p[0])===v||n(p[1])===v;}
+
+async function submitStep(){
+  const e=$('entry'),raw=e.value.trim(); if(!raw||L.solved)return; e.value='';
+  const trial=committed.concat([raw]);
+  let res; try{res=await api.step(cur.id,trial);}catch(err){sayChat('Can\'t reach the checker — try again in a moment.',0,1);return;}
+  $('work').innerHTML='';
+  res.steps.forEach(s=>addRow(pretty(s.raw), s.status==='valid'?'ok':'bad'));
+  L.last=raw;
+  if(res.stuck===null){
+    committed=trial; bal(false); L.steps=committed.length; L.stuck=null; L.lastWhy=null;
+    if(isolated(raw,cur.var)){ L.solved=true; sayChat('You wrote <em>'+pretty(raw)+'</em> and solved for '+cur.var+'. Every step stayed balanced, so the answer is trustworthy. 🎉'); completeProblem(); }
+    else sayChat('Step '+committed.length+' — <em>'+pretty(raw)+'</em> keeps the balance. Nice.');
+  }else{
+    bal(true); const bad=res.steps[res.stuck-1]; L.stuck=res.stuck;
+    if(res.diagnosis){
+      const label=res.diagnosis.label; L.lastWhy=label;
+      sayChat('I see your step '+res.stuck+': <em>'+pretty(raw)+'</em>'+(bad.value?(' — it gives '+cur.var+' = '+bad.value):'')+", which doesn't match the equation. "+label+'.',0,1);
+      sessionMistakes.unshift({stem:cur.stem,step:pretty(raw),got:bad.value||'—',kp:res.diagnosis.kp,label:res.diagnosis.label});
+      updateBadges();
+    }else if(bad.status==='cant_parse'){L.lastWhy=null;sayChat('I can\'t read <em>'+pretty(raw)+'</em> ('+(bad.detail||'')+'). Try writing it differently, or just ask me.',0,1);}
+    else if(bad.status==='nonlinear'){L.lastWhy=null;sayChat('That step goes beyond one-step equations.',0,1);}
+    else{L.lastWhy=null;sayChat('That step doesn\'t isolate '+cur.var+' or keep the balance — go back a line.',0,1);}
+  }
+  updateSees();
+}
+function completeProblem(){
+  PROG.solved[cur.id]=true; saveProg(); renderHome();
+  const node=NODES[activeNode], nb=$('next');
+  if(nodeDone(node)){
+    const ni=activeNode+1;
+    setTimeout(()=>sayChat(ni<NODES.length ? ('🎉 You\'ve mastered <em>'+node.title+'</em>! Up next: '+NODES[ni].title+'.') : '🎉 You\'ve completed the entire course. Outstanding!'),350);
+    nb.textContent='Back to map →'; nb.onclick=()=>showScreen('map');
+  }else{
+    const np=node.problem_ids.find(id=>!PROG.solved[id]);
+    nb.textContent='Next problem →'; nb.onclick=()=>enterProblem(np);
+  }
+}
+
+/* ---- free-form chat -> real model, with state context inline ---- */
+async function ask2(){
+  const i=$('ask2'),q=i.value.trim(); if(!q)return; i.value=''; sayChat(q,1);
+  const status=L.solved?'solved it':(L.stuck?('stuck on step '+L.stuck):('on step '+(L.steps+1)));
+  const ctx='(Context: I am solving '+pretty(cur.stemPlain)+', '+status+(L.last!=='—'?(', I just wrote '+pretty(L.last)):'')+'.)';
+  const t=sayChat('thinking…',0,0,1);
+  try{const r=await api.chat(ctx+' '+q); t.remove(); sayChat(r.reply||'(no reply)');}
+  catch(e){t.remove(); sayChat('Can\'t reach Bridgey right now.',0,1);}
+}
+
+/* ---- mistakes / weak — persisted (USB profile) with session fallback ---- */
+let PROFILE=null;
+async function loadProfile(){ try{PROFILE=await fetch('/api/profile').then(r=>r.json());}catch(e){} return PROFILE; }
+function persisted(){ return PROFILE && !PROFILE.guest; }
+function mistakeRows(){
+  if(persisted() && (PROFILE.recent_mistakes||[]).length)
+    return PROFILE.recent_mistakes.map(m=>({stem:m.problem||'',step:m.step||m.student_answer||'',
+      got:m.student_answer||'',label:m.label||'',kp:m.concept||'',when:'saved'}));
+  return sessionMistakes.map(m=>({stem:m.stem,step:m.step,got:m.got,label:m.label,kp:m.kp,when:'this session'}));
+}
+function weakRows(){
+  if(persisted() && (PROFILE.weak_points||[]).length){
+    const lbl={}; (PROFILE.recent_mistakes||[]).forEach(m=>{if(m.concept&&m.label)lbl[m.concept]=m.label;});
+    return PROFILE.weak_points.map(w=>({kp:w.concept,label:lbl[w.concept]||w.concept,
+      n:w.evidence_count||1,status:w.status||'open'}));
+  }
+  const agg={}; sessionMistakes.forEach(m=>{(agg[m.kp]=agg[m.kp]||{kp:m.kp,label:m.label,n:0,status:'open'}).n++;});
+  return Object.values(agg).sort((a,b)=>b.n-a.n);
+}
+function paintBadges(){
+  const m=mistakeRows().length, w=weakRows().length;
+  $('nMis').textContent=m; $('nWeak').textContent=w;
+  $('bMis').textContent=m; $('bMis').style.display=m?'inline-block':'none';
+  $('bWeak').textContent=w; $('bWeak').style.display=w?'inline-block':'none';
+}
+async function updateBadges(){ await loadProfile(); paintBadges();
+  try{const r=await api.review(); if($('nReview'))$('nReview').textContent=(r.due||[]).length;}catch(e){}
+}
+async function renderReview(){
+  const el=$('rlist');
+  let r; try{r=await api.review();}catch(e){el.innerHTML='<div class="empty">Couldn\'t load your review queue.</div>';return;}
+  if($('nReview'))$('nReview').textContent=(r.due||[]).length;
+  if(r.guest){el.innerHTML='<div class="empty">Insert your USB to track spaced review across sessions.</div>';return;}
+  const due=r.due||[];
+  if(!due.length){el.innerHTML='<div class="empty">🎉 Nothing due right now. Concepts you miss return here on a growing schedule until they stick.</div>';return;}
+  el.innerHTML=due.map((d,i)=>`<div class="wcard">
+    <div class="ring">${d.reviewed_count?('☆'+d.reviewed_count):'!'}</div>
+    <div style="flex:1"><h3>${d.label||d.concept}</h3>
+      <div class="s">${d.status} · seen ×${d.evidence_count}${d.overdue_days>0?(' · overdue '+d.overdue_days+'d'):' · due today'}</div></div>
+    <button class="btn ghost" data-rev="${i}" style="padding:9px 12px">I've got this ✓</button>
+    <button class="btn primary" data-prac="${i}" style="padding:9px 16px">Practice</button></div>`).join('');
+  el.querySelectorAll('[data-rev]').forEach(b=>b.onclick=async()=>{await api.reviewDone(due[+b.dataset.rev].concept,true);renderReview();});
+  el.querySelectorAll('[data-prac]').forEach(b=>b.onclick=()=>enterNode(curNodeIdx()));
+}
+async function renderMistakes(){
+  await loadProfile(); paintBadges(); const el=$('mlist'); const rows=mistakeRows();
+  if(!rows.length){el.innerHTML='<div class="empty">No mistakes yet. When you get a step wrong, it\'s recorded here with the step and the concept behind it'+(persisted()?' — and saved to your USB.':'.')+'</div>';return;}
+  el.innerHTML=rows.map(m=>{const sp=(m.stem||'').replace(/[$]/g,'');return `
+    <div class="mrow"><div class="top"><span class="q">${sp}</span><span class="when">${m.when}</span></div>
+    <div class="detail">Stuck on <span class="pill mono">${m.step}</span>${m.got&&m.got!==m.step?(' → got '+m.got):''}
+    ${m.label?('<span class="pill bad">'+m.label+'</span>'):''}</div></div>`;}).join('');
+  document.querySelectorAll('#mlist .q').forEach(q=>renderMath(q));
+}
+async function renderWeak(){
+  await loadProfile(); paintBadges(); const el=$('wlist'); const rows=weakRows();
+  if(!rows.length){el.innerHTML='<div class="empty">No weak concepts yet. They\'re discovered automatically from your wrong steps and verified against your work.</div>';return;}
+  el.innerHTML=rows.map(k=>`<div class="wcard"><div class="ring">×${k.n}</div>
+    <div style="flex:1"><h3>${k.label||k.kp}</h3><div class="s">tag: ${k.kp} · ${k.status}</div></div>
+    <button class="btn primary" style="padding:9px 16px" onclick="enterNode(curNodeIdx())">Practice</button></div>`).join('');
+}
+
+/* ---- boot ---- */
+$('next').onclick=submitStep;
+$('entry').addEventListener('keydown',e=>{if(e.key==='Enter')submitStep();});
+$('dunno').onclick=()=>{ if(L.lastWhy)sayChat('Go back a line — '+L.lastWhy+'. Want to try that?',0,1); else sayChat('No problem. Look at <em>'+pretty(cur.stemPlain)+'</em>: is that number <em>added</em> to '+cur.var+', or <em>multiplied</em> by it? Undo it with the inverse operation.',0,1); };
+$('ask2go').onclick=ask2;
+$('ask2').addEventListener('keydown',e=>{if(e.key==='Enter')ask2();});
+$('continueBtn').onclick=()=>showScreen('map');
+$('lessonBack').onclick=()=>showScreen('map');
+$('exitLesson').onclick=()=>showScreen('map');
+
+Promise.all([api.unitCourse(), api.problems()]).then(([c,p])=>{
+  COURSE=c; NODES=c.nodes||[]; UNIT_ID=c.unit_id||''; CHANNEL=c.channel||'';
+  (p.problems||[]).forEach(x=>PMAP[x.id]=x);
+  bindGo(); renderHome();
+}).catch(()=>{ bindGo(); });
+</script>
+</body>
+</html>
